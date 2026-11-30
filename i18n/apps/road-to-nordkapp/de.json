@@ -6,13 +6,54 @@
       {
         "heading": "Kurz gesagt",
         "body": [
-          "Das Spiel hat kein Konto, keine Werbung, kein Tracking und keine Analyse deines Spielverhaltens. Das Einzige, was das Spiel sendet, ist das, was für den Kauf von {{fullRoadtrip}} nötig ist, und die Kaufdaten werden außerdem für Verkaufsstatistiken in RevenueCat genutzt."
+          "Das Spiel hat kein Konto, keine Werbung, kein Tracking und keine Analyse deines Spielverhaltens. Das Einzige, was das Spiel ins Internet sendet, ist das, was für den Kauf von {{fullRoadtrip}} nötig ist, und die Kaufdaten werden außerdem für Verkaufsstatistiken in RevenueCat genutzt. In {{pgName}} kannst du auch mit Freunden im selben WLAN fahren. Dann werden Daten direkt zwischen den Geräten gesendet, verschlüsselt und niemals ins Internet oder an uns (siehe unten)."
         ]
       },
       {
         "heading": "Auf deinem Gerät gespeichert",
         "body": [
           "Einstellungen, Fortschritt, Kontrollpunkte, Sterne, Punkte und Bestzeiten sowie ob du {{fullRoadtrip}} gekauft hast, werden nur auf deinem Gerät gespeichert. Wir haben keinen Zugriff darauf. Diese Daten werden gelöscht, wenn du das Spiel deinstallierst (eine Kopie kann im eigenen Backup deines Geräts erhalten bleiben, falls du eins nutzt)."
+        ]
+      },
+      {
+        "heading": "{{pgName}} (ab Version 1.1)",
+        "body": [
+          "{{pgName}} ist eine eigene Strecke im Spiel, auf der du gegen den Computer oder gegen Freunde im selben WLAN fahren kannst. Sie hat kein Konto, keinen Server und keinen Chat.",
+          "Du wählst einen Spitznamen (höchstens 16 Zeichen). Grobe und beleidigende Wörter werden von einem Filter auf deinem Gerät abgelehnt. Der Spitzname wird nicht zur Prüfung an uns gesendet, und Spitznamen von anderen Geräten durchlaufen denselben Filter, bevor sie angezeigt werden.",
+          "Dein Spitzname, deine Rekorde und die Runden deiner Freunde in der Rekordliste ({{pgMine}} und {{pgFriends}}) sowie die Aufzeichnungen der Runden werden nur auf deinem Gerät gespeichert (und in der eigenen Sicherung des Geräts, falls du sie nutzt). Eine Aufzeichnung zeigt, wie sich das Auto auf der Strecke bewegt hat, nicht wo du bist. Wir haben auf nichts davon Zugriff."
+        ]
+      },
+      {
+        "heading": "Mit Freunden im selben WLAN fahren",
+        "body": [
+          "Wenn du mit Freunden im selben WLAN fährst, senden die Geräte Spitzname, Auto, Farbe und die Position des Autos auf der Strecke direkt einander im lokalen Netzwerk, verschlüsselt. Nichts davon wird ins Internet oder an uns gesendet, und wir haben keinen Zugriff darauf.",
+          "Damit ihr euch findet, antwortet dein Gerät anderen Geräten im selben Netzwerk, ob es ein Rennen gibt, dem man beitreten kann. Diese Antwort enthält deinen Spitznamen nicht. Die IP-Adressen im lokalen Netzwerk werden nur genutzt, um die Geräte zu verbinden, und nicht gespeichert.",
+          "Es werden kein Chat, keine Bilder, kein Ton, keine Kontakte und kein Standort gesendet."
+        ]
+      },
+      {
+        "heading": "Runden mit Freunden teilen",
+        "body": [
+          "Ist „{{pgShare}}“ eingeschaltet (Standard), erhalten die, mit denen du fährst, auch deine Rundenzeit und die Aufzeichnung deines Rennens. Mit „{{pgSendFriend}}“ kannst du eines deiner Rennen (das ganze Rennen mit Aufzeichnung) an einen Freund senden. Es wird nur gesendet, wenn er auf „{{pgAccept}}“ tippt. Was du sendest, wird auf den Geräten deiner Freunde gespeichert.",
+          "Schaltest du „{{pgShare}}“ aus, werden keine Runden von dir gesendet. Spitzname, Auto, Farbe und die Position des Autos werden bei Rennen im WLAN weiterhin gesendet, weil das zum gemeinsamen Fahren nötig ist. Willst du deinen Spitznamen nicht zeigen, kannst du auf Rennen im WLAN verzichten."
+        ]
+      },
+      {
+        "heading": "Berechtigung für das lokale Netzwerk",
+        "body": [
+          "Auf iPhone und iPad fragt das System um Erlaubnis, das lokale Netzwerk zu nutzen, wenn {{pgName}} es zum ersten Mal braucht. Die Berechtigung wird nur genutzt, um Freunde im selben WLAN zu finden und mit ihnen zu fahren. Lehnst du ab, funktioniert der Rest des Spiels wie bisher, aber Rennen im WLAN und „{{pgSendFriend}}“ funktionieren nicht. Du kannst das später in den Einstellungen des Geräts ändern."
+        ]
+      },
+      {
+        "heading": "So löschst du deine Daten in {{pgName}}",
+        "list": [
+          "die Runde eines Freundes: Tippe auf „{{pgDelete}}“ in ihrer Zeile unter {{pgFriends}} in der Rekordliste. Die Aufzeichnung wird mit der Zeile gelöscht,",
+          "alle Rekorde: „{{pgReset}}“ löscht alle Zeilen auf dem Gerät, deine und die deiner Freunde, mit den Aufzeichnungen,",
+          "dein Spitzname: kann jederzeit geändert werden und wird mit dem Spiel gelöscht,",
+          "alles: Deinstalliere das Spiel. Dann werden Spitzname, Rekorde, Aufzeichnungen und Einstellungen vom Gerät gelöscht."
+        ],
+        "after": [
+          "Runden, die du gesendet oder geteilt hast, bleiben auf den Geräten deiner Freunde, bis sie sie löschen. Wir haben keine Kopie und können sie nicht für dich löschen."
         ]
       },
       {

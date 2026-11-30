@@ -6,6 +6,8 @@
 //                                                   repo is not on this machine (e.g. Vercel), say so and pass
 // The .po files are read with `git show <ref>:i18n/<lang>.po` – the game's checkout is never touched. Ref:
 // ROAD_TO_NORDKAPP_REF, else main. Repo: ROAD_TO_NORDKAPP_REPO, else ~/Utvikling/road-to-nordkapp.
+// Polar Playground (1.1) has its own i18n/playground/<lang>.po: read from the same ref when it is there, else from
+// ROAD_TO_NORDKAPP_PLAYGROUND_REF (default polar-playground, the branch 1.1 is built from until it is merged).
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -29,6 +31,18 @@ const KEYS = {
   fullRoadtrip: 'PURCHASE_TITLE',
   purchaseDesc: 'PURCHASE_DESC',
 };
+// Polar Playground's buttons and boards (i18n/playground/<lang>.po).
+const PLAYGROUND_KEYS = {
+  pgName: 'PLAYGROUND_NAME',
+  pgShare: 'PG_SHARE',
+  pgSendFriend: 'PG_SEND_FRIEND',
+  pgAccept: 'PG_ACCEPT',
+  pgDelete: 'PG_FRIEND_DELETE',
+  pgReset: 'PG_RESET_RECORDS',
+  pgFriends: 'PG_TAB_FRIENDS',
+  pgMine: 'PG_TAB_MINE',
+};
+const playgroundFallback = process.env.ROAD_TO_NORDKAPP_PLAYGROUND_REF ?? 'polar-playground';
 
 /** msgid → msgstr (strings on several lines joined, escapes read). */
 function parsePo(text) {
@@ -61,18 +75,30 @@ function parsePo(text) {
   return out;
 }
 
+const git = (...args) => execFileSync('git', ['-C', repo, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+const has = (r, file) => {
+  try {
+    git('cat-file', '-e', `${r}:${file}`);
+    return true;
+  } catch {
+    return false;
+  }
+};
+const pick = (po, keys, file) =>
+  Object.entries(keys).map(([name, key]) => {
+    if (!po[key]) throw new Error(`Road to Nordkapp ${file}: no ${key}`);
+    return [name, po[key]];
+  });
+
 function build() {
   if (!fs.existsSync(path.join(repo, '.git'))) return null;
-  const sha = execFileSync('git', ['-C', repo, 'rev-parse', '--short', ref], { encoding: 'utf8' }).trim();
+  const pgRef = has(ref, 'i18n/playground/en.po') ? ref : playgroundFallback;
+  const sha = git('rev-parse', '--short', ref).trim() + (pgRef === ref ? '' : `, ${pgRef} ${git('rev-parse', '--short', pgRef).trim()}`);
   const labels = {};
   for (const { code } of CORE_LANGUAGES) {
-    const po = parsePo(execFileSync('git', ['-C', repo, 'show', `${ref}:i18n/${code}.po`], { encoding: 'utf8' }));
-    labels[code] = Object.fromEntries(
-      Object.entries(KEYS).map(([name, key]) => {
-        if (!po[key]) throw new Error(`Road to Nordkapp ${code}.po: no ${key}`);
-        return [name, po[key]];
-      }),
-    );
+    const po = parsePo(git('show', `${ref}:i18n/${code}.po`));
+    const pg = parsePo(git('show', `${pgRef}:i18n/playground/${code}.po`));
+    labels[code] = Object.fromEntries([...pick(po, KEYS, `i18n/${code}.po`), ...pick(pg, PLAYGROUND_KEYS, `i18n/playground/${code}.po`)]);
   }
   return { sha, text: JSON.stringify({ generatedBy: 'olstad-digital-web scripts/sync-road-to-nordkapp.mjs from road-to-nordkapp i18n/*.po', labels }, null, 2) + '\n' };
 }

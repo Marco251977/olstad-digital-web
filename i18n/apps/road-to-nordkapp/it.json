@@ -6,13 +6,54 @@
       {
         "heading": "In breve",
         "body": [
-          "Il gioco non ha account, pubblicità, tracciamento né analisi di come giochi. Le uniche informazioni inviate dal gioco sono quelle necessarie per l’acquisto di {{fullRoadtrip}}, e i dati dell’acquisto vengono usati anche per statistiche di vendita in RevenueCat."
+          "Il gioco non ha account, pubblicità, tracciamento né analisi di come giochi. Le uniche informazioni inviate dal gioco su Internet sono quelle necessarie per l’acquisto di {{fullRoadtrip}}, e i dati dell’acquisto vengono usati anche per statistiche di vendita in RevenueCat. In {{pgName}} puoi anche gareggiare con gli amici sulla stessa Wi-Fi. In quel caso i dati vengono inviati direttamente tra i dispositivi, cifrati, e mai su Internet né a noi (vedi sotto)."
         ]
       },
       {
         "heading": "Cosa viene salvato sul tuo dispositivo",
         "body": [
           "Impostazioni, progressi, punti di controllo, stelle, punti e migliori tempi, e se hai acquistato {{fullRoadtrip}}, sono salvati solo sul tuo dispositivo. Non vi abbiamo accesso. Vengono eliminati quando disinstalli il gioco (o restano nel backup del tuo dispositivo, se lo usi)."
+        ]
+      },
+      {
+        "heading": "{{pgName}} (dalla versione 1.1)",
+        "body": [
+          "{{pgName}} è un circuito a parte nel gioco, dove puoi gareggiare contro il computer o contro gli amici sulla stessa Wi-Fi. Non ha account, server né chat.",
+          "Scegli un soprannome (al massimo 16 caratteri). Le parole volgari e offensive vengono rifiutate da un filtro sul tuo dispositivo. Il soprannome non ci viene inviato per il controllo, e i soprannomi provenienti da altri dispositivi passano dallo stesso filtro prima di essere mostrati.",
+          "Il tuo soprannome, i tuoi record e i giri dei tuoi amici nella tabella dei record ({{pgMine}} e {{pgFriends}}) e le registrazioni dei giri sono salvati solo sul tuo dispositivo (e nel backup del dispositivo, se lo usi). Una registrazione mostra come si è mossa l’auto sul circuito, non dove sei tu. Non abbiamo accesso a nulla di tutto questo."
+        ]
+      },
+      {
+        "heading": "Gareggiare con gli amici sulla stessa Wi-Fi",
+        "body": [
+          "Quando gareggi con gli amici sulla stessa Wi-Fi, i dispositivi si inviano direttamente soprannome, auto, colore e posizione dell’auto sul circuito attraverso la rete locale, in modo cifrato. Niente di tutto questo viene inviato su Internet o a noi, e non ne abbiamo accesso.",
+          "Per farvi trovare, il tuo dispositivo comunica agli altri dispositivi della stessa rete se c’è una gara a cui unirsi. Questa risposta non contiene il tuo soprannome. Gli indirizzi IP della rete locale servono solo a collegare i dispositivi e non vengono salvati.",
+          "Non vengono inviati chat, foto, audio, contatti né posizione."
+        ]
+      },
+      {
+        "heading": "Condividere i giri con gli amici",
+        "body": [
+          "Con «{{pgShare}}» attivo (impostazione predefinita), le persone con cui gareggi ricevono anche il tuo tempo sul giro e la registrazione della tua gara. Con «{{pgSendFriend}}» puoi inviare una delle tue gare (l’intera gara con la registrazione) a un amico. Viene inviata solo se l’amico tocca «{{pgAccept}}». Ciò che invii viene salvato sui dispositivi dei tuoi amici.",
+          "Se disattivi «{{pgShare}}», da te non viene inviato nessun giro. Soprannome, auto, colore e posizione dell’auto vengono comunque inviati durante le gare in Wi-Fi, perché servono per gareggiare insieme. Se non vuoi mostrare il tuo soprannome, puoi non partecipare alle gare in Wi-Fi."
+        ]
+      },
+      {
+        "heading": "Autorizzazione alla rete locale",
+        "body": [
+          "Su iPhone e iPad il sistema chiede il permesso di usare la rete locale la prima volta che {{pgName}} ne ha bisogno. L’autorizzazione serve solo a trovare gli amici sulla stessa Wi-Fi e a gareggiare con loro. Se rifiuti, il resto del gioco funziona come prima, ma le gare in Wi-Fi e «{{pgSendFriend}}» non funzionano. Puoi cambiare la scelta in seguito nelle impostazioni del dispositivo."
+        ]
+      },
+      {
+        "heading": "Come eliminare i tuoi dati in {{pgName}}",
+        "list": [
+          "il giro di un amico: tocca «{{pgDelete}}» sulla sua riga sotto {{pgFriends}} nella tabella dei record. La registrazione viene eliminata insieme alla riga,",
+          "tutti i record: «{{pgReset}}» elimina tutte le righe sul dispositivo, sia le tue sia quelle degli amici, con le registrazioni,",
+          "il soprannome: puoi cambiarlo in qualsiasi momento e viene eliminato con il gioco,",
+          "tutto: disinstalla il gioco. Così soprannome, record, registrazioni e impostazioni vengono eliminati dal dispositivo."
+        ],
+        "after": [
+          "I giri che hai inviato o condiviso restano sui dispositivi dei tuoi amici finché non li eliminano. Non ne abbiamo copia e non possiamo eliminarli per te."
         ]
       },
       {
