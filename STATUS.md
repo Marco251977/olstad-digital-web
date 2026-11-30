@@ -1,8 +1,14 @@
 # Status – olstad-digital-web
 
-Sist oppdatert: 2026-11-25
+Sist oppdatert: 2026-11-30
 
-## Road to Nordkapp: personvern og support (gren feat/road-to-nordkapp-pages, ikke merget, ikke publisert)
+## Road to Nordkapp 1.1: Polar Playground på personvernsiden (gren feat/road-to-nordkapp-1.1-privacy, ikke merget, ikke pushet)
+- 5 nye avsnitt + «Kort fortalt» på 18 språk, fra spillets personvern-grunnlag.md (1.1). Dato 30.11.
+- Knappenavn (pg*) fra spillets i18n/playground/*.po: sync-road-to-nordkapp leser main, ellers grenen polar-playground.
+- iPhone/iPad står bare i avsnittet om lokalt nettverk (testen sjekker det).
+- Venter på Marco: `npm run preview` → /nb/road-to-nordkapp/privacy, så ja før merge/publisering.
+
+## Road to Nordkapp: personvern og support (merget til main 25.11, ikke publisert)
 - Faste adresser: /<språk>/road-to-nordkapp/privacy og /<språk>/road-to-nordkapp/support (uten språk: mellomvaren sender til
   brukerens språk). 18 språk, arabisk RTL. Med i oversikten /<språk>/privacy. Ikke på forsiden eller i admin (appen har ingen `home`).
 - Tekster: i18n/apps/road-to-nordkapp/<språk>.json, fra spillets utkast (docs/lansering/personvern.md). Spillets menynavn hentes fra
