@@ -34,7 +34,7 @@
       {
         "heading": "Turları arkadaşlarla paylaşmak",
         "body": [
-          "“{{pgShare}}” açıkken (varsayılan), birlikte yarıştığın kişiler tur süreni ve yarışının kaydını da alır. “{{pgSendFriend}}” ile en iyi turunu bir arkadaşına gönderebilirsin. Tur yalnızca arkadaşın “{{pgAccept}}” düğmesine dokunursa gönderilir. Turlar arkadaşlarının cihazlarında saklanır.",
+          "“{{pgShare}}” açıkken (varsayılan), birlikte yarıştığın kişiler tur süreni ve yarışının kaydını da alır. “{{pgSendFriend}}” ile yarışlarından birini (kaydıyla birlikte yarışın tamamını) bir arkadaşına gönderebilirsin. Yarış yalnızca arkadaşın “{{pgAccept}}” düğmesine dokunursa gönderilir. Gönderdiklerin arkadaşlarının cihazlarında saklanır.",
           "“{{pgShare}}” seçeneğini kapatırsan senden hiçbir tur gönderilmez. Takma ad, araba, renk ve arabanın konumu Wi-Fi yarışlarında yine gönderilir, çünkü birlikte yarışmak için gereklidir. Takma adını göstermek istemiyorsan Wi-Fi yarışlarına katılmayabilirsin."
         ]
       },

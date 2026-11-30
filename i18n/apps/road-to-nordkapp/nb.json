@@ -34,7 +34,7 @@
       {
         "heading": "Dele runder med venner",
         "body": [
-          "Med «{{pgShare}}» på (det er standard) får de du kjører med, også rundetiden og opptaket av løpet ditt. Med «{{pgSendFriend}}» kan du sende din beste runde til én venn. Den sendes bare hvis vennen trykker «{{pgAccept}}». Rundene lagres på vennenes enheter.",
+          "Med «{{pgShare}}» på (det er standard) får de du kjører med, også rundetiden og opptaket av løpet ditt. Med «{{pgSendFriend}}» kan du sende et av løpene dine (hele løpet med opptak) til én venn. Det sendes bare hvis vennen trykker «{{pgAccept}}». Det du sender, lagres på vennenes enheter.",
           "Slår du av «{{pgShare}}», sendes ingen runder fra deg. Kallenavn, bil, farge og bilens plass sendes fortsatt under løp på wifi, fordi det trengs for å kjøre sammen. Vil du ikke vise kallenavnet, kan du la være å kjøre løp på wifi."
         ]
       },

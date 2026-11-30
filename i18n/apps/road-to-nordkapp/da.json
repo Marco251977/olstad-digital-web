@@ -34,7 +34,7 @@
       {
         "heading": "Dele omgange med venner",
         "body": [
-          "Med «{{pgShare}}» slået til (det er standard) får dem, du kører med, også din omgangstid og optagelsen af dit løb. Med «{{pgSendFriend}}» kan du sende din bedste omgang til én ven. Den sendes kun, hvis vennen trykker på «{{pgAccept}}». Omgangene gemmes på vennernes enheder.",
+          "Med «{{pgShare}}» slået til (det er standard) får dem, du kører med, også din omgangstid og optagelsen af dit løb. Med «{{pgSendFriend}}» kan du sende et af dine løb (hele løbet med optagelse) til én ven. Det sendes kun, hvis vennen trykker på «{{pgAccept}}». Det, du sender, gemmes på vennernes enheder.",
           "Slår du «{{pgShare}}» fra, sendes der ingen omgange fra dig. Kaldenavn, bil, farve og bilens placering sendes stadig under løb på wifi, fordi det er nødvendigt for at køre sammen. Vil du ikke vise dit kaldenavn, kan du lade være med at køre løb på wifi."
         ]
       },

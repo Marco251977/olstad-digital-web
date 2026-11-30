@@ -34,7 +34,7 @@
       {
         "heading": "Partager ses tours avec des amis",
         "body": [
-          "Avec « {{pgShare}} » activé (par défaut), les personnes avec qui vous courez reçoivent aussi votre temps au tour et l’enregistrement de votre course. Avec « {{pgSendFriend}} », vous pouvez envoyer votre meilleur tour à un ami. Il n’est envoyé que si votre ami appuie sur « {{pgAccept}} ». Les tours sont stockés sur les appareils de vos amis.",
+          "Avec « {{pgShare}} » activé (par défaut), les personnes avec qui vous courez reçoivent aussi votre temps au tour et l’enregistrement de votre course. Avec « {{pgSendFriend}} », vous pouvez envoyer l’une de vos courses (la course entière avec son enregistrement) à un ami. Elle n’est envoyée que si votre ami appuie sur « {{pgAccept}} ». Ce que vous envoyez est stocké sur les appareils de vos amis.",
           "Si vous désactivez « {{pgShare}} », aucun tour n’est envoyé de votre part. Le pseudo, la voiture, la couleur et la position de la voiture restent envoyés pendant les courses en Wi-Fi, car ils sont nécessaires pour courir ensemble. Si vous ne voulez pas montrer votre pseudo, vous pouvez ne pas faire de courses en Wi-Fi."
         ]
       },

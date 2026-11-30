@@ -34,7 +34,7 @@
       {
         "heading": "Udostępnianie okrążeń znajomym",
         "body": [
-          "Gdy opcja „{{pgShare}}” jest włączona (domyślnie), osoby, z którymi się ścigasz, dostają też Twój czas okrążenia i nagranie Twojego wyścigu. Za pomocą „{{pgSendFriend}}” możesz wysłać swoje najlepsze okrążenie jednemu znajomemu. Zostanie wysłane tylko wtedy, gdy znajomy dotknie „{{pgAccept}}”. Okrążenia są przechowywane na urządzeniach znajomych.",
+          "Gdy opcja „{{pgShare}}” jest włączona (domyślnie), osoby, z którymi się ścigasz, dostają też Twój czas okrążenia i nagranie Twojego wyścigu. Za pomocą „{{pgSendFriend}}” możesz wysłać jeden ze swoich wyścigów (cały wyścig z nagraniem) jednemu znajomemu. Zostanie wysłany tylko wtedy, gdy znajomy dotknie „{{pgAccept}}”. To, co wysyłasz, jest przechowywane na urządzeniach znajomych.",
           "Jeśli wyłączysz „{{pgShare}}”, żadne okrążenia nie są od Ciebie wysyłane. Pseudonim, auto, kolor i pozycja auta są nadal wysyłane podczas wyścigów przez Wi-Fi, bo są potrzebne do wspólnej jazdy. Jeśli nie chcesz pokazywać pseudonimu, możesz nie brać udziału w wyścigach przez Wi-Fi."
         ]
       },

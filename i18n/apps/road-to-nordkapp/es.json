@@ -34,7 +34,7 @@
       {
         "heading": "Compartir vueltas con amigos",
         "body": [
-          "Con «{{pgShare}}» activado (opción predeterminada), las personas con las que corres reciben también tu tiempo por vuelta y la grabación de tu carrera. Con «{{pgSendFriend}}» puedes enviar tu mejor vuelta a un amigo. Solo se envía si tu amigo toca «{{pgAccept}}». Las vueltas se guardan en los dispositivos de tus amigos.",
+          "Con «{{pgShare}}» activado (opción predeterminada), las personas con las que corres reciben también tu tiempo por vuelta y la grabación de tu carrera. Con «{{pgSendFriend}}» puedes enviar una de tus carreras (la carrera completa con su grabación) a un amigo. Solo se envía si tu amigo toca «{{pgAccept}}». Lo que envías se guarda en los dispositivos de tus amigos.",
           "Si desactivas «{{pgShare}}», no se envía ninguna vuelta tuya. El apodo, el coche, el color y la posición del coche se siguen enviando durante las carreras por wifi, porque son necesarios para correr juntos. Si no quieres mostrar tu apodo, puedes no participar en carreras por wifi."
         ]
       },

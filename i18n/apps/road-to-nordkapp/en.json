@@ -34,7 +34,7 @@
       {
         "heading": "Sharing laps with friends",
         "body": [
-          "With “{{pgShare}}” on (the default), the people you race with also receive your lap time and the recording of your race. With “{{pgSendFriend}}” you can send your best lap to one friend. It is only sent if your friend taps “{{pgAccept}}”. The laps are stored on your friends' devices.",
+          "With “{{pgShare}}” on (the default), the people you race with also receive your lap time and the recording of your race. With “{{pgSendFriend}}” you can send one of your races (the whole race with its recording) to one friend. It is only sent if your friend taps “{{pgAccept}}”. What you send is stored on your friends' devices.",
           "If you turn off “{{pgShare}}”, no laps are sent from you. Your nickname, car, colour and your car's position are still sent during Wi-Fi races, because they are needed to race together. If you do not want to show your nickname, you can skip Wi-Fi races."
         ]
       },

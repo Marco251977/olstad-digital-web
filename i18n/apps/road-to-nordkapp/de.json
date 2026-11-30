@@ -34,7 +34,7 @@
       {
         "heading": "Runden mit Freunden teilen",
         "body": [
-          "Ist „{{pgShare}}“ eingeschaltet (Standard), erhalten die, mit denen du fährst, auch deine Rundenzeit und die Aufzeichnung deines Rennens. Mit „{{pgSendFriend}}“ kannst du deine beste Runde an einen Freund senden. Sie wird nur gesendet, wenn er auf „{{pgAccept}}“ tippt. Die Runden werden auf den Geräten deiner Freunde gespeichert.",
+          "Ist „{{pgShare}}“ eingeschaltet (Standard), erhalten die, mit denen du fährst, auch deine Rundenzeit und die Aufzeichnung deines Rennens. Mit „{{pgSendFriend}}“ kannst du eines deiner Rennen (das ganze Rennen mit Aufzeichnung) an einen Freund senden. Es wird nur gesendet, wenn er auf „{{pgAccept}}“ tippt. Was du sendest, wird auf den Geräten deiner Freunde gespeichert.",
           "Schaltest du „{{pgShare}}“ aus, werden keine Runden von dir gesendet. Spitzname, Auto, Farbe und die Position des Autos werden bei Rennen im WLAN weiterhin gesendet, weil das zum gemeinsamen Fahren nötig ist. Willst du deinen Spitznamen nicht zeigen, kannst du auf Rennen im WLAN verzichten."
         ]
       },

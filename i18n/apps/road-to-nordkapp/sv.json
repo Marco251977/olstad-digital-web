@@ -34,7 +34,7 @@
       {
         "heading": "Dela varv med vänner",
         "body": [
-          "Med ”{{pgShare}}” påslaget (det är standard) får de du kör med också din varvtid och inspelningen av ditt lopp. Med ”{{pgSendFriend}}” kan du skicka ditt bästa varv till en vän. Det skickas bara om vännen trycker på ”{{pgAccept}}”. Varven sparas på vännernas enheter.",
+          "Med ”{{pgShare}}” påslaget (det är standard) får de du kör med också din varvtid och inspelningen av ditt lopp. Med ”{{pgSendFriend}}” kan du skicka ett av dina lopp (hela loppet med inspelning) till en vän. Det skickas bara om vännen trycker på ”{{pgAccept}}”. Det du skickar sparas på vännernas enheter.",
           "Stänger du av ”{{pgShare}}” skickas inga varv från dig. Smeknamn, bil, färg och bilens plats skickas fortfarande under lopp på wifi, eftersom det behövs för att köra tillsammans. Vill du inte visa ditt smeknamn kan du låta bli att köra lopp på wifi."
         ]
       },
