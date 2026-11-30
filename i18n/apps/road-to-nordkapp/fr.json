@@ -6,13 +6,54 @@
       {
         "heading": "En bref",
         "body": [
-          "Le jeu n’a ni compte, ni publicité, ni suivi, ni analyse de votre façon de jouer. Les seules informations envoyées par le jeu sont celles nécessaires à l’achat de {{fullRoadtrip}}, et les données d’achat servent aussi à des statistiques de ventes dans RevenueCat."
+          "Le jeu n’a ni compte, ni publicité, ni suivi, ni analyse de votre façon de jouer. Les seules informations envoyées par le jeu sur Internet sont celles nécessaires à l’achat de {{fullRoadtrip}}, et les données d’achat servent aussi à des statistiques de ventes dans RevenueCat. Dans {{pgName}}, vous pouvez aussi faire la course avec des amis sur le même Wi-Fi. Les données sont alors envoyées directement entre les appareils, chiffrées, et jamais sur Internet ni à nous (voir ci-dessous)."
         ]
       },
       {
         "heading": "Ce qui est stocké sur votre appareil",
         "body": [
           "Les réglages, la progression, les points de contrôle, les étoiles, les points et les meilleurs temps, ainsi que le fait que vous ayez acheté ou non {{fullRoadtrip}}, sont stockés uniquement sur votre appareil. Nous n’y avons pas accès. Ces données sont supprimées lorsque vous désinstallez le jeu (ou conservées dans la sauvegarde de votre appareil, si vous en utilisez une)."
+        ]
+      },
+      {
+        "heading": "{{pgName}} (à partir de la version 1.1)",
+        "body": [
+          "{{pgName}} est un circuit à part dans le jeu, où vous pouvez faire la course contre l’ordinateur ou contre des amis sur le même Wi-Fi. Il n’a ni compte, ni serveur, ni chat.",
+          "Vous choisissez un pseudo (16 caractères maximum). Les mots grossiers et offensants sont refusés par un filtre sur votre appareil. Votre pseudo ne nous est pas envoyé pour vérification, et les pseudos venant d’autres appareils passent par le même filtre avant d’être affichés.",
+          "Votre pseudo, vos records et les tours de vos amis sur le tableau des records ({{pgMine}} et {{pgFriends}}) ainsi que les enregistrements des tours sont stockés uniquement sur votre appareil (et dans la sauvegarde de l’appareil, si vous l’utilisez). Un enregistrement montre comment la voiture s’est déplacée sur le circuit, pas où vous êtes. Nous n’avons accès à rien de tout cela."
+        ]
+      },
+      {
+        "heading": "Faire la course avec des amis sur le même Wi-Fi",
+        "body": [
+          "Quand vous faites la course avec des amis sur le même Wi-Fi, les appareils s’envoient directement le pseudo, la voiture, la couleur et la position de la voiture sur le circuit via le réseau local, de façon chiffrée. Rien de cela n’est envoyé sur Internet ni à nous, et nous n’y avons pas accès.",
+          "Pour que vous puissiez vous trouver, votre appareil indique aux autres appareils du même réseau s’il y a une course à rejoindre. Cette réponse ne contient pas votre pseudo. Les adresses IP du réseau local servent uniquement à relier les appareils et ne sont pas enregistrées.",
+          "Aucun chat, aucune photo, aucun son, aucun contact et aucune position ne sont envoyés."
+        ]
+      },
+      {
+        "heading": "Partager ses tours avec des amis",
+        "body": [
+          "Avec « {{pgShare}} » activé (par défaut), les personnes avec qui vous courez reçoivent aussi votre temps au tour et l’enregistrement de votre course. Avec « {{pgSendFriend}} », vous pouvez envoyer votre meilleur tour à un ami. Il n’est envoyé que si votre ami appuie sur « {{pgAccept}} ». Les tours sont stockés sur les appareils de vos amis.",
+          "Si vous désactivez « {{pgShare}} », aucun tour n’est envoyé de votre part. Le pseudo, la voiture, la couleur et la position de la voiture restent envoyés pendant les courses en Wi-Fi, car ils sont nécessaires pour courir ensemble. Si vous ne voulez pas montrer votre pseudo, vous pouvez ne pas faire de courses en Wi-Fi."
+        ]
+      },
+      {
+        "heading": "Autorisation d’accès au réseau local",
+        "body": [
+          "Sur iPhone et iPad, le système demande l’autorisation d’utiliser le réseau local la première fois que {{pgName}} en a besoin. L’autorisation sert uniquement à trouver des amis sur le même Wi-Fi et à faire la course avec eux. Si vous refusez, le reste du jeu fonctionne comme avant, mais les courses en Wi-Fi et « {{pgSendFriend}} » ne fonctionnent pas. Vous pouvez modifier ce choix plus tard dans les réglages de l’appareil."
+        ]
+      },
+      {
+        "heading": "Supprimer vos données dans {{pgName}}",
+        "list": [
+          "le tour d’un ami : appuyez sur « {{pgDelete}} » sur sa ligne sous {{pgFriends}} dans le tableau des records. L’enregistrement est supprimé avec la ligne,",
+          "tous les records : « {{pgReset}} » supprime toutes les lignes de l’appareil, les vôtres et celles de vos amis, avec les enregistrements,",
+          "votre pseudo : il peut être modifié à tout moment et il est supprimé avec le jeu,",
+          "tout : désinstallez le jeu. Le pseudo, les records, les enregistrements et les réglages sont alors supprimés de l’appareil."
+        ],
+        "after": [
+          "Les tours que vous avez envoyés ou partagés restent sur les appareils de vos amis jusqu’à ce qu’ils les suppriment. Nous n’en avons aucune copie et ne pouvons pas les supprimer pour vous."
         ]
       },
       {

@@ -9,7 +9,15 @@
       "restore": "Restore purchases",
       "route": "Route",
       "fullRoadtrip": "Full Roadtrip",
-      "purchaseDesc": "Stages 5–11, from Trondheim to Nordkapp. One purchase, no subscription and no ads."
+      "purchaseDesc": "Stages 5–11, from Trondheim to Nordkapp. One purchase, no subscription and no ads.",
+      "pgName": "Polar Playground",
+      "pgShare": "Share my laps with friends",
+      "pgSendFriend": "Send to a friend",
+      "pgAccept": "Accept",
+      "pgDelete": "Delete",
+      "pgReset": "Reset record board",
+      "pgFriends": "Friends",
+      "pgMine": "Mine"
     },
     "es": {
       "settings": "Ajustes",
@@ -19,7 +27,15 @@
       "restore": "Restaurar compras",
       "route": "Ruta",
       "fullRoadtrip": "Full Roadtrip",
-      "purchaseDesc": "Etapas 5–11, de Trondheim a Nordkapp. Un solo pago, sin suscripción ni anuncios."
+      "purchaseDesc": "Etapas 5–11, de Trondheim a Nordkapp. Un solo pago, sin suscripción ni anuncios.",
+      "pgName": "Polar Playground",
+      "pgShare": "Compartir mis vueltas con amigos",
+      "pgSendFriend": "Enviar a un amigo",
+      "pgAccept": "Aceptar",
+      "pgDelete": "Eliminar",
+      "pgReset": "Borrar la tabla de récords",
+      "pgFriends": "Amigos",
+      "pgMine": "Mías"
     },
     "pt-BR": {
       "settings": "Configurações",
@@ -29,7 +45,15 @@
       "restore": "Restaurar compras",
       "route": "Rota",
       "fullRoadtrip": "Full Roadtrip",
-      "purchaseDesc": "Etapas 5–11, de Trondheim até Nordkapp. Uma compra única, sem assinatura e sem anúncios."
+      "purchaseDesc": "Etapas 5–11, de Trondheim até Nordkapp. Uma compra única, sem assinatura e sem anúncios.",
+      "pgName": "Polar Playground",
+      "pgShare": "Compartilhar minhas voltas com amigos",
+      "pgSendFriend": "Enviar para um amigo",
+      "pgAccept": "Aceitar",
+      "pgDelete": "Excluir",
+      "pgReset": "Zerar o quadro de recordes",
+      "pgFriends": "Amigos",
+      "pgMine": "Minhas"
     },
     "fr": {
       "settings": "Réglages",
@@ -39,7 +63,15 @@
       "restore": "Restaurer les achats",
       "route": "Itinéraire",
       "fullRoadtrip": "Full Roadtrip",
-      "purchaseDesc": "Étapes 5 à 11, de Trondheim à Nordkapp. Un seul achat, sans abonnement ni publicité."
+      "purchaseDesc": "Étapes 5 à 11, de Trondheim à Nordkapp. Un seul achat, sans abonnement ni publicité.",
+      "pgName": "Polar Playground",
+      "pgShare": "Partager mes tours avec des amis",
+      "pgSendFriend": "Envoyer à un ami",
+      "pgAccept": "Accepter",
+      "pgDelete": "Supprimer",
+      "pgReset": "Réinitialiser les records",
+      "pgFriends": "Amis",
+      "pgMine": "Les miens"
     },
     "de": {
       "settings": "Einstellungen",
@@ -49,7 +81,15 @@
       "restore": "Käufe wiederherstellen",
       "route": "Route",
       "fullRoadtrip": "Full Roadtrip",
-      "purchaseDesc": "Etappe 5–11, von Trondheim zum Nordkapp. Ein einmaliger Kauf, ohne Abo und ohne Werbung."
+      "purchaseDesc": "Etappe 5–11, von Trondheim zum Nordkapp. Ein einmaliger Kauf, ohne Abo und ohne Werbung.",
+      "pgName": "Polar Playground",
+      "pgShare": "Meine Runden mit Freunden teilen",
+      "pgSendFriend": "An Freunde senden",
+      "pgAccept": "Annehmen",
+      "pgDelete": "Löschen",
+      "pgReset": "Rekordliste zurücksetzen",
+      "pgFriends": "Freunde",
+      "pgMine": "Meine"
     },
     "it": {
       "settings": "Impostazioni",
@@ -59,7 +99,15 @@
       "restore": "Ripristina acquisti",
       "route": "Percorso",
       "fullRoadtrip": "Full Roadtrip",
-      "purchaseDesc": "Tappe 5–11, da Trondheim a Nordkapp. Un solo acquisto, senza abbonamento e senza pubblicità."
+      "purchaseDesc": "Tappe 5–11, da Trondheim a Nordkapp. Un solo acquisto, senza abbonamento e senza pubblicità.",
+      "pgName": "Polar Playground",
+      "pgShare": "Condividi i miei giri con gli amici",
+      "pgSendFriend": "Invia a un amico",
+      "pgAccept": "Accetta",
+      "pgDelete": "Elimina",
+      "pgReset": "Azzera i record",
+      "pgFriends": "Amici",
+      "pgMine": "Miei"
     },
     "ja": {
       "settings": "設定",
@@ -69,7 +117,15 @@
       "restore": "購入を復元",
       "route": "ルート",
       "fullRoadtrip": "Full Roadtrip",
-      "purchaseDesc": "ステージ5〜11、TrondheimからNordkappまで。一度の購入で、サブスクリプションも広告もありません。"
+      "purchaseDesc": "ステージ5〜11、TrondheimからNordkappまで。一度の購入で、サブスクリプションも広告もありません。",
+      "pgName": "Polar Playground",
+      "pgShare": "自分の周回を友だちと共有",
+      "pgSendFriend": "友だちに送る",
+      "pgAccept": "受け取る",
+      "pgDelete": "削除",
+      "pgReset": "記録ボードをリセット",
+      "pgFriends": "友だち",
+      "pgMine": "自分"
     },
     "ko": {
       "settings": "설정",
@@ -79,7 +135,15 @@
       "restore": "구매 복원",
       "route": "경로",
       "fullRoadtrip": "Full Roadtrip",
-      "purchaseDesc": "스테이지 5–11, Trondheim에서 Nordkapp까지. 한 번 구매로 끝, 구독도 광고도 없습니다."
+      "purchaseDesc": "스테이지 5–11, Trondheim에서 Nordkapp까지. 한 번 구매로 끝, 구독도 광고도 없습니다.",
+      "pgName": "Polar Playground",
+      "pgShare": "내 랩을 친구와 공유",
+      "pgSendFriend": "친구에게 보내기",
+      "pgAccept": "받기",
+      "pgDelete": "삭제",
+      "pgReset": "기록판 초기화",
+      "pgFriends": "친구",
+      "pgMine": "내 기록"
     },
     "zh-Hans": {
       "settings": "设置",
@@ -89,7 +153,15 @@
       "restore": "恢复购买",
       "route": "路线",
       "fullRoadtrip": "Full Roadtrip",
-      "purchaseDesc": "第5–11赛段，从 Trondheim 到 Nordkapp。一次购买，无订阅，无广告。"
+      "purchaseDesc": "第5–11赛段，从 Trondheim 到 Nordkapp。一次购买，无订阅，无广告。",
+      "pgName": "Polar Playground",
+      "pgShare": "与好友分享我的单圈",
+      "pgSendFriend": "发给朋友",
+      "pgAccept": "接收",
+      "pgDelete": "删除",
+      "pgReset": "重置纪录榜",
+      "pgFriends": "好友",
+      "pgMine": "我的"
     },
     "nb": {
       "settings": "Innstillinger",
@@ -99,7 +171,15 @@
       "restore": "Gjenopprett kjøp",
       "route": "Ruten",
       "fullRoadtrip": "Full Roadtrip",
-      "purchaseDesc": "Etappe 5–11, fra Trondheim til Nordkapp. Ett kjøp, uten abonnement og uten reklame."
+      "purchaseDesc": "Etappe 5–11, fra Trondheim til Nordkapp. Ett kjøp, uten abonnement og uten reklame.",
+      "pgName": "Polar Playground",
+      "pgShare": "Del mine runder med venner",
+      "pgSendFriend": "Send til en venn",
+      "pgAccept": "Ta imot",
+      "pgDelete": "Slett",
+      "pgReset": "Nullstill rekordtavla",
+      "pgFriends": "Venner",
+      "pgMine": "Mine"
     },
     "nl": {
       "settings": "Instellingen",
@@ -109,7 +189,15 @@
       "restore": "Aankopen herstellen",
       "route": "Route",
       "fullRoadtrip": "Full Roadtrip",
-      "purchaseDesc": "Etappes 5–11, van Trondheim naar Nordkapp. Eén aankoop, geen abonnement en geen advertenties."
+      "purchaseDesc": "Etappes 5–11, van Trondheim naar Nordkapp. Eén aankoop, geen abonnement en geen advertenties.",
+      "pgName": "Polar Playground",
+      "pgShare": "Mijn ronden delen met vrienden",
+      "pgSendFriend": "Stuur naar een vriend",
+      "pgAccept": "Accepteren",
+      "pgDelete": "Verwijderen",
+      "pgReset": "Recordbord wissen",
+      "pgFriends": "Vrienden",
+      "pgMine": "Mijn"
     },
     "sv": {
       "settings": "Inställningar",
@@ -119,7 +207,15 @@
       "restore": "Återställ köp",
       "route": "Rutten",
       "fullRoadtrip": "Full Roadtrip",
-      "purchaseDesc": "Etapp 5–11, från Trondheim till Nordkapp. Ett köp, utan prenumeration och utan reklam."
+      "purchaseDesc": "Etapp 5–11, från Trondheim till Nordkapp. Ett köp, utan prenumeration och utan reklam.",
+      "pgName": "Polar Playground",
+      "pgShare": "Dela mina varv med vänner",
+      "pgSendFriend": "Skicka till en vän",
+      "pgAccept": "Ta emot",
+      "pgDelete": "Radera",
+      "pgReset": "Nollställ rekordtavlan",
+      "pgFriends": "Vänner",
+      "pgMine": "Mina"
     },
     "pl": {
       "settings": "Ustawienia",
@@ -129,7 +225,15 @@
       "restore": "Przywróć zakupy",
       "route": "Trasa",
       "fullRoadtrip": "Full Roadtrip",
-      "purchaseDesc": "Etapy 5–11, z Trondheim na Nordkapp. Jeden zakup, bez subskrypcji i bez reklam."
+      "purchaseDesc": "Etapy 5–11, z Trondheim na Nordkapp. Jeden zakup, bez subskrypcji i bez reklam.",
+      "pgName": "Polar Playground",
+      "pgShare": "Udostępniaj moje okrążenia znajomym",
+      "pgSendFriend": "Wyślij znajomemu",
+      "pgAccept": "Przyjmij",
+      "pgDelete": "Usuń",
+      "pgReset": "Wyczyść tablicę rekordów",
+      "pgFriends": "Znajomi",
+      "pgMine": "Moje"
     },
     "fi": {
       "settings": "Asetukset",
@@ -139,7 +243,15 @@
       "restore": "Palauta ostokset",
       "route": "Reitti",
       "fullRoadtrip": "Full Roadtrip",
-      "purchaseDesc": "Etapit 5–11 Trondheimista Nordkappiin. Kertaostos, ei tilausta eikä mainoksia."
+      "purchaseDesc": "Etapit 5–11 Trondheimista Nordkappiin. Kertaostos, ei tilausta eikä mainoksia.",
+      "pgName": "Polar Playground",
+      "pgShare": "Jaa kierrokseni ystävien kanssa",
+      "pgSendFriend": "Lähetä kaverille",
+      "pgAccept": "Ota vastaan",
+      "pgDelete": "Poista",
+      "pgReset": "Nollaa ennätyslista",
+      "pgFriends": "Ystävät",
+      "pgMine": "Omat"
     },
     "da": {
       "settings": "Indstillinger",
@@ -149,7 +261,15 @@
       "restore": "Gendan køb",
       "route": "Ruten",
       "fullRoadtrip": "Full Roadtrip",
-      "purchaseDesc": "Etape 5–11, fra Trondheim til Nordkapp. Ét køb, uden abonnement og uden reklamer."
+      "purchaseDesc": "Etape 5–11, fra Trondheim til Nordkapp. Ét køb, uden abonnement og uden reklamer.",
+      "pgName": "Polar Playground",
+      "pgShare": "Del mine omgange med venner",
+      "pgSendFriend": "Send til en ven",
+      "pgAccept": "Tag imod",
+      "pgDelete": "Slet",
+      "pgReset": "Nulstil rekordtavlen",
+      "pgFriends": "Venner",
+      "pgMine": "Mine"
     },
     "ar": {
       "settings": "الإعدادات",
@@ -159,7 +279,15 @@
       "restore": "استعادة المشتريات",
       "route": "المسار",
       "fullRoadtrip": "Full Roadtrip",
-      "purchaseDesc": "المراحل 5–11، من Trondheim إلى Nordkapp. شراء واحد، بلا اشتراك وبلا إعلانات."
+      "purchaseDesc": "المراحل 5–11، من Trondheim إلى Nordkapp. شراء واحد، بلا اشتراك وبلا إعلانات.",
+      "pgName": "Polar Playground",
+      "pgShare": "شارك لفاتي مع الأصدقاء",
+      "pgSendFriend": "أرسل إلى صديق",
+      "pgAccept": "قبول",
+      "pgDelete": "حذف",
+      "pgReset": "إعادة تعيين لوحة الأرقام القياسية",
+      "pgFriends": "الأصدقاء",
+      "pgMine": "لي"
     },
     "hi": {
       "settings": "सेटिंग्स",
@@ -169,7 +297,15 @@
       "restore": "ख़रीदारी बहाल करें",
       "route": "रूट",
       "fullRoadtrip": "Full Roadtrip",
-      "purchaseDesc": "स्टेज 5–11, Trondheim से Nordkapp तक। एक ही ख़रीदारी, न सदस्यता और न विज्ञापन।"
+      "purchaseDesc": "स्टेज 5–11, Trondheim से Nordkapp तक। एक ही ख़रीदारी, न सदस्यता और न विज्ञापन।",
+      "pgName": "Polar Playground",
+      "pgShare": "मेरे लैप दोस्तों के साथ साझा करें",
+      "pgSendFriend": "दोस्त को भेजें",
+      "pgAccept": "स्वीकार करें",
+      "pgDelete": "हटाएँ",
+      "pgReset": "रिकॉर्ड बोर्ड रीसेट करें",
+      "pgFriends": "दोस्त",
+      "pgMine": "मेरे"
     },
     "tr": {
       "settings": "Ayarlar",
@@ -179,7 +315,15 @@
       "restore": "Satın alımları geri yükle",
       "route": "Rota",
       "fullRoadtrip": "Full Roadtrip",
-      "purchaseDesc": "Etap 5–11, Trondheim'dan Nordkapp'a. Tek seferlik satın alma; abonelik ve reklam yok."
+      "purchaseDesc": "Etap 5–11, Trondheim'dan Nordkapp'a. Tek seferlik satın alma; abonelik ve reklam yok.",
+      "pgName": "Polar Playground",
+      "pgShare": "Turlarımı arkadaşlarla paylaş",
+      "pgSendFriend": "Bir arkadaşa gönder",
+      "pgAccept": "Kabul et",
+      "pgDelete": "Sil",
+      "pgReset": "Rekor tablosunu sıfırla",
+      "pgFriends": "Arkadaşlar",
+      "pgMine": "Benim"
     }
   }
 }

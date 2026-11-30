@@ -6,13 +6,54 @@
       {
         "heading": "Kort fortalt",
         "body": [
-          "Spillet har ingen konto, ingen reklamer, ingen sporing og ingen analyse af, hvordan du spiller. Det eneste, der sendes fra spillet, er det, der skal til for købet af {{fullRoadtrip}}, og købsoplysningerne bruges også til salgsstatistik i RevenueCat."
+          "Spillet har ingen konto, ingen reklamer, ingen sporing og ingen analyse af, hvordan du spiller. Det eneste, der sendes fra spillet til internettet, er det, der skal til for købet af {{fullRoadtrip}}, og købsoplysningerne bruges også til salgsstatistik i RevenueCat. I {{pgName}} kan du også køre med venner på samme wifi. Så sendes data direkte mellem enhederne, krypteret, og aldrig til internettet eller til os (se nedenfor)."
         ]
       },
       {
         "heading": "Det, der gemmes på din enhed",
         "body": [
           "Indstillinger, fremskridt, kontrolposter, stjerner, point og bedste tider samt om du har købt {{fullRoadtrip}}, gemmes kun på din enhed. Vi har ikke adgang til dem. De slettes, når du afinstallerer spillet (en kopi kan ligge i enhedens egen sikkerhedskopi, hvis du bruger en)."
+        ]
+      },
+      {
+        "heading": "{{pgName}} (fra version 1.1)",
+        "body": [
+          "{{pgName}} er en særskilt bane i spillet, hvor du kan køre om kap med computeren eller med venner på samme wifi. Den har ingen konto, ingen server og ingen chat.",
+          "Du vælger et kaldenavn (højst 16 tegn). Grove og stødende ord afvises af et filter på din enhed. Kaldenavnet sendes ikke til os til kontrol, og kaldenavne fra andre enheder går gennem det samme filter, før de vises.",
+          "Dit kaldenavn, dine rekorder og vennernes omgange på rekordtavlen ({{pgMine}} og {{pgFriends}}) og optagelserne af omgangene gemmes kun på din enhed (og i enhedens egen sikkerhedskopi, hvis du bruger den). En optagelse viser, hvordan bilen bevægede sig på banen, ikke hvor du er. Vi har ikke adgang til noget af det."
+        ]
+      },
+      {
+        "heading": "Køre med venner på samme wifi",
+        "body": [
+          "Når du kører med venner på samme wifi, sender enhederne kaldenavn, bil, farve og bilens placering på banen direkte til hinanden i det lokale netværk, krypteret. Intet af det sendes til internettet eller til os, og vi har ingen adgang til det.",
+          "For at I kan finde hinanden, svarer din enhed andre enheder i samme netværk, om der er et løb at deltage i. Svaret indeholder ikke dit kaldenavn. IP-adresserne i det lokale netværk bruges kun til at forbinde enhederne og gemmes ikke.",
+          "Der sendes ingen chat, billeder, lyd, kontakter eller placering."
+        ]
+      },
+      {
+        "heading": "Dele omgange med venner",
+        "body": [
+          "Med «{{pgShare}}» slået til (det er standard) får dem, du kører med, også din omgangstid og optagelsen af dit løb. Med «{{pgSendFriend}}» kan du sende din bedste omgang til én ven. Den sendes kun, hvis vennen trykker på «{{pgAccept}}». Omgangene gemmes på vennernes enheder.",
+          "Slår du «{{pgShare}}» fra, sendes der ingen omgange fra dig. Kaldenavn, bil, farve og bilens placering sendes stadig under løb på wifi, fordi det er nødvendigt for at køre sammen. Vil du ikke vise dit kaldenavn, kan du lade være med at køre løb på wifi."
+        ]
+      },
+      {
+        "heading": "Tilladelse til lokalt netværk",
+        "body": [
+          "På iPhone og iPad beder systemet om lov til at bruge lokalt netværk, første gang {{pgName}} har brug for det. Tilladelsen bruges kun til at finde og køre med venner på samme wifi. Siger du nej, virker resten af spillet som før, men løb på wifi og «{{pgSendFriend}}» virker ikke. Du kan ændre valget senere i enhedens indstillinger."
+        ]
+      },
+      {
+        "heading": "Sådan sletter du dine data i {{pgName}}",
+        "list": [
+          "en vens omgang: tryk på «{{pgDelete}}» på rækken under {{pgFriends}} på rekordtavlen. Optagelsen slettes sammen med rækken,",
+          "alle rekorder: «{{pgReset}}» sletter alle rækker på enheden, både dine og vennernes, med optagelserne,",
+          "kaldenavnet: kan ændres når som helst og slettes sammen med spillet,",
+          "alt: afinstaller spillet. Så slettes kaldenavn, rekorder, optagelser og indstillinger fra enheden."
+        ],
+        "after": [
+          "Omgange, du har sendt eller delt, ligger på vennernes enheder, til de sletter dem. Vi har ingen kopi og kan ikke slette dem for dig."
         ]
       },
       {

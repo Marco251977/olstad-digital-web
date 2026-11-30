@@ -32,10 +32,28 @@ test('menu paths point the way the language reads (→, right to left ←)', () 
   }
 });
 
-test('no store or platform named on any language (the pages are linked from both stores)', () => {
+// Marco 30.11 (1.1): iPhone and iPad named only where needed – the local network permission, which only they ask for.
+const permissionSection = (texts) => texts.privacy.sections.findIndex((s) => strings(s).some((x) => /iPhon|iPad/u.test(x)));
+
+test('no store or platform named on any language (the pages are linked from both stores), iPhone/iPad only in the permission', () => {
+  const source = permissionSection(JSON.parse(read('i18n/apps/road-to-nordkapp/nb.json')));
+  assert.ok(source > 0, 'nb: the local network permission');
   for (const l of CORE_LANGUAGES) {
-    const text = read(`i18n/apps/road-to-nordkapp/${l.code}.json`);
-    assert.doesNotMatch(text, /Apple|Google|App Store|Play|iPhone|iPad|iOS|Android/u, l.code);
+    const texts = JSON.parse(read(`i18n/apps/road-to-nordkapp/${l.code}.json`));
+    assert.doesNotMatch(JSON.stringify(texts), /Apple|Google|App Store|\bPlay\b|iOS|Android/u, l.code);
+    const named = strings(texts).filter((x) => /iPhon|iPad/u.test(x));
+    assert.equal(named.length, 1, `${l.code}: iPhone/iPad named once`);
+    assert.equal(permissionSection(texts), source, `${l.code}: iPhone/iPad only in the permission`);
+  }
+});
+
+test('Polar Playground (1.1): its buttons and boards in the game’s own words (i18n/playground/*.po), on every language', () => {
+  for (const l of CORE_LANGUAGES) {
+    for (const k of ['pgName', 'pgShare', 'pgSendFriend', 'pgAccept', 'pgDelete', 'pgReset', 'pgFriends', 'pgMine']) assert.ok(labels[l.code][k], `${l.code} ${k}`);
+    const html = read(`${l.code}/road-to-nordkapp/privacy.html`);
+    const esc = (v) => v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/'/g, '&#39;');
+    for (const k of ['pgShare', 'pgSendFriend', 'pgAccept', 'pgReset']) assert.ok(html.includes(labels[l.code][k]) || html.includes(esc(labels[l.code][k])), `${l.code} privacy: ${k}`);
+    assert.doesNotMatch(html, /\{\{\w+\}\}/, `${l.code}: a placeholder left`);
   }
 });
 

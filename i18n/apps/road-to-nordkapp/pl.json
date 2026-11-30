@@ -6,13 +6,54 @@
       {
         "heading": "W skrócie",
         "body": [
-          "W grze nie ma kont, reklam, śledzenia ani analityki tego, jak grasz. Z gry wysyłane są wyłącznie informacje potrzebne do zakupu {{fullRoadtrip}}, a dane zakupu są też wykorzystywane do statystyk sprzedaży w RevenueCat."
+          "W grze nie ma kont, reklam, śledzenia ani analityki tego, jak grasz. Z gry do internetu wysyłane są wyłącznie informacje potrzebne do zakupu {{fullRoadtrip}}, a dane zakupu są też wykorzystywane do statystyk sprzedaży w RevenueCat. W {{pgName}} możesz też ścigać się ze znajomymi w tej samej sieci Wi-Fi. Dane są wtedy wysyłane bezpośrednio między urządzeniami, zaszyfrowane, i nigdy do internetu ani do nas (patrz niżej)."
         ]
       },
       {
         "heading": "Przechowywane na Twoim urządzeniu",
         "body": [
           "Ustawienia, postępy, punkty kontrolne, gwiazdki, punkty i najlepsze czasy oraz informacja, czy kupiłeś {{fullRoadtrip}}, są przechowywane wyłącznie na Twoim urządzeniu. Nie mamy do nich dostępu. Zostają usunięte, gdy odinstalujesz grę (albo pozostają we własnej kopii zapasowej urządzenia, jeśli z niej korzystasz)."
+        ]
+      },
+      {
+        "heading": "{{pgName}} (od wersji 1.1)",
+        "body": [
+          "{{pgName}} to osobny tor w grze, na którym możesz ścigać się z komputerem albo ze znajomymi w tej samej sieci Wi-Fi. Nie ma tam kont, serwera ani czatu.",
+          "Wybierasz pseudonim (maksymalnie 16 znaków). Wulgarne i obraźliwe słowa są odrzucane przez filtr na Twoim urządzeniu. Pseudonim nie jest wysyłany do nas do sprawdzenia, a pseudonimy z innych urządzeń przechodzą przez ten sam filtr, zanim zostaną wyświetlone.",
+          "Twój pseudonim, Twoje rekordy i okrążenia znajomych na tablicy rekordów ({{pgMine}} i {{pgFriends}}) oraz nagrania okrążeń są przechowywane tylko na Twoim urządzeniu (i w kopii zapasowej urządzenia, jeśli z niej korzystasz). Nagranie pokazuje, jak auto poruszało się po torze, a nie gdzie jesteś. Nie mamy dostępu do żadnej z tych danych."
+        ]
+      },
+      {
+        "heading": "Wyścigi ze znajomymi w tej samej sieci Wi-Fi",
+        "body": [
+          "Gdy ścigasz się ze znajomymi w tej samej sieci Wi-Fi, urządzenia wysyłają sobie bezpośrednio pseudonim, auto, kolor i pozycję auta na torze przez sieć lokalną, w formie zaszyfrowanej. Nic z tego nie trafia do internetu ani do nas i nie mamy do tego dostępu.",
+          "Abyście mogli się znaleźć, Twoje urządzenie odpowiada innym urządzeniom w tej samej sieci, czy jest wyścig, do którego można dołączyć. Ta odpowiedź nie zawiera Twojego pseudonimu. Adresy IP w sieci lokalnej służą tylko do połączenia urządzeń i nie są zapisywane.",
+          "Nie są wysyłane czaty, zdjęcia, dźwięk, kontakty ani lokalizacja."
+        ]
+      },
+      {
+        "heading": "Udostępnianie okrążeń znajomym",
+        "body": [
+          "Gdy opcja „{{pgShare}}” jest włączona (domyślnie), osoby, z którymi się ścigasz, dostają też Twój czas okrążenia i nagranie Twojego wyścigu. Za pomocą „{{pgSendFriend}}” możesz wysłać swoje najlepsze okrążenie jednemu znajomemu. Zostanie wysłane tylko wtedy, gdy znajomy dotknie „{{pgAccept}}”. Okrążenia są przechowywane na urządzeniach znajomych.",
+          "Jeśli wyłączysz „{{pgShare}}”, żadne okrążenia nie są od Ciebie wysyłane. Pseudonim, auto, kolor i pozycja auta są nadal wysyłane podczas wyścigów przez Wi-Fi, bo są potrzebne do wspólnej jazdy. Jeśli nie chcesz pokazywać pseudonimu, możesz nie brać udziału w wyścigach przez Wi-Fi."
+        ]
+      },
+      {
+        "heading": "Uprawnienie do sieci lokalnej",
+        "body": [
+          "Na iPhonie i iPadzie system prosi o zgodę na korzystanie z sieci lokalnej, gdy {{pgName}} po raz pierwszy jej potrzebuje. Uprawnienie służy tylko do znajdowania znajomych w tej samej sieci Wi-Fi i ścigania się z nimi. Jeśli odmówisz, reszta gry działa jak wcześniej, ale wyścigi przez Wi-Fi i „{{pgSendFriend}}” nie działają. Możesz to później zmienić w ustawieniach urządzenia."
+        ]
+      },
+      {
+        "heading": "Jak usunąć swoje dane w {{pgName}}",
+        "list": [
+          "okrążenie znajomego: dotknij „{{pgDelete}}” w jego wierszu w zakładce {{pgFriends}} na tablicy rekordów. Nagranie zostanie usunięte razem z wierszem,",
+          "wszystkie rekordy: „{{pgReset}}” usuwa wszystkie wiersze na urządzeniu, Twoje i znajomych, razem z nagraniami,",
+          "pseudonim: możesz go zmienić w każdej chwili, a usuwany jest razem z grą,",
+          "wszystko: odinstaluj grę. Wtedy pseudonim, rekordy, nagrania i ustawienia zostaną usunięte z urządzenia."
+        ],
+        "after": [
+          "Okrążenia, które wysłałeś lub udostępniłeś, pozostają na urządzeniach znajomych, dopóki ich nie usuną. Nie mamy ich kopii i nie możemy ich usunąć za Ciebie."
         ]
       },
       {

@@ -6,13 +6,54 @@
       {
         "heading": "Em resumo",
         "body": [
-          "O jogo não tem conta, anúncios, rastreamento nem análises de como você joga. A única informação enviada pelo jogo é a necessária para a compra do {{fullRoadtrip}}, e os dados da compra também são usados para estatísticas de vendas no RevenueCat."
+          "O jogo não tem conta, anúncios, rastreamento nem análises de como você joga. A única informação enviada pelo jogo para a internet é a necessária para a compra do {{fullRoadtrip}}, e os dados da compra também são usados para estatísticas de vendas no RevenueCat. No {{pgName}}, você também pode correr com amigos no mesmo Wi-Fi. Nesse caso, os dados são enviados diretamente entre os dispositivos, criptografados, e nunca para a internet nem para nós (veja abaixo)."
         ]
       },
       {
         "heading": "O que fica salvo no seu dispositivo",
         "body": [
           "As configurações, o progresso, os postos de controle, as estrelas, os pontos e os melhores tempos, e se você comprou ou não o {{fullRoadtrip}}, ficam salvos apenas no seu dispositivo. Não temos acesso a eles. Eles são apagados quando você desinstala o jogo (ou ficam no backup do próprio dispositivo, se você usar um)."
+        ]
+      },
+      {
+        "heading": "{{pgName}} (a partir da versão 1.1)",
+        "body": [
+          "O {{pgName}} é uma pista à parte no jogo, onde você pode correr contra o computador ou contra amigos no mesmo Wi-Fi. Ele não tem conta, servidor nem chat.",
+          "Você escolhe um apelido (no máximo 16 caracteres). Palavras grosseiras e ofensivas são recusadas por um filtro no seu dispositivo. O apelido não é enviado para nós para verificação, e apelidos vindos de outros dispositivos passam pelo mesmo filtro antes de aparecer.",
+          "Seu apelido, seus recordes e as voltas dos seus amigos no quadro de recordes ({{pgMine}} e {{pgFriends}}) e as gravações das voltas ficam salvos só no seu dispositivo (e no backup do próprio dispositivo, se você usar). Uma gravação mostra como o carro se moveu na pista, não onde você está. Não temos acesso a nada disso."
+        ]
+      },
+      {
+        "heading": "Correr com amigos no mesmo Wi-Fi",
+        "body": [
+          "Quando você corre com amigos no mesmo Wi-Fi, os dispositivos enviam apelido, carro, cor e a posição do carro na pista diretamente uns para os outros pela rede local, com criptografia. Nada disso é enviado para a internet nem para nós, e não temos acesso a isso.",
+          "Para que vocês se encontrem, seu dispositivo informa aos outros dispositivos da mesma rede se há uma corrida para entrar. Essa resposta não contém seu apelido. Os endereços IP da rede local são usados só para conectar os dispositivos e não são salvos.",
+          "Nenhum chat, foto, áudio, contato ou localização é enviado."
+        ]
+      },
+      {
+        "heading": "Compartilhar voltas com amigos",
+        "body": [
+          "Com “{{pgShare}}” ativado (padrão), as pessoas com quem você corre também recebem seu tempo de volta e a gravação da sua corrida. Com “{{pgSendFriend}}”, você pode enviar sua melhor volta para um amigo. Ela só é enviada se o amigo tocar em “{{pgAccept}}”. As voltas ficam salvas nos dispositivos dos seus amigos.",
+          "Se você desativar “{{pgShare}}”, nenhuma volta é enviada por você. Apelido, carro, cor e a posição do carro continuam sendo enviados durante corridas no Wi-Fi, porque são necessários para correr juntos. Se não quiser mostrar seu apelido, você pode não participar de corridas no Wi-Fi."
+        ]
+      },
+      {
+        "heading": "Permissão de rede local",
+        "body": [
+          "No iPhone e no iPad, o sistema pede permissão para usar a rede local na primeira vez que o {{pgName}} precisa dela. A permissão é usada só para encontrar e correr com amigos no mesmo Wi-Fi. Se você recusar, o resto do jogo funciona como antes, mas as corridas no Wi-Fi e “{{pgSendFriend}}” não funcionam. Você pode mudar isso depois nos ajustes do dispositivo."
+        ]
+      },
+      {
+        "heading": "Como excluir seus dados no {{pgName}}",
+        "list": [
+          "a volta de um amigo: toque em “{{pgDelete}}” na linha dela, em {{pgFriends}} no quadro de recordes. A gravação é excluída junto com a linha,",
+          "todos os recordes: “{{pgReset}}” exclui todas as linhas do dispositivo, as suas e as dos amigos, com as gravações,",
+          "seu apelido: pode ser alterado a qualquer momento e é excluído com o jogo,",
+          "tudo: desinstale o jogo. Assim, apelido, recordes, gravações e configurações são excluídos do dispositivo."
+        ],
+        "after": [
+          "Voltas que você enviou ou compartilhou ficam nos dispositivos dos seus amigos até que eles as excluam. Não temos cópia e não podemos excluí-las por você."
         ]
       },
       {

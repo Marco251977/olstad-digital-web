@@ -6,13 +6,54 @@
       {
         "heading": "Kort sagt",
         "body": [
-          "Spelet har inget konto, ingen reklam, ingen spårning och ingen analys av hur du spelar. Det enda som skickas från spelet är det som behövs för köpet av {{fullRoadtrip}}, och köpuppgifterna används också för försäljningsstatistik i RevenueCat."
+          "Spelet har inget konto, ingen reklam, ingen spårning och ingen analys av hur du spelar. Det enda som skickas från spelet till internet är det som behövs för köpet av {{fullRoadtrip}}, och köpuppgifterna används också för försäljningsstatistik i RevenueCat. I {{pgName}} kan du också köra med vänner på samma wifi. Då skickas data direkt mellan enheterna, krypterat, och aldrig till internet eller till oss (se nedan)."
         ]
       },
       {
         "heading": "Det som sparas på din enhet",
         "body": [
           "Inställningar, framsteg, kontroller, stjärnor, poäng och bästa tider samt om du har köpt {{fullRoadtrip}} sparas bara på din enhet. Vi har ingen åtkomst till dem. De raderas när du avinstallerar spelet (en kopia kan finnas kvar i enhetens egen säkerhetskopia, om du använder en)."
+        ]
+      },
+      {
+        "heading": "{{pgName}} (från version 1.1)",
+        "body": [
+          "{{pgName}} är en egen bana i spelet där du kan tävla mot datorn eller mot vänner på samma wifi. Den har inget konto, ingen server och ingen chatt.",
+          "Du väljer ett smeknamn (högst 16 tecken). Grova och kränkande ord avvisas av ett filter på din enhet. Smeknamnet skickas inte till oss för kontroll, och smeknamn från andra enheter går igenom samma filter innan de visas.",
+          "Ditt smeknamn, dina rekord och vännernas varv på rekordtavlan ({{pgMine}} och {{pgFriends}}) och inspelningarna av varven sparas bara på din enhet (och i enhetens egen säkerhetskopia, om du använder den). En inspelning visar hur bilen rörde sig på banan, inte var du är. Vi har inte tillgång till något av det."
+        ]
+      },
+      {
+        "heading": "Köra med vänner på samma wifi",
+        "body": [
+          "När du kör med vänner på samma wifi skickar enheterna smeknamn, bil, färg och bilens plats på banan direkt till varandra i det lokala nätverket, krypterat. Inget av det skickas till internet eller till oss, och vi har ingen tillgång till det.",
+          "För att ni ska hitta varandra svarar din enhet andra enheter i samma nätverk om det finns ett lopp att gå med i. Svaret innehåller inte ditt smeknamn. IP-adresserna i det lokala nätverket används bara för att koppla ihop enheterna och sparas inte.",
+          "Ingen chatt, inga bilder, inget ljud, inga kontakter och ingen plats skickas."
+        ]
+      },
+      {
+        "heading": "Dela varv med vänner",
+        "body": [
+          "Med ”{{pgShare}}” påslaget (det är standard) får de du kör med också din varvtid och inspelningen av ditt lopp. Med ”{{pgSendFriend}}” kan du skicka ditt bästa varv till en vän. Det skickas bara om vännen trycker på ”{{pgAccept}}”. Varven sparas på vännernas enheter.",
+          "Stänger du av ”{{pgShare}}” skickas inga varv från dig. Smeknamn, bil, färg och bilens plats skickas fortfarande under lopp på wifi, eftersom det behövs för att köra tillsammans. Vill du inte visa ditt smeknamn kan du låta bli att köra lopp på wifi."
+        ]
+      },
+      {
+        "heading": "Behörighet för lokalt nätverk",
+        "body": [
+          "På iPhone och iPad frågar systemet om lov att använda lokalt nätverk första gången {{pgName}} behöver det. Behörigheten används bara för att hitta och köra med vänner på samma wifi. Säger du nej fungerar resten av spelet som förut, men lopp på wifi och ”{{pgSendFriend}}” fungerar inte. Du kan ändra valet senare i enhetens inställningar."
+        ]
+      },
+      {
+        "heading": "Så raderar du dina data i {{pgName}}",
+        "list": [
+          "en väns varv: tryck på ”{{pgDelete}}” på raden under {{pgFriends}} på rekordtavlan. Inspelningen raderas tillsammans med raden,",
+          "alla rekord: ”{{pgReset}}” raderar alla rader på enheten, både dina och vännernas, med inspelningarna,",
+          "smeknamnet: kan ändras när som helst och raderas med spelet,",
+          "allt: avinstallera spelet. Då raderas smeknamn, rekord, inspelningar och inställningar från enheten."
+        ],
+        "after": [
+          "Varv som du har skickat eller delat finns kvar på vännernas enheter tills de raderar dem. Vi har ingen kopia och kan inte radera dem åt dig."
         ]
       },
       {

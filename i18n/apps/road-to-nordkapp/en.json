@@ -6,13 +6,54 @@
       {
         "heading": "In short",
         "body": [
-          "The game has no account, no ads, no tracking and no analytics of how you play. The only information sent from the game is what is needed for the purchase of {{fullRoadtrip}}, and the purchase data is also used for sales statistics in RevenueCat."
+          "The game has no account, no ads, no tracking and no analytics of how you play. The only information sent from the game to the internet is what is needed for the purchase of {{fullRoadtrip}}, and the purchase data is also used for sales statistics in RevenueCat. In {{pgName}} you can also race friends on the same Wi-Fi. Data is then sent directly between the devices, encrypted, and never to the internet or to us (see below)."
         ]
       },
       {
         "heading": "Stored on your device",
         "body": [
           "Settings, progress, checkpoints, stars, points and best times, and whether you have bought {{fullRoadtrip}} are stored only on your device. We have no access to them. They are deleted when you uninstall the game (or kept in your device's own backup, if you use one)."
+        ]
+      },
+      {
+        "heading": "{{pgName}} (from version 1.1)",
+        "body": [
+          "{{pgName}} is a separate track in the game where you can race the computer or friends on the same Wi-Fi. It has no account, no server and no chat.",
+          "You choose a nickname (up to 16 characters). Offensive words are rejected by a filter on your device. Your nickname is not sent to us for checking, and nicknames from other devices go through the same filter before they are shown.",
+          "Your nickname, your records and your friends' laps on the record board ({{pgMine}} and {{pgFriends}}) and the recordings of the laps are stored only on your device (and in your device's own backup, if you use one). A recording shows how the car moved on the track, not where you are. We have no access to any of it."
+        ]
+      },
+      {
+        "heading": "Racing friends on the same Wi-Fi",
+        "body": [
+          "When you race friends on the same Wi-Fi, the devices send your nickname, car, colour and your car's position on the track directly to each other over the local network, encrypted. None of it is sent to the internet or to us, and we have no access to it.",
+          "So that you can find each other, your device tells other devices on the same network whether there is a race to join. This reply does not contain your nickname. IP addresses on the local network are only used to connect the devices and are not stored.",
+          "No chat, photos, audio, contacts or location are sent."
+        ]
+      },
+      {
+        "heading": "Sharing laps with friends",
+        "body": [
+          "With “{{pgShare}}” on (the default), the people you race with also receive your lap time and the recording of your race. With “{{pgSendFriend}}” you can send your best lap to one friend. It is only sent if your friend taps “{{pgAccept}}”. The laps are stored on your friends' devices.",
+          "If you turn off “{{pgShare}}”, no laps are sent from you. Your nickname, car, colour and your car's position are still sent during Wi-Fi races, because they are needed to race together. If you do not want to show your nickname, you can skip Wi-Fi races."
+        ]
+      },
+      {
+        "heading": "Local network permission",
+        "body": [
+          "On iPhone and iPad, the system asks for permission to use the local network the first time {{pgName}} needs it. The permission is only used to find and race friends on the same Wi-Fi. If you say no, the rest of the game works as before, but Wi-Fi races and “{{pgSendFriend}}” do not work. You can change this later in your device settings."
+        ]
+      },
+      {
+        "heading": "How to delete your data in {{pgName}}",
+        "list": [
+          "a friend's lap: tap “{{pgDelete}}” on its row under {{pgFriends}} on the record board. The recording is deleted with the row,",
+          "all records: “{{pgReset}}” deletes every row on the device, both yours and your friends', with the recordings,",
+          "your nickname: can be changed at any time, and is deleted with the game,",
+          "everything: uninstall the game. This deletes your nickname, records, recordings and settings from the device."
+        ],
+        "after": [
+          "Laps you have sent or shared stay on your friends' devices until they delete them. We have no copy and cannot delete them for you."
         ]
       },
       {

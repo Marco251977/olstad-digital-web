@@ -6,13 +6,54 @@
       {
         "heading": "Kısaca",
         "body": [
-          "Oyunda hesap, reklam, izleme ve nasıl oynadığına dair analiz yoktur. Oyundan yalnızca {{fullRoadtrip}} satın alımı için gereken bilgiler gönderilir; satın alma verileri RevenueCat'te satış istatistikleri için de kullanılır."
+          "Oyunda hesap, reklam, izleme ve nasıl oynadığına dair analiz yoktur. Oyundan internete yalnızca {{fullRoadtrip}} satın alımı için gereken bilgiler gönderilir; satın alma verileri RevenueCat'te satış istatistikleri için de kullanılır. {{pgName}} bölümünde aynı Wi-Fi'daki arkadaşlarınla da yarışabilirsin. Bu durumda veriler doğrudan cihazlar arasında, şifreli olarak gönderilir; asla internete veya bize gitmez (aşağıya bak)."
         ]
       },
       {
         "heading": "Cihazında saklananlar",
         "body": [
           "Ayarlar, ilerleme, kontrol noktaları, yıldızlar, puanlar ve en iyi süreler ile {{fullRoadtrip}} satın alımını yapıp yapmadığın bilgisi yalnızca cihazında saklanır. Bunlara erişimimiz yoktur. Oyunu kaldırdığında silinirler (kullanıyorsan cihazının kendi yedeğinde kalırlar)."
+        ]
+      },
+      {
+        "heading": "{{pgName}} (1.1 sürümünden itibaren)",
+        "body": [
+          "{{pgName}}, oyunda bilgisayara veya aynı Wi-Fi'daki arkadaşlarına karşı yarışabileceğin ayrı bir pisttir. Hesap, sunucu ve sohbet yoktur.",
+          "Bir takma ad seçersin (en fazla 16 karakter). Kaba ve saldırgan kelimeler cihazındaki bir filtre tarafından reddedilir. Takma adın kontrol için bize gönderilmez; diğer cihazlardan gelen takma adlar da gösterilmeden önce aynı filtreden geçer.",
+          "Takma adın, rekorların, rekor tablosundaki arkadaş turları ({{pgMine}} ve {{pgFriends}}) ve turların kayıtları yalnızca cihazında saklanır (kullanıyorsan cihazın kendi yedeğinde de). Bir kayıt, arabanın pistte nasıl hareket ettiğini gösterir, senin nerede olduğunu değil. Bunların hiçbirine erişimimiz yoktur."
+        ]
+      },
+      {
+        "heading": "Aynı Wi-Fi'da arkadaşlarla yarışmak",
+        "body": [
+          "Aynı Wi-Fi'daki arkadaşlarınla yarıştığında cihazlar takma adı, arabayı, rengi ve arabanın pistteki konumunu yerel ağ üzerinden doğrudan birbirine, şifreli olarak gönderir. Bunların hiçbiri internete veya bize gönderilmez ve bunlara erişimimiz yoktur.",
+          "Birbirinizi bulabilmeniz için cihazın, aynı ağdaki diğer cihazlara katılınabilecek bir yarış olup olmadığını bildirir. Bu yanıt takma adını içermez. Yerel ağdaki IP adresleri yalnızca cihazları bağlamak için kullanılır ve saklanmaz.",
+          "Sohbet, fotoğraf, ses, kişiler veya konum gönderilmez."
+        ]
+      },
+      {
+        "heading": "Turları arkadaşlarla paylaşmak",
+        "body": [
+          "“{{pgShare}}” açıkken (varsayılan), birlikte yarıştığın kişiler tur süreni ve yarışının kaydını da alır. “{{pgSendFriend}}” ile en iyi turunu bir arkadaşına gönderebilirsin. Tur yalnızca arkadaşın “{{pgAccept}}” düğmesine dokunursa gönderilir. Turlar arkadaşlarının cihazlarında saklanır.",
+          "“{{pgShare}}” seçeneğini kapatırsan senden hiçbir tur gönderilmez. Takma ad, araba, renk ve arabanın konumu Wi-Fi yarışlarında yine gönderilir, çünkü birlikte yarışmak için gereklidir. Takma adını göstermek istemiyorsan Wi-Fi yarışlarına katılmayabilirsin."
+        ]
+      },
+      {
+        "heading": "Yerel ağ izni",
+        "body": [
+          "iPhone ve iPad'de sistem, {{pgName}} buna ilk kez ihtiyaç duyduğunda yerel ağı kullanmak için izin ister. İzin yalnızca aynı Wi-Fi'daki arkadaşları bulmak ve onlarla yarışmak için kullanılır. Hayır dersen oyunun geri kalanı eskisi gibi çalışır, ancak Wi-Fi yarışları ve “{{pgSendFriend}}” çalışmaz. Bunu daha sonra cihazın ayarlarından değiştirebilirsin."
+        ]
+      },
+      {
+        "heading": "{{pgName}} verilerini silme",
+        "list": [
+          "bir arkadaşın turu: rekor tablosunda {{pgFriends}} altındaki satırında “{{pgDelete}}” düğmesine dokun. Kayıt, satırla birlikte silinir,",
+          "tüm rekorlar: “{{pgReset}}”, cihazdaki tüm satırları, hem seninkileri hem arkadaşlarınınkileri, kayıtlarıyla birlikte siler,",
+          "takma adın: istediğin zaman değiştirilebilir ve oyunla birlikte silinir,",
+          "her şey: oyunu kaldır. Böylece takma ad, rekorlar, kayıtlar ve ayarlar cihazdan silinir."
+        ],
+        "after": [
+          "Gönderdiğin veya paylaştığın turlar, arkadaşların silene kadar onların cihazlarında kalır. Bizde kopyası yoktur ve senin yerine silemeyiz."
         ]
       },
       {
