@@ -11,7 +11,8 @@
   "appsHeading": "Onze apps",
   "categories": {
     "finance": "Financiën",
-    "travel": "Reizen"
+    "travel": "Reizen",
+    "game": "Spel"
   },
   "links": {
     "privacy": "Privacy",
@@ -24,6 +25,7 @@
     "comingSoon": "Binnenkort in de App Store en Google Play"
   },
   "imageAlt": "{{app}}: het startscherm van de app",
+  "imageAltGame": "{{app}}: een scène uit het spel",
   "about": {
     "plantravel": "Vind vluchten, hotels, huurauto’s en belevenissen – en plan de hele reis op één plek."
   },

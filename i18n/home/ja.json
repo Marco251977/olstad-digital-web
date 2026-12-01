@@ -11,7 +11,8 @@
   "appsHeading": "アプリ一覧",
   "categories": {
     "finance": "ファイナンス",
-    "travel": "旅行"
+    "travel": "旅行",
+    "game": "ゲーム"
   },
   "links": {
     "privacy": "プライバシー",
@@ -24,6 +25,7 @@
     "comingSoon": "App Store と Google Play で近日公開"
   },
   "imageAlt": "{{app}}：アプリのホーム画面",
+  "imageAltGame": "{{app}}：ゲームの一場面",
   "about": {
     "plantravel": "フライト、ホテル、レンタカー、アクティビティを探して、旅のすべてを一か所で計画できます。"
   },

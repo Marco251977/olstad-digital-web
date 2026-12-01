@@ -38,6 +38,11 @@ const homeTexts = Object.fromEntries(LANGS.map((l) => [l, texts('i18n/home', l)]
 const theme = read('data/theme.json');
 // The apps' own store short descriptions (written by each app's sync script, e.g. Saldo Pocket's scripts/privacy.mjs --sync).
 const storeTexts = fs.existsSync(path.join(root, 'data/app-texts.json')) ? read('data/app-texts.json').apps : {};
+// …or the app's labels file (data/apps.json `labels`, e.g. Road to Nordkapp's sync script copies the game's short description as `about`).
+for (const app of apps.filter((a) => a.home && a.labels)) {
+  const { about } = read(app.labels);
+  if (about && !storeTexts[app.home.id]) storeTexts[app.home.id] = { about };
+}
 for (const app of apps.filter((a) => a.home)) {
   for (const lang of LANGS) if (!storeTexts[app.home.id]?.about?.[lang] && !homeTexts[lang].about?.[app.home.id]) throw new Error(`${app.home.id} ${lang}: no sentence (data/app-texts.json or i18n/home about)`);
 }

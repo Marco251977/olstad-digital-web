@@ -11,7 +11,8 @@
   "appsHeading": "Nos applis",
   "categories": {
     "finance": "Finances",
-    "travel": "Voyage"
+    "travel": "Voyage",
+    "game": "Jeu"
   },
   "links": {
     "privacy": "Confidentialité",
@@ -24,6 +25,7 @@
     "comingSoon": "Bientôt sur l’App Store et Google Play"
   },
   "imageAlt": "{{app}} : l’écran d’accueil de l’appli",
+  "imageAltGame": "{{app}} : une scène du jeu",
   "about": {
     "plantravel": "Trouvez vols, hôtels, voitures de location et activités – et planifiez tout le voyage au même endroit."
   },

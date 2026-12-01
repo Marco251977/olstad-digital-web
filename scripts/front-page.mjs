@@ -94,8 +94,11 @@ function appCard(app, { lang, esc, fill, h, about }) {
     .map(([page, href]) => `<li><a href="${esc(href)}"${app.slug ? '' : ' rel="noopener"'}>${fill(linkLabel[page])}</a></li>`)
     .join('');
   return `<article class="app" style="--app:${esc(a.color.light)};--app-dark:${esc(a.color.dark)}" aria-labelledby="app-${esc(a.id)}">
-        <div class="shot">
-          <img src="${esc(a.image)}" alt="${fill(h.imageAlt, { app: name })}" width="900" height="1200" loading="lazy" decoding="async">
+        <div class="shot${a.landscape ? ' landscape' : ''}">
+          ${a.landscape
+            // A landscape game: a scene from the game in a lying phone frame (scripts/home-image-landscape.py), centred in the band.
+            ? `<img src="${esc(a.image)}" alt="${fill(h.imageAltGame, { app: name })}" width="1004" height="485" loading="lazy" decoding="async">`
+            : `<img src="${esc(a.image)}" alt="${fill(h.imageAlt, { app: name })}" width="900" height="1200" loading="lazy" decoding="async">`}
         </div>
         <div class="app-body">
           <div class="app-head">

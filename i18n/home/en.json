@@ -11,7 +11,8 @@
   "appsHeading": "Our apps",
   "categories": {
     "finance": "Finance",
-    "travel": "Travel"
+    "travel": "Travel",
+    "game": "Game"
   },
   "links": {
     "privacy": "Privacy",
@@ -24,6 +25,7 @@
     "comingSoon": "Coming soon to the App Store and Google Play"
   },
   "imageAlt": "{{app}}: the app's home screen",
+  "imageAltGame": "{{app}}: a scene from the game",
   "about": {
     "plantravel": "Find flights, hotels, cars and experiences – and plan the whole trip in one place."
   },

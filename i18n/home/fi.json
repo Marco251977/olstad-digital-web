@@ -11,7 +11,8 @@
   "appsHeading": "Sovelluksemme",
   "categories": {
     "finance": "Talous",
-    "travel": "Matkailu"
+    "travel": "Matkailu",
+    "game": "Peli"
   },
   "links": {
     "privacy": "Tietosuoja",
@@ -24,6 +25,7 @@
     "comingSoon": "Tulossa pian App Storeen ja Google Playhin"
   },
   "imageAlt": "{{app}}: sovelluksen aloitusnäkymä",
+  "imageAltGame": "{{app}}: kuva pelistä",
   "about": {
     "plantravel": "Löydä lennot, hotellit, vuokra-autot ja elämykset – ja suunnittele koko matka yhdessä paikassa."
   },

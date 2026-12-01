@@ -29,6 +29,14 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="stylesheet" href="/assets/fonts/inter.css">
   <link rel="stylesheet" href="/assets/pages.css">
+  <link rel="stylesheet" href="/assets/store-badges.css">
+  <script>
+  (function () {
+    var ua = navigator.userAgent || '';
+    var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    document.documentElement.setAttribute('data-os', ios ? 'ios' : /Android/.test(ua) ? 'android' : 'other');
+  })();
+  </script>
 </head>
 <body>
   <a class="skip" href="#content">本文へ移動</a>
@@ -50,6 +58,7 @@
     <p class="app-name">Road to Nordkapp</p>
     <h1>サポート</h1>
     <p class="lede">Road to NordkappやFull Roadtripの購入についてご質問ですか？よくある質問への回答と、お問い合わせ方法をご案内します。</p>
+    <div class="store-badges"><a class="store-badge app-store" href="https://apps.apple.com/app/id6839646757" rel="noopener" aria-label="App Store の Road to Nordkapp"><picture><source srcset="/assets/badges/app-store-white-ja.svg" media="(prefers-color-scheme: dark)"><img src="/assets/badges/app-store-black-ja.svg" alt="" width="144" height="48" loading="lazy" decoding="async"></picture></a><a class="store-badge google-play" href="https://play.google.com/store/apps/details?id=no.olstaddigital.roadtonordkapp&amp;hl=ja-JP" rel="noopener" aria-label="Google Play の Road to Nordkapp"><img src="/assets/badges/google-play-ja.png" alt="" width="162" height="48" loading="lazy" decoding="async"></a></div>
     <p class="updated">最終更新日：2026年11月25日</p>
     <ul class="page-nav"><li><a href="/ja/road-to-nordkapp/privacy">プライバシーポリシー</a></li><li><a href="/ja/road-to-nordkapp/support" aria-current="page">サポート</a></li></ul>
     <section class="card"><h2>お問い合わせ</h2><p><a href="mailto:kontakt@nordicdigitalapp.no" class="ltr">kontakt@nordicdigitalapp.no</a>までご連絡ください。購入に関するお問い合わせの場合は、ユーザーID（設定 → このゲームについて）と、ストアのレシートに記載された注文番号をお書きください。お使いのスマートフォンまたはタブレットの機種もお知らせください。</p></section>

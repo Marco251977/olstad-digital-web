@@ -76,7 +76,35 @@
         "support": "2026-11-25"
       },
       "publisher": "Nordic Digital Apps AS (Olstad Digital)",
-      "labels": "data/road-to-nordkapp-labels.json"
+      "labels": "data/road-to-nordkapp-labels.json",
+      "home": {
+        "id": "road-to-nordkapp",
+        "order": 3,
+        "icon": "/apps/road-to-nordkapp/icon.png",
+        "image": "/apps/road-to-nordkapp/home.webp",
+        "landscape": true,
+        "category": "game",
+        "platforms": [
+          "iOS",
+          "Android"
+        ],
+        "color": {
+          "light": "#1D5C86",
+          "dark": "#163F5C"
+        },
+        "stores": {
+          "appStore": "6839646757",
+          "googlePlay": "no.olstaddigital.roadtonordkapp"
+        },
+        "website": null,
+        "links": [
+          "privacy",
+          "support"
+        ],
+        "published": true,
+        "stats": null,
+        "approval": null
+      }
     },
     {
       "name": "PlanTravel",

@@ -11,7 +11,8 @@
   "appsHeading": "우리의 앱",
   "categories": {
     "finance": "금융",
-    "travel": "여행"
+    "travel": "여행",
+    "game": "게임"
   },
   "links": {
     "privacy": "개인정보",
@@ -24,6 +25,7 @@
     "comingSoon": "App Store와 Google Play에 곧 출시"
   },
   "imageAlt": "{{app}}: 앱 홈 화면",
+  "imageAltGame": "{{app}}: 게임 장면",
   "about": {
     "plantravel": "항공편, 호텔, 렌터카, 체험을 찾고 여행 전체를 한곳에서 계획하세요."
   },

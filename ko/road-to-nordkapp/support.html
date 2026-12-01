@@ -29,6 +29,14 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="stylesheet" href="/assets/fonts/inter.css">
   <link rel="stylesheet" href="/assets/pages.css">
+  <link rel="stylesheet" href="/assets/store-badges.css">
+  <script>
+  (function () {
+    var ua = navigator.userAgent || '';
+    var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    document.documentElement.setAttribute('data-os', ios ? 'ios' : /Android/.test(ua) ? 'android' : 'other');
+  })();
+  </script>
 </head>
 <body>
   <a class="skip" href="#content">본문으로 이동</a>
@@ -50,6 +58,7 @@
     <p class="app-name">Road to Nordkapp</p>
     <h1>지원</h1>
     <p class="lede">Road to Nordkapp이나 Full Roadtrip 구매에 관해 궁금한 점이 있으신가요? 자주 묻는 질문에 대한 답변과 문의 방법을 안내합니다.</p>
+    <div class="store-badges"><a class="store-badge app-store" href="https://apps.apple.com/app/id6839646757" rel="noopener" aria-label="App Store의 Road to Nordkapp"><picture><source srcset="/assets/badges/app-store-white-ko.svg" media="(prefers-color-scheme: dark)"><img src="/assets/badges/app-store-black-ko.svg" alt="" width="144" height="48" loading="lazy" decoding="async"></picture></a><a class="store-badge google-play" href="https://play.google.com/store/apps/details?id=no.olstaddigital.roadtonordkapp&amp;hl=ko-KR" rel="noopener" aria-label="Google Play의 Road to Nordkapp"><img src="/assets/badges/google-play-ko.png" alt="" width="162" height="48" loading="lazy" decoding="async"></a></div>
     <p class="updated">최종 수정일: 2026년 11월 25일</p>
     <ul class="page-nav"><li><a href="/ko/road-to-nordkapp/privacy">개인정보 처리방침</a></li><li><a href="/ko/road-to-nordkapp/support" aria-current="page">지원</a></li></ul>
     <section class="card"><h2>문의</h2><p><a href="mailto:kontakt@nordicdigitalapp.no" class="ltr">kontakt@nordicdigitalapp.no</a> 주소로 이메일을 보내 주세요. 구매에 관한 문의라면 사용자 ID(설정 → 게임 정보)와 스토어 영수증의 주문 번호를 함께 적어 주세요. 사용하는 휴대전화나 태블릿 기종도 알려 주세요.</p></section>

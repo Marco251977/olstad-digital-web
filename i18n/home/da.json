@@ -11,7 +11,8 @@
   "appsHeading": "Vores apps",
   "categories": {
     "finance": "Økonomi",
-    "travel": "Rejser"
+    "travel": "Rejser",
+    "game": "Spil"
   },
   "links": {
     "privacy": "Privatliv",
@@ -24,6 +25,7 @@
     "comingSoon": "Kommer snart til App Store og Google Play"
   },
   "imageAlt": "{{app}}: appens startskærm",
+  "imageAltGame": "{{app}}: billede fra spillet",
   "about": {
     "plantravel": "Find fly, hotel, lejebil og oplevelser – og planlæg hele turen ét sted."
   },

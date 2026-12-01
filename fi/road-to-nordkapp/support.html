@@ -29,6 +29,14 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="stylesheet" href="/assets/fonts/inter.css">
   <link rel="stylesheet" href="/assets/pages.css">
+  <link rel="stylesheet" href="/assets/store-badges.css">
+  <script>
+  (function () {
+    var ua = navigator.userAgent || '';
+    var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    document.documentElement.setAttribute('data-os', ios ? 'ios' : /Android/.test(ua) ? 'android' : 'other');
+  })();
+  </script>
 </head>
 <body>
   <a class="skip" href="#content">Siirry sisältöön</a>
@@ -50,6 +58,7 @@
     <p class="app-name">Road to Nordkapp</p>
     <h1>Tuki</h1>
     <p class="lede">Onko sinulla kysyttävää Road to Nordkapp -pelistä tai Full Roadtrip-ostoksesta? Tässä ovat vastaukset yleisimpiin kysymyksiin ja ohjeet yhteydenottoon.</p>
+    <div class="store-badges"><a class="store-badge app-store" href="https://apps.apple.com/app/id6839646757" rel="noopener" aria-label="Road to Nordkapp – App Store"><picture><source srcset="/assets/badges/app-store-white-fi.svg" media="(prefers-color-scheme: dark)"><img src="/assets/badges/app-store-black-fi.svg" alt="" width="144" height="48" loading="lazy" decoding="async"></picture></a><a class="store-badge google-play" href="https://play.google.com/store/apps/details?id=no.olstaddigital.roadtonordkapp&amp;hl=fi-FI" rel="noopener" aria-label="Road to Nordkapp – Google Play"><img src="/assets/badges/google-play-fi.png" alt="" width="162" height="48" loading="lazy" decoding="async"></a></div>
     <p class="updated">Päivitetty: 25. marraskuuta 2026</p>
     <ul class="page-nav"><li><a href="/fi/road-to-nordkapp/privacy">Tietosuojaseloste</a></li><li><a href="/fi/road-to-nordkapp/support" aria-current="page">Tuki</a></li></ul>
     <section class="card"><h2>Ota yhteyttä</h2><p>Kirjoita osoitteeseen <a href="mailto:kontakt@nordicdigitalapp.no" class="ltr">kontakt@nordicdigitalapp.no</a>. Jos asia koskee ostosta, kerro käyttäjä-ID:si (Asetukset → Tietoja pelistä) ja sovelluskaupan kuitin tilausnumero. Kerro myös, mitä puhelinta tai tablettia käytät.</p></section>

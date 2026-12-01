@@ -11,7 +11,8 @@
   "appsHeading": "Unsere Apps",
   "categories": {
     "finance": "Finanzen",
-    "travel": "Reisen"
+    "travel": "Reisen",
+    "game": "Spiel"
   },
   "links": {
     "privacy": "Datenschutz",
@@ -24,6 +25,7 @@
     "comingSoon": "Bald im App Store und bei Google Play"
   },
   "imageAlt": "{{app}}: Startbildschirm der App",
+  "imageAltGame": "{{app}}: Szene aus dem Spiel",
   "about": {
     "plantravel": "Finde Flüge, Hotels, Mietwagen und Erlebnisse – und plane die ganze Reise an einem Ort."
   },
