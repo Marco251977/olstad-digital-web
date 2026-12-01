@@ -29,6 +29,14 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="stylesheet" href="/assets/fonts/inter.css">
   <link rel="stylesheet" href="/assets/pages.css">
+  <link rel="stylesheet" href="/assets/store-badges.css">
+  <script>
+  (function () {
+    var ua = navigator.userAgent || '';
+    var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    document.documentElement.setAttribute('data-os', ios ? 'ios' : /Android/.test(ua) ? 'android' : 'other');
+  })();
+  </script>
 </head>
 <body>
   <a class="skip" href="#content">Vai al contenuto</a>
@@ -50,6 +58,7 @@
     <p class="app-name">Road to Nordkapp</p>
     <h1>Assistenza</h1>
     <p class="lede">Domande su Road to Nordkapp o sull’acquisto di Full Roadtrip? Ecco le risposte alle domande più comuni e come contattarci.</p>
+    <div class="store-badges"><a class="store-badge app-store" href="https://apps.apple.com/app/id6839646757" rel="noopener" aria-label="Road to Nordkapp su App Store"><picture><source srcset="/assets/badges/app-store-white-it.svg" media="(prefers-color-scheme: dark)"><img src="/assets/badges/app-store-black-it.svg" alt="" width="144" height="48" loading="lazy" decoding="async"></picture></a><a class="store-badge google-play" href="https://play.google.com/store/apps/details?id=no.olstaddigital.roadtonordkapp&amp;hl=it-IT" rel="noopener" aria-label="Road to Nordkapp su Google Play"><img src="/assets/badges/google-play-it.png" alt="" width="162" height="48" loading="lazy" decoding="async"></a></div>
     <p class="updated">Ultimo aggiornamento: 25 novembre 2026</p>
     <ul class="page-nav"><li><a href="/it/road-to-nordkapp/privacy">Informativa sulla privacy</a></li><li><a href="/it/road-to-nordkapp/support" aria-current="page">Assistenza</a></li></ul>
     <section class="card"><h2>Contatti</h2><p>Scrivi a <a href="mailto:kontakt@nordicdigitalapp.no" class="ltr">kontakt@nordicdigitalapp.no</a>. Se riguarda l’acquisto, indica il tuo ID utente (Impostazioni → Informazioni sul gioco) e il numero d’ordine riportato sulla ricevuta dello store. Dicci anche quale telefono o tablet usi.</p></section>

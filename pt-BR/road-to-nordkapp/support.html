@@ -29,6 +29,14 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="stylesheet" href="/assets/fonts/inter.css">
   <link rel="stylesheet" href="/assets/pages.css">
+  <link rel="stylesheet" href="/assets/store-badges.css">
+  <script>
+  (function () {
+    var ua = navigator.userAgent || '';
+    var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    document.documentElement.setAttribute('data-os', ios ? 'ios' : /Android/.test(ua) ? 'android' : 'other');
+  })();
+  </script>
 </head>
 <body>
   <a class="skip" href="#content">Ir para o conteúdo</a>
@@ -50,6 +58,7 @@
     <p class="app-name">Road to Nordkapp</p>
     <h1>Suporte</h1>
     <p class="lede">Dúvidas sobre o Road to Nordkapp ou a compra do Full Roadtrip? Aqui estão as respostas para as perguntas mais comuns e como falar com a gente.</p>
+    <div class="store-badges"><a class="store-badge app-store" href="https://apps.apple.com/app/id6839646757" rel="noopener" aria-label="Road to Nordkapp na App Store"><picture><source srcset="/assets/badges/app-store-white-pt-BR.svg" media="(prefers-color-scheme: dark)"><img src="/assets/badges/app-store-black-pt-BR.svg" alt="" width="144" height="48" loading="lazy" decoding="async"></picture></a><a class="store-badge google-play" href="https://play.google.com/store/apps/details?id=no.olstaddigital.roadtonordkapp&amp;hl=pt-BR" rel="noopener" aria-label="Road to Nordkapp na Google Play"><img src="/assets/badges/google-play-pt-BR.png" alt="" width="162" height="48" loading="lazy" decoding="async"></a></div>
     <p class="updated">Última atualização: 25 de novembro de 2026</p>
     <ul class="page-nav"><li><a href="/pt-BR/road-to-nordkapp/privacy">Política de privacidade</a></li><li><a href="/pt-BR/road-to-nordkapp/support" aria-current="page">Suporte</a></li></ul>
     <section class="card"><h2>Contato</h2><p>Escreva para <a href="mailto:kontakt@nordicdigitalapp.no" class="ltr">kontakt@nordicdigitalapp.no</a>. Se for sobre a compra, informe seu ID de usuário (Configurações → Sobre o jogo) e o número do pedido que aparece no recibo da loja. Diga também qual celular ou tablet você usa.</p></section>

@@ -29,6 +29,14 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="stylesheet" href="/assets/fonts/inter.css">
   <link rel="stylesheet" href="/assets/pages.css">
+  <link rel="stylesheet" href="/assets/store-badges.css">
+  <script>
+  (function () {
+    var ua = navigator.userAgent || '';
+    var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    document.documentElement.setAttribute('data-os', ios ? 'ios' : /Android/.test(ua) ? 'android' : 'other');
+  })();
+  </script>
 </head>
 <body>
   <a class="skip" href="#content">Gå till innehållet</a>
@@ -50,6 +58,7 @@
     <p class="app-name">Road to Nordkapp</p>
     <h1>Support</h1>
     <p class="lede">Frågor om Road to Nordkapp eller om köpet av Full Roadtrip? Här finns svar på de vanligaste frågorna och information om hur du kontaktar oss.</p>
+    <div class="store-badges"><a class="store-badge app-store" href="https://apps.apple.com/app/id6839646757" rel="noopener" aria-label="Road to Nordkapp i App Store"><picture><source srcset="/assets/badges/app-store-white-sv.svg" media="(prefers-color-scheme: dark)"><img src="/assets/badges/app-store-black-sv.svg" alt="" width="144" height="48" loading="lazy" decoding="async"></picture></a><a class="store-badge google-play" href="https://play.google.com/store/apps/details?id=no.olstaddigital.roadtonordkapp&amp;hl=sv-SE" rel="noopener" aria-label="Road to Nordkapp i Google Play"><img src="/assets/badges/google-play-sv.png" alt="" width="162" height="48" loading="lazy" decoding="async"></a></div>
     <p class="updated">Senast ändrad: 25 november 2026</p>
     <ul class="page-nav"><li><a href="/sv/road-to-nordkapp/privacy">Integritetspolicy</a></li><li><a href="/sv/road-to-nordkapp/support" aria-current="page">Support</a></li></ul>
     <section class="card"><h2>Kontakt</h2><p>Skriv till <a href="mailto:kontakt@nordicdigitalapp.no" class="ltr">kontakt@nordicdigitalapp.no</a>. Gäller det köpet, ange ditt användar-ID (Inställningar → Om spelet) och ordernumret på kvittot från butiken. Skriv också vilken telefon eller surfplatta du använder.</p></section>

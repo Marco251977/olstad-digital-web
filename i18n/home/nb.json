@@ -11,7 +11,8 @@
   "appsHeading": "Våre apper",
   "categories": {
     "finance": "Økonomi",
-    "travel": "Reise"
+    "travel": "Reise",
+    "game": "Spill"
   },
   "links": {
     "privacy": "Personvern",
@@ -24,6 +25,7 @@
     "comingSoon": "Kommer snart til App Store og Google Play"
   },
   "imageAlt": "{{app}}: appens hjemskjerm",
+  "imageAltGame": "{{app}}: bilde fra spillet",
   "about": {
     "plantravel": "Finn fly, hotell, leiebil og opplevelser – og planlegg hele turen på ett sted."
   },

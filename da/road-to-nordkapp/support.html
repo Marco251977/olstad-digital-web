@@ -29,6 +29,14 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="stylesheet" href="/assets/fonts/inter.css">
   <link rel="stylesheet" href="/assets/pages.css">
+  <link rel="stylesheet" href="/assets/store-badges.css">
+  <script>
+  (function () {
+    var ua = navigator.userAgent || '';
+    var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    document.documentElement.setAttribute('data-os', ios ? 'ios' : /Android/.test(ua) ? 'android' : 'other');
+  })();
+  </script>
 </head>
 <body>
   <a class="skip" href="#content">Gå til indholdet</a>
@@ -50,6 +58,7 @@
     <p class="app-name">Road to Nordkapp</p>
     <h1>Support</h1>
     <p class="lede">Spørgsmål om Road to Nordkapp eller købet af Full Roadtrip? Her er svar på de mest almindelige spørgsmål, og sådan kontakter du os.</p>
+    <div class="store-badges"><a class="store-badge app-store" href="https://apps.apple.com/app/id6839646757" rel="noopener" aria-label="Road to Nordkapp i App Store"><picture><source srcset="/assets/badges/app-store-white-da.svg" media="(prefers-color-scheme: dark)"><img src="/assets/badges/app-store-black-da.svg" alt="" width="144" height="48" loading="lazy" decoding="async"></picture></a><a class="store-badge google-play" href="https://play.google.com/store/apps/details?id=no.olstaddigital.roadtonordkapp&amp;hl=da-DK" rel="noopener" aria-label="Road to Nordkapp i Google Play"><img src="/assets/badges/google-play-da.png" alt="" width="162" height="48" loading="lazy" decoding="async"></a></div>
     <p class="updated">Sidst ændret: 25. november 2026</p>
     <ul class="page-nav"><li><a href="/da/road-to-nordkapp/privacy">Privatlivspolitik</a></li><li><a href="/da/road-to-nordkapp/support" aria-current="page">Support</a></li></ul>
     <section class="card"><h2>Kontakt</h2><p>Skriv til <a href="mailto:kontakt@nordicdigitalapp.no" class="ltr">kontakt@nordicdigitalapp.no</a>. Handler det om købet, så send dit bruger-id (Indstillinger → Om spillet) og ordrenummeret fra butikkens kvittering med. Skriv også, hvilken telefon eller tablet du bruger.</p></section>

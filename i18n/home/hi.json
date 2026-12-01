@@ -11,7 +11,8 @@
   "appsHeading": "हमारे ऐप",
   "categories": {
     "finance": "फाइनेंस",
-    "travel": "यात्रा"
+    "travel": "यात्रा",
+    "game": "गेम"
   },
   "links": {
     "privacy": "प्राइवेसी",
@@ -24,6 +25,7 @@
     "comingSoon": "जल्द ही App Store और Google Play पर"
   },
   "imageAlt": "{{app}}: ऐप की होम स्क्रीन",
+  "imageAltGame": "{{app}}: गेम का एक दृश्य",
   "about": {
     "plantravel": "फ्लाइट, होटल, किराये की कार और अनुभव ढूँढें – और पूरी यात्रा एक ही जगह प्लान करें।"
   },

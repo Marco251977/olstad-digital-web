@@ -11,7 +11,8 @@
   "appsHeading": "Våra appar",
   "categories": {
     "finance": "Ekonomi",
-    "travel": "Resor"
+    "travel": "Resor",
+    "game": "Spel"
   },
   "links": {
     "privacy": "Integritet",
@@ -24,6 +25,7 @@
     "comingSoon": "Kommer snart till App Store och Google Play"
   },
   "imageAlt": "{{app}}: appens startskärm",
+  "imageAltGame": "{{app}}: bild från spelet",
   "about": {
     "plantravel": "Hitta flyg, hotell, hyrbil och upplevelser – och planera hela resan på ett ställe."
   },

@@ -11,7 +11,8 @@
   "appsHeading": "تطبيقاتنا",
   "categories": {
     "finance": "المالية",
-    "travel": "السفر"
+    "travel": "السفر",
+    "game": "لعبة"
   },
   "links": {
     "privacy": "الخصوصية",
@@ -24,6 +25,7 @@
     "comingSoon": "قريبًا على App Store وGoogle Play"
   },
   "imageAlt": "{{app}}: الشاشة الرئيسية للتطبيق",
+  "imageAltGame": "{{app}}: مشهد من اللعبة",
   "about": {
     "plantravel": "ابحث عن الرحلات الجوية والفنادق والسيارات المستأجرة والتجارب – وخطط للرحلة كلها في مكان واحد."
   },

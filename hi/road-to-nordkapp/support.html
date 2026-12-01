@@ -29,6 +29,14 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="stylesheet" href="/assets/fonts/inter.css">
   <link rel="stylesheet" href="/assets/pages.css">
+  <link rel="stylesheet" href="/assets/store-badges.css">
+  <script>
+  (function () {
+    var ua = navigator.userAgent || '';
+    var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    document.documentElement.setAttribute('data-os', ios ? 'ios' : /Android/.test(ua) ? 'android' : 'other');
+  })();
+  </script>
 </head>
 <body>
   <a class="skip" href="#content">सामग्री पर जाएँ</a>
@@ -50,6 +58,7 @@
     <p class="app-name">Road to Nordkapp</p>
     <h1>सहायता</h1>
     <p class="lede">Road to Nordkapp या Full Roadtrip की ख़रीदारी के बारे में कोई सवाल है? यहाँ सबसे आम सवालों के जवाब हैं, और हमसे संपर्क करने का तरीक़ा भी।</p>
+    <div class="store-badges"><a class="store-badge app-store" href="https://apps.apple.com/app/id6839646757" rel="noopener" aria-label="App Store पर Road to Nordkapp"><picture><source srcset="/assets/badges/app-store-white-en.svg" media="(prefers-color-scheme: dark)"><img src="/assets/badges/app-store-black-en.svg" alt="" width="144" height="48" loading="lazy" decoding="async"></picture></a><a class="store-badge google-play" href="https://play.google.com/store/apps/details?id=no.olstaddigital.roadtonordkapp&amp;hl=hi-IN" rel="noopener" aria-label="Google Play पर Road to Nordkapp"><img src="/assets/badges/google-play-hi.png" alt="" width="162" height="48" loading="lazy" decoding="async"></a></div>
     <p class="updated">पिछला अपडेट: 25 नवंबर 2026</p>
     <ul class="page-nav"><li><a href="/hi/road-to-nordkapp/privacy">गोपनीयता नीति</a></li><li><a href="/hi/road-to-nordkapp/support" aria-current="page">सहायता</a></li></ul>
     <section class="card"><h2>संपर्क</h2><p><a href="mailto:kontakt@nordicdigitalapp.no" class="ltr">kontakt@nordicdigitalapp.no</a> पर लिखें। अगर बात ख़रीदारी की है, तो अपनी यूज़र आईडी (सेटिंग्स → गेम के बारे में) और स्टोर की रसीद से ऑर्डर नंबर भी भेजें। यह भी बताएँ कि आप कौन-सा फ़ोन या टैबलेट इस्तेमाल करते हैं।</p></section>

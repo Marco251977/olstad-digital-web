@@ -8,6 +8,8 @@
 // ROAD_TO_NORDKAPP_REF, else main. Repo: ROAD_TO_NORDKAPP_REPO, else ~/Utvikling/road-to-nordkapp.
 // Polar Playground (1.1) has its own i18n/playground/<lang>.po: read from the same ref when it is there, else from
 // ROAD_TO_NORDKAPP_PLAYGROUND_REF (default polar-playground, the branch 1.1 is built from until it is merged).
+// The sentence on the front-page card (`about`) is the game's own Google Play short description, docs/butikk/<lang>.json
+// google_play.short – ONE source with the store listing, like Saldo Pocket's (data/app-texts.json).
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -95,12 +97,15 @@ function build() {
   const pgRef = has(ref, 'i18n/playground/en.po') ? ref : playgroundFallback;
   const sha = git('rev-parse', '--short', ref).trim() + (pgRef === ref ? '' : `, ${pgRef} ${git('rev-parse', '--short', pgRef).trim()}`);
   const labels = {};
+  const about = {};
   for (const { code } of CORE_LANGUAGES) {
+    about[code] = JSON.parse(git('show', `${ref}:docs/butikk/${code}.json`)).google_play?.short;
+    if (!about[code]) throw new Error(`Road to Nordkapp docs/butikk/${code}.json: no google_play.short`);
     const po = parsePo(git('show', `${ref}:i18n/${code}.po`));
     const pg = parsePo(git('show', `${pgRef}:i18n/playground/${code}.po`));
     labels[code] = Object.fromEntries([...pick(po, KEYS, `i18n/${code}.po`), ...pick(pg, PLAYGROUND_KEYS, `i18n/playground/${code}.po`)]);
   }
-  return { sha, text: JSON.stringify({ generatedBy: 'olstad-digital-web scripts/sync-road-to-nordkapp.mjs from road-to-nordkapp i18n/*.po', labels }, null, 2) + '\n' };
+  return { sha, text: JSON.stringify({ generatedBy: 'olstad-digital-web scripts/sync-road-to-nordkapp.mjs from road-to-nordkapp i18n/*.po and docs/butikk/*.json', about, labels }, null, 2) + '\n' };
 }
 
 const found = build();

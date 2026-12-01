@@ -1,5 +1,25 @@
 {
-  "generatedBy": "olstad-digital-web scripts/sync-road-to-nordkapp.mjs from road-to-nordkapp i18n/*.po",
+  "generatedBy": "olstad-digital-web scripts/sync-road-to-nordkapp.mjs from road-to-nordkapp i18n/*.po and docs/butikk/*.json",
+  "about": {
+    "en": "Drive the E6 from Oslo to Nordkapp by midnight – 11 stages, all seasons.",
+    "es": "Recorre la E6 de Oslo a Nordkapp antes de medianoche: 11 etapas, todo el año.",
+    "pt-BR": "Dirija pela E6 de Oslo a Nordkapp até a meia-noite: 11 etapas, todo o ano.",
+    "fr": "Roulez sur la E6 d'Oslo à Nordkapp avant minuit – 11 étapes, toutes saisons.",
+    "de": "Auf der E6 von Oslo vor Mitternacht zum Nordkapp: 11 Etappen, alle Jahreszeiten.",
+    "it": "Guida sulla E6 da Oslo a Nordkapp entro mezzanotte: 11 tappe, ogni stagione.",
+    "ja": "真夜中までにE6でOsloからNordkappへ。全11ステージ、季節も天気もさまざま。",
+    "ko": "자정까지 E6를 달려 Oslo에서 Nordkapp으로 – 11개 스테이지, 사계절.",
+    "zh-Hans": "午夜前沿 E6 从 Oslo 开到 Nordkapp——11个赛段，四季皆可驾驶。",
+    "nb": "Kjør E6 fra Oslo til Nordkapp før midnatt – 11 etapper, sommer og vinter.",
+    "nl": "Rijd de E6 van Oslo naar Nordkapp vóór middernacht: 11 etappes, elk seizoen.",
+    "sv": "Kör E6:an från Oslo till Nordkapp före midnatt – 11 etapper, alla årstider.",
+    "pl": "Przejedź E6 z Oslo na Nordkapp przed północą – 11 etapów, każda pora roku.",
+    "fi": "Aja E6 Oslosta Nordkappiin ennen keskiyötä – 11 etappia, kaikki vuodenajat.",
+    "da": "Kør E6 fra Oslo til Nordkapp inden midnat – 11 etaper, alle årstider.",
+    "ar": "قُد على الطريق E6 من Oslo إلى Nordkapp قبل منتصف الليل – 11 مرحلة، كل الفصول.",
+    "hi": "आधी रात तक E6 पर Oslo से Nordkapp पहुँचिए – 11 स्टेज, हर मौसम।",
+    "tr": "Gece yarısından önce E6'da Oslo'dan Nordkapp'a sür – 11 etap, dört mevsim."
+  },
   "labels": {
     "en": {
       "settings": "Settings",
