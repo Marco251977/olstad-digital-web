@@ -2,13 +2,13 @@
 
 Sist oppdatert: 2026-12-01
 
-## Road to Nordkapp: kort på forsiden (grenen feat/road-to-nordkapp-home-card, venter på Marco)
+## Road to Nordkapp: kort på forsiden (merget og publisert 01.12)
 - Tredje kort etter PlanTravel og Saldo Pocket (data/apps.json `home`, order 3). Samme komponent og stil som de andre.
 - Bilde: spillskjermen fra det godkjente butikkbildet 1.1 (iPhone 6,9, en, «01 - Finnmark») uten overskrift, i en liggende
   telefonramme (scripts/home-image-landscape.py, krever Pillow) → apps/road-to-nordkapp/home.webp (22 kB). Ikon fra Google Play 512.
 - Setningen er spillets egen Google Play-kortbeskrivelse (docs/butikk/<språk>.json), kopiert av `npm run sync:road-to-nordkapp`.
 - Følger med fra den felles koden: butikkmerker på Road to Nordkapps support-side, og et kort på /admin («Ingen data ennå»).
-- Venter på Marco: test i forhåndsvisningen og ja før merge og publisering.
+- Marco sa ja 01.12 (beholder butikkmerkene på support og admin-kortet): merget og publisert.
 
 ## Road to Nordkapp 1.1: Polar Playground på personvernsiden (merget og publisert 30.11)
 - 5 nye avsnitt + «Kort fortalt» på 18 språk, fra spillets personvern-grunnlag.md (1.1). Dato 30.11.
