@@ -2,13 +2,21 @@
 
 Sist oppdatert: 2026-12-02
 
+## Road to Nordkapp: personvern for innstillingsfilen (gren feat/road-to-nordkapp-config-privacy, IKKE pushet)
+- «Kort fortalt»: spillet sender to ting til internett (kjøpet + forespørsel etter innstillingsfilen). Nytt avsnitt
+  «Innstillinger fra nettsiden vår (fra versjon 1.2)» etter «Kjøp i spillet», 18 språk. lastUpdated 2026-12-02: settes til
+  publiseringsdagen ved merge.
+- Overføring til USA: EUs standardavtaler (Vercels DPA). Vercel sier selv at de er DPF-sertifisert, men det er ikke bekreftet
+  i den offisielle lista, så DPF er ikke nevnt.
+- Korrektur før publisering: hindi, arabisk, finsk. Publiseres etter Marcos ja (trolig når 1.2 sendes til gjennomgang) og
+  etter at spill-agenten har bekreftet hva forespørselen inneholder.
+
 ## Road to Nordkapp: innstillingsfil /config (merget og publisert 02.12)
 - config/road-to-nordkapp.json og config/road-to-nordkapp-test.json, begge {"schema":1}. Feltene dokumenteres i spill-repoet.
 - vercel.json `/config/(.*)`: application/json, Cache-Control public, max-age=300, X-Robots-Tag noindex. Ingen mellomvare,
   ingen omdirigering, ingen sitemap finnes. test/config.test.mjs vokter dette. Fremgangsmåte: docs/config-filer.md.
 - Appen må bruke www-adressen: nordicdigitalapp.com uten www gir 308 til www (domeneoppsett i Vercel).
 - `npm run preview` sender nå headerne fra vercel.json, så /config kan sjekkes med curl -I lokalt.
-- Personvern: tekst på lokal gren feat/road-to-nordkapp-config-privacy, venter på Marcos ja.
 - Sjekket på nett 02.12: www-adressene svarer 200 direkte med riktige headere; uten www gir 308 til www.
 
 ## Road to Nordkapp: kort på forsiden (merget og publisert 01.12)

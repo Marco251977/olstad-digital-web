@@ -6,7 +6,7 @@
       {
         "heading": "Kort fortalt",
         "body": [
-          "Spillet har ingen konto, ingen reklame, ingen sporing og ingen analyse av hvordan du spiller. Det eneste som sendes fra spillet til internett, er det som trengs for kjøpet av {{fullRoadtrip}}, og kjøpsdataene brukes også til salgsstatistikk i RevenueCat. I {{pgName}} kan du også kjøre med venner på samme wifi. Da sendes data direkte mellom enhetene, kryptert, og aldri til internett eller til oss (se under)."
+          "Spillet har ingen konto, ingen reklame, ingen sporing og ingen analyse av hvordan du spiller. Spillet sender bare to ting til internett: det som trengs for kjøpet av {{fullRoadtrip}} (kjøpsdataene brukes også til salgsstatistikk i RevenueCat), og en forespørsel etter en innstillingsfil fra nettsiden vår, uten ID og uten noe om deg. I {{pgName}} kan du også kjøre med venner på samme wifi. Da sendes data direkte mellom enhetene, kryptert, og aldri til internett eller til oss (se under)."
         ]
       },
       {
@@ -71,6 +71,14 @@
           "ID-en er tilfeldig. Den inneholder ikke navnet eller e-posten din, og vi kan ikke se hvem du er ut fra den.",
           "Opplysningene brukes til å gi deg tilgang til det du har kjøpt, og til samlet statistikk over salget. Grunnlaget er avtalen med deg om kjøpet (personvernforordningen art. 6 nr. 1 bokstav b).",
           "Overføring til USA skjer med EUs standardavtaler eller tilsvarende grunnlag som RevenueCat har."
+        ]
+      },
+      {
+        "heading": "Innstillinger fra nettsiden vår (fra versjon 1.2)",
+        "body": [
+          "Spillet henter en liten innstillingsfil fra nettsiden vår (nordicdigitalapp.com/config). Forespørselen inneholder ingen ID, ikke kallenavnet ditt og ingenting om hvordan du spiller.",
+          "Som ved alle forespørsler på internett får Vercel (USA), som driver nettsiden vår, IP-adressen din og vanlig teknisk informasjon om forespørselen, bare for å kunne sende filen. Det er ingen sporing, cookies eller analyse på denne adressen.",
+          "Grunnlaget er vår berettigede interesse i å kunne endre innstillinger i spillet uten en ny versjon (personvernforordningen art. 6 nr. 1 bokstav f). Overføring til USA skjer med EUs standardavtaler."
         ]
       },
       {

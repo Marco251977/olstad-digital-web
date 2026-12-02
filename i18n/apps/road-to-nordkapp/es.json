@@ -6,7 +6,7 @@
       {
         "heading": "En resumen",
         "body": [
-          "El juego no tiene cuentas, ni anuncios, ni seguimiento, ni analíticas de cómo juegas. Lo único que el juego envía a internet es lo necesario para la compra de {{fullRoadtrip}}, y los datos de la compra también se usan para estadísticas de ventas en RevenueCat. En {{pgName}} también puedes correr con amigos en la misma wifi. Entonces los datos se envían directamente entre los dispositivos, cifrados, y nunca a internet ni a nosotros (ver más abajo)."
+          "El juego no tiene cuentas, ni anuncios, ni seguimiento, ni analíticas de cómo juegas. El juego solo envía dos cosas a internet: lo necesario para la compra de {{fullRoadtrip}} (los datos de la compra también se usan para estadísticas de ventas en RevenueCat) y una solicitud de un archivo de ajustes a nuestro sitio web, sin ID y sin nada sobre ti. En {{pgName}} también puedes correr con amigos en la misma wifi. Entonces los datos se envían directamente entre los dispositivos, cifrados, y nunca a internet ni a nosotros (ver más abajo)."
         ]
       },
       {
@@ -71,6 +71,14 @@
           "El ID es aleatorio. No contiene tu nombre ni tu correo electrónico, y con él no podemos saber quién eres.",
           "Los datos se usan para darte acceso a lo que has comprado y para elaborar estadísticas de ventas agregadas. La base jurídica es nuestro contrato contigo por la compra (artículo 6.1.b) del RGPD).",
           "Las transferencias a EE. UU. se basan en las cláusulas contractuales tipo de la UE o en una base equivalente que utiliza RevenueCat."
+        ]
+      },
+      {
+        "heading": "Ajustes desde nuestro sitio web (desde la versión 1.2)",
+        "body": [
+          "El juego descarga un pequeño archivo de ajustes de nuestro sitio web (nordicdigitalapp.com/config). La solicitud no contiene ningún ID, ni tu apodo, ni nada sobre cómo juegas.",
+          "Como en cualquier solicitud en internet, Vercel (EE. UU.), que aloja nuestro sitio web, recibe tu dirección IP e información técnica habitual sobre la solicitud, solo para poder enviar el archivo. En esta dirección no hay seguimiento, ni cookies, ni analíticas.",
+          "La base jurídica es nuestro interés legítimo en poder cambiar ajustes del juego sin una nueva versión (artículo 6.1.f) del RGPD). Las transferencias a EE. UU. se basan en las cláusulas contractuales tipo de la UE."
         ]
       },
       {
