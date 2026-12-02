@@ -2,15 +2,14 @@
 
 Sist oppdatert: 2026-12-02
 
-## Road to Nordkapp: innstillingsfil /config (gren feat/road-to-nordkapp-config, venter på Marco)
+## Road to Nordkapp: innstillingsfil /config (merget og publisert 02.12)
 - config/road-to-nordkapp.json og config/road-to-nordkapp-test.json, begge {"schema":1}. Feltene dokumenteres i spill-repoet.
 - vercel.json `/config/(.*)`: application/json, Cache-Control public, max-age=300, X-Robots-Tag noindex. Ingen mellomvare,
   ingen omdirigering, ingen sitemap finnes. test/config.test.mjs vokter dette. Fremgangsmåte: docs/config-filer.md.
 - Appen må bruke www-adressen: nordicdigitalapp.com uten www gir 308 til www (domeneoppsett i Vercel).
 - `npm run preview` sender nå headerne fra vercel.json, så /config kan sjekkes med curl -I lokalt.
-- Personvern: forslag til ny setning i «Kort fortalt» + eget avsnitt på 18 språk (ikke lagt inn). Venter på Marcos ja,
-  og på at spill-agenten bekrefter hva forespørselen sender.
-- Venter på Marco: ja til push (forhåndsversjon) og merge (produksjon).
+- Personvern: tekst på lokal gren feat/road-to-nordkapp-config-privacy, venter på Marcos ja.
+- Sjekket på nett 02.12: www-adressene svarer 200 direkte med riktige headere; uten www gir 308 til www.
 
 ## Road to Nordkapp: kort på forsiden (merget og publisert 01.12)
 - Tredje kort etter PlanTravel og Saldo Pocket (data/apps.json `home`, order 3). Samme komponent og stil som de andre.
