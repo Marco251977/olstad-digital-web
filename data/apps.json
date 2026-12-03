@@ -102,7 +102,9 @@
           "support"
         ],
         "published": true,
-        "stats": null,
+        "stats": {
+          "source": "road_to_nordkapp"
+        },
         "approval": null
       }
     },

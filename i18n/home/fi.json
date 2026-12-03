@@ -228,7 +228,11 @@
       "snapshot": "{{what}}: tilanne {{date}} valitusta jaksosta riippumatta.",
       "showMore": "Näytä {{n}} lisää",
       "shownOf": "Näytetään {{shown}}/{{total}}",
-      "noDataInPeriod": "Ei tietoja valitulta jaksolta"
+      "noDataInPeriod": "Ei tietoja valitulta jaksolta",
+      "users": "Käyttäjät",
+      "signedInUsers": "Kirjautuneet käyttäjät",
+      "notApplicable": "Ei sovellu",
+      "usersNoSignIn": "Sovelluksessa ei ole kirjautumista, joten laskettavia käyttäjiä ei ole."
     },
     "approval": "Odottaa hyväksyntää",
     "approvalEmpty": "Mikään ei odota hyväksyntää.",

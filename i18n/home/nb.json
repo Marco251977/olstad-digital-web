@@ -228,7 +228,11 @@
       "snapshot": "{{what}}: status {{date}}, uansett valgt periode.",
       "showMore": "Vis {{n}} til",
       "shownOf": "Viser {{shown}} av {{total}}",
-      "noDataInPeriod": "Ingen data i valgt periode"
+      "noDataInPeriod": "Ingen data i valgt periode",
+      "users": "Brukere",
+      "signedInUsers": "Innloggede brukere",
+      "notApplicable": "Ikke relevant",
+      "usersNoSignIn": "Appen har ingen innlogging, så det finnes ingen brukere å telle."
     },
     "approval": "Til godkjenning",
     "approvalEmpty": "Ingenting venter på godkjenning.",

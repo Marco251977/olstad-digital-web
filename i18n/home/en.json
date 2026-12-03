@@ -228,7 +228,11 @@
       "snapshot": "{{what}}: status {{date}}, whatever period is chosen.",
       "showMore": "Show {{n}} more",
       "shownOf": "Showing {{shown}} of {{total}}",
-      "noDataInPeriod": "No data in the chosen period"
+      "noDataInPeriod": "No data in the chosen period",
+      "users": "Users",
+      "signedInUsers": "Signed-in users",
+      "notApplicable": "Not relevant",
+      "usersNoSignIn": "The app has no sign-in, so there are no users to count."
     },
     "approval": "Awaiting approval",
     "approvalEmpty": "Nothing is waiting for approval.",

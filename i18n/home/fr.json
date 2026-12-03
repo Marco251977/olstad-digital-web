@@ -228,7 +228,11 @@
       "snapshot": "{{what}} : état au {{date}}, quelle que soit la période choisie.",
       "showMore": "Afficher {{n}} de plus",
       "shownOf": "{{shown}} sur {{total}} affichés",
-      "noDataInPeriod": "Aucune donnée sur la période choisie"
+      "noDataInPeriod": "Aucune donnée sur la période choisie",
+      "users": "Utilisateurs",
+      "signedInUsers": "Utilisateurs connectés",
+      "notApplicable": "Sans objet",
+      "usersNoSignIn": "L’app n’a pas de connexion, il n’y a donc aucun utilisateur à compter."
     },
     "approval": "À valider",
     "approvalEmpty": "Rien n’attend de validation.",

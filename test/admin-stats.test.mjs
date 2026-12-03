@@ -634,3 +634,41 @@ test('(26.10) Channel under «Features in use»: events per channel follow the p
     assert.ok(offNote.includes(tl.includeTest), `${l.code}: the note names the switch`);
   }
 });
+
+// (03.12) Road to Nordkapp: the same stats-summary as Saldo on the path /road_to_nordkapp, same key and format, plus
+// «users»: "not_applicable" (the game has no sign-in) – the page says «Not relevant», never 0 or an error.
+test('Road to Nordkapp: stats-summary/road_to_nordkapp with Saldo’s key, users «not relevant», RevenueCat «not set up»', async () => {
+  const RTN = {
+    app: 'road_to_nordkapp',
+    period: { from: '2026-11-04', to: '2026-12-03', days: 30 },
+    stores: { note: 'store_counts_include_own_devices', ios: { fetchedAt: '2026-12-03T16:41:02.235+00:00', reason: 'apple_analytics:no_ongoing_request', days: { '2026-12-01': STORE_DAY({ downloads: 3 }) } } },
+    revenue: { note: 'includes_own_purchases', currency: null, reason: 'revenuecat:not_configured', asOf: null, current: { all: { all: { active_subscriptions: null, active_trials: null, mrr: null } } }, days: {} },
+    usage: null,
+    users: 'not_applicable',
+  };
+  const f = fakeFetch((url) => (String(url).includes('/exchange-rates') ? new Response(JSON.stringify(RATES), { status: 200 }) : new Response(JSON.stringify(RTN), { status: 200 })));
+  const r = await handle(new Request('https://h/api/admin', { method: 'POST', headers: session('good', SALDO_ENV), body: JSON.stringify({ action: 'stats', app: 'road-to-nordkapp', includeTest: true }) }), SALDO_ENV, f.fetcher);
+  assert.equal(r.status, 200);
+  const body = JSON.parse(await r.text());
+  assert.equal(f.calls.find((c) => c.url.includes('/stats-summary')).url, 'https://saldo.supabase.example/functions/v1/stats-summary/road_to_nordkapp?includeTest=1');
+  assert.deepEqual(Object.keys(body.data), ['period', 'stores', 'revenue', 'users', 'includesTest']);
+  assert.equal(body.data.users, 'not_applicable');
+  assert.equal(body.data.revenue.converted.reason, 'no_currency', 'no currency yet: said so, never 0');
+  assert.equal(summary({ ...RTN, users: 'a@b.c' }, 'road_to_nordkapp').users, null, 'only the one code passes');
+  assert.equal(summary({ ...RTN, users: 0 }, 'road_to_nordkapp').users, null);
+
+  const t = textsFor('nb');
+  const by = byId(statsView(body.data, t, 'nb'));
+  assert.deepEqual(Object.keys(by), ['revenue', 'stores', 'users']);
+  assert.deepEqual(by.users.tiles.map((x) => [x.label, x.value]), [['Innloggede brukere', 'Ikke relevant']]);
+  assert.equal(by.users.note, t.stats.usersNoSignIn);
+  assert.ok(by.revenue.notes[0].includes('RevenueCat: Ikke satt opp'), by.revenue.notes[0]);
+  assert.ok(!by.revenue.notes.some((n) => n.includes('valutakurs')), 'no currency yet: no «rate missing» line');
+  assert.equal(byId(statsView({ ...body.data, users: null }, t, 'nb')).users.tiles[0].value, t.stats.noDataYet);
+  // Saldo Pocket and PlanTravel keep their page: no users section.
+  assert.ok(!('users' in byId(statsView(summary(SALDO, 'saldo'), t, 'nb'))));
+  for (const l of CORE_LANGUAGES) {
+    const tl = textsFor(l.code).stats;
+    for (const k of ['users', 'signedInUsers', 'notApplicable', 'usersNoSignIn']) assert.ok(tl[k], `${l.code} ${k}`);
+  }
+});

@@ -228,7 +228,11 @@
       "snapshot": "{{what}}: stan na {{date}}, niezależnie od wybranego okresu.",
       "showMore": "Pokaż jeszcze {{n}}",
       "shownOf": "Wyświetlono {{shown}} z {{total}}",
-      "noDataInPeriod": "Brak danych w wybranym okresie"
+      "noDataInPeriod": "Brak danych w wybranym okresie",
+      "users": "Użytkownicy",
+      "signedInUsers": "Zalogowani użytkownicy",
+      "notApplicable": "Nie dotyczy",
+      "usersNoSignIn": "Aplikacja nie ma logowania, więc nie ma użytkowników do policzenia."
     },
     "approval": "Do zatwierdzenia",
     "approvalEmpty": "Nic nie czeka na zatwierdzenie.",

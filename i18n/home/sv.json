@@ -228,7 +228,11 @@
       "snapshot": "{{what}}: status {{date}}, oavsett vald period.",
       "showMore": "Visa {{n}} till",
       "shownOf": "Visar {{shown}} av {{total}}",
-      "noDataInPeriod": "Inga data under vald period"
+      "noDataInPeriod": "Inga data under vald period",
+      "users": "Användare",
+      "signedInUsers": "Inloggade användare",
+      "notApplicable": "Inte relevant",
+      "usersNoSignIn": "Appen har ingen inloggning, så det finns inga användare att räkna."
     },
     "approval": "Väntar på godkännande",
     "approvalEmpty": "Inget väntar på godkännande.",

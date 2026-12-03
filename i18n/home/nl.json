@@ -228,7 +228,11 @@
       "snapshot": "{{what}}: stand {{date}}, ongeacht de gekozen periode.",
       "showMore": "Toon {{n}} meer",
       "shownOf": "{{shown}} van {{total}} getoond",
-      "noDataInPeriod": "Geen gegevens in de gekozen periode"
+      "noDataInPeriod": "Geen gegevens in de gekozen periode",
+      "users": "Gebruikers",
+      "signedInUsers": "Ingelogde gebruikers",
+      "notApplicable": "Niet van toepassing",
+      "usersNoSignIn": "De app heeft geen inlog, dus er zijn geen gebruikers om te tellen."
     },
     "approval": "Ter goedkeuring",
     "approvalEmpty": "Er wacht niets op goedkeuring.",
