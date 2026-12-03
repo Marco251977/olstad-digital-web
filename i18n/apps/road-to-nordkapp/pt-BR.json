@@ -6,7 +6,7 @@
       {
         "heading": "Em resumo",
         "body": [
-          "O jogo não tem conta, anúncios, rastreamento nem análises de como você joga. A única informação enviada pelo jogo para a internet é a necessária para a compra do {{fullRoadtrip}}, e os dados da compra também são usados para estatísticas de vendas no RevenueCat. No {{pgName}}, você também pode correr com amigos no mesmo Wi-Fi. Nesse caso, os dados são enviados diretamente entre os dispositivos, criptografados, e nunca para a internet nem para nós (veja abaixo)."
+          "O jogo não tem conta, anúncios, rastreamento nem análises de como você joga. O jogo envia apenas duas coisas para a internet: o necessário para a compra do {{fullRoadtrip}} (os dados da compra também são usados para estatísticas de vendas no RevenueCat) e uma solicitação de um arquivo de configurações ao nosso site, sem ID e sem nada sobre você. No {{pgName}}, você também pode correr com amigos no mesmo Wi-Fi. Nesse caso, os dados são enviados diretamente entre os dispositivos, criptografados, e nunca para a internet nem para nós (veja abaixo)."
         ]
       },
       {
@@ -71,6 +71,14 @@
           "O ID é aleatório. Ele não contém seu nome nem seu e-mail, e não conseguimos saber quem você é a partir dele.",
           "As informações são usadas para dar a você acesso ao que comprou e para estatísticas de vendas agregadas. A base legal é o nosso contrato com você referente à compra (artigo 6(1)(b) do RGPD).",
           "As transferências para os EUA se baseiam nas cláusulas contratuais padrão da UE ou em uma base equivalente usada pelo RevenueCat."
+        ]
+      },
+      {
+        "heading": "Configurações do nosso site (a partir da versão 1.2)",
+        "body": [
+          "O jogo baixa um pequeno arquivo de configurações do nosso site (nordicdigitalapp.com/config). A solicitação não contém nenhum ID, nem seu apelido, nem nada sobre como você joga.",
+          "Como em qualquer solicitação na internet, a Vercel (EUA), que hospeda o nosso site, recebe seu endereço IP e informações técnicas comuns sobre a solicitação, apenas para poder enviar o arquivo. Não há rastreamento, cookies nem análises neste endereço.",
+          "A base legal é o nosso legítimo interesse em poder alterar configurações do jogo sem uma nova versão (artigo 6(1)(f) do RGPD). As transferências para os EUA se baseiam nas cláusulas contratuais padrão da UE."
         ]
       },
       {

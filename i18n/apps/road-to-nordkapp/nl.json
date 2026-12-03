@@ -6,7 +6,7 @@
       {
         "heading": "In het kort",
         "body": [
-          "Het spel heeft geen account, geen advertenties, geen tracking en geen analyse van hoe je speelt. Het enige wat het spel naar het internet verstuurt, is wat nodig is voor de aankoop van {{fullRoadtrip}}, en de aankoopgegevens worden ook gebruikt voor verkoopstatistieken in RevenueCat. In {{pgName}} kun je ook met vrienden op dezelfde wifi racen. Dan worden gegevens rechtstreeks tussen de apparaten verstuurd, versleuteld, en nooit naar het internet of naar ons (zie hieronder)."
+          "Het spel heeft geen account, geen advertenties, geen tracking en geen analyse van hoe je speelt. Het spel verstuurt maar twee dingen naar het internet: wat nodig is voor de aankoop van {{fullRoadtrip}} (de aankoopgegevens worden ook gebruikt voor verkoopstatistieken in RevenueCat) en een verzoek om een instellingenbestand van onze website, zonder ID en zonder iets over jou. In {{pgName}} kun je ook met vrienden op dezelfde wifi racen. Dan worden gegevens rechtstreeks tussen de apparaten verstuurd, versleuteld, en nooit naar het internet of naar ons (zie hieronder)."
         ]
       },
       {
@@ -71,6 +71,14 @@
           "De ID is willekeurig. Hij bevat niet je naam of je e-mailadres, en we kunnen er niet uit afleiden wie je bent.",
           "De gegevens worden gebruikt om je toegang te geven tot wat je hebt gekocht en voor geaggregeerde verkoopstatistieken. De grondslag is onze overeenkomst met jou over de aankoop (artikel 6, lid 1, onder b AVG).",
           "Doorgifte naar de VS gebeurt op basis van de standaardcontractbepalingen van de EU of een gelijkwaardige grondslag die RevenueCat gebruikt."
+        ]
+      },
+      {
+        "heading": "Instellingen van onze website (vanaf versie 1.2)",
+        "body": [
+          "Het spel haalt een klein instellingenbestand op van onze website (nordicdigitalapp.com/config). Het verzoek bevat geen ID, niet je bijnaam en niets over hoe je speelt.",
+          "Zoals bij elk verzoek op het internet ontvangt Vercel (VS), dat onze website host, je IP-adres en gebruikelijke technische informatie over het verzoek, alleen om het bestand te kunnen versturen. Op dit adres is er geen tracking, zijn er geen cookies en is er geen analyse.",
+          "De grondslag is ons gerechtvaardigd belang om instellingen in het spel te kunnen wijzigen zonder nieuwe versie (artikel 6, lid 1, onder f AVG). Doorgifte naar de VS gebeurt op basis van de standaardcontractbepalingen van de EU."
         ]
       },
       {

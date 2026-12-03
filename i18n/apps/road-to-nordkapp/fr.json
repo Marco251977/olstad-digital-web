@@ -6,7 +6,7 @@
       {
         "heading": "En bref",
         "body": [
-          "Le jeu n’a ni compte, ni publicité, ni suivi, ni analyse de votre façon de jouer. Les seules informations envoyées par le jeu sur Internet sont celles nécessaires à l’achat de {{fullRoadtrip}}, et les données d’achat servent aussi à des statistiques de ventes dans RevenueCat. Dans {{pgName}}, vous pouvez aussi faire la course avec des amis sur le même Wi-Fi. Les données sont alors envoyées directement entre les appareils, chiffrées, et jamais sur Internet ni à nous (voir ci-dessous)."
+          "Le jeu n’a ni compte, ni publicité, ni suivi, ni analyse de votre façon de jouer. Le jeu n’envoie que deux choses sur Internet : ce qui est nécessaire à l’achat de {{fullRoadtrip}} (les données d’achat servent aussi à des statistiques de ventes dans RevenueCat), et une requête pour obtenir un fichier de paramètres de notre site web, sans identifiant et sans rien sur vous. Dans {{pgName}}, vous pouvez aussi faire la course avec des amis sur le même Wi-Fi. Les données sont alors envoyées directement entre les appareils, chiffrées, et jamais sur Internet ni à nous (voir ci-dessous)."
         ]
       },
       {
@@ -71,6 +71,14 @@
           "L’identifiant est aléatoire. Il ne contient ni votre nom ni votre e-mail, et il ne nous permet pas de savoir qui vous êtes.",
           "Les informations servent à vous donner accès à ce que vous avez acheté et à établir des statistiques de ventes agrégées. La base légale est notre contrat avec vous pour l’achat (article 6, paragraphe 1, point b) du RGPD).",
           "Les transferts vers les États-Unis reposent sur les clauses contractuelles types de l’UE ou sur une base équivalente utilisée par RevenueCat."
+        ]
+      },
+      {
+        "heading": "Paramètres depuis notre site web (à partir de la version 1.2)",
+        "body": [
+          "Le jeu récupère un petit fichier de paramètres sur notre site web (nordicdigitalapp.com/config). La requête ne contient aucun identifiant, ni votre pseudo, ni rien sur votre façon de jouer.",
+          "Comme pour toute requête sur Internet, Vercel (États-Unis), qui héberge notre site web, reçoit votre adresse IP et des informations techniques courantes sur la requête, uniquement pour pouvoir envoyer le fichier. Il n’y a ni suivi, ni cookies, ni analyse à cette adresse.",
+          "La base légale est notre intérêt légitime à pouvoir modifier les paramètres du jeu sans nouvelle version (article 6, paragraphe 1, point f) du RGPD). Les transferts vers les États-Unis reposent sur les clauses contractuelles types de l’UE."
         ]
       },
       {

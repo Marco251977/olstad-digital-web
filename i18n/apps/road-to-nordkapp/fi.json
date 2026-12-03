@@ -6,7 +6,7 @@
       {
         "heading": "Lyhyesti",
         "body": [
-          "Pelissä ei ole tiliä, mainoksia, seurantaa eikä pelaamisesi analytiikkaa. Pelistä lähetetään internetiin vain ne tiedot, jotka tarvitaan {{fullRoadtrip}}-ostokseen, ja ostotietoja käytetään myös myyntitilastoihin RevenueCatissa. {{pgName}}issa voit myös ajaa ystävien kanssa samassa wifissä. Silloin tietoja lähetetään suoraan laitteiden välillä salattuina, eikä koskaan internetiin tai meille (katso alla)."
+          "Pelissä ei ole tiliä, mainoksia, seurantaa eikä pelaamisesi analytiikkaa. Peli lähettää internetiin vain kaksi asiaa: {{fullRoadtrip}}-ostokseen tarvittavat tiedot (ostotietoja käytetään myös myyntitilastoihin RevenueCatissa) ja pyynnön asetustiedostosta verkkosivustoltamme, ilman tunnistetta ja ilman mitään tietoja sinusta. {{pgName}}issa voit myös ajaa ystävien kanssa samassa wifissä. Silloin tietoja lähetetään suoraan laitteiden välillä salattuina, eikä koskaan internetiin tai meille (katso alla)."
         ]
       },
       {
@@ -71,6 +71,14 @@
           "Tunniste on satunnainen. Siinä ei ole nimeäsi eikä sähköpostiosoitettasi, emmekä näe siitä, kuka olet.",
           "Tietoja käytetään siihen, että saat käyttöösi sen, minkä olet ostanut, sekä koottuihin myyntitilastoihin. Käsittelyn oikeusperuste on ostoa koskeva sopimuksemme kanssasi (tietosuoja-asetuksen 6 artiklan 1 kohdan b alakohta).",
           "Tietojen siirto Yhdysvaltoihin perustuu EU:n vakiosopimuslausekkeisiin tai vastaavaan perusteeseen, jota RevenueCat käyttää."
+        ]
+      },
+      {
+        "heading": "Asetukset verkkosivustoltamme (versiosta 1.2 alkaen)",
+        "body": [
+          "Peli hakee pienen asetustiedoston verkkosivustoltamme (nordicdigitalapp.com/config). Pyynnössä ei ole tunnistetta, lempinimeäsi eikä mitään siitä, miten pelaat.",
+          "Kuten kaikissa internetin pyynnöissä, verkkosivustoamme ylläpitävä Vercel (Yhdysvallat) saa IP-osoitteesi ja tavanomaisia teknisiä tietoja pyynnöstä vain, jotta se voi lähettää tiedoston. Tässä osoitteessa ei ole seurantaa, evästeitä eikä analytiikkaa.",
+          "Käsittelyn oikeusperuste on oikeutettu etumme voida muuttaa pelin asetuksia ilman uutta versiota (tietosuoja-asetuksen 6 artiklan 1 kohdan f alakohta). Tietojen siirto Yhdysvaltoihin perustuu EU:n vakiosopimuslausekkeisiin."
         ]
       },
       {

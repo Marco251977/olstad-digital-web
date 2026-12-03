@@ -6,7 +6,7 @@
       {
         "heading": "W skrócie",
         "body": [
-          "W grze nie ma kont, reklam, śledzenia ani analityki tego, jak grasz. Z gry do internetu wysyłane są wyłącznie informacje potrzebne do zakupu {{fullRoadtrip}}, a dane zakupu są też wykorzystywane do statystyk sprzedaży w RevenueCat. W {{pgName}} możesz też ścigać się ze znajomymi w tej samej sieci Wi-Fi. Dane są wtedy wysyłane bezpośrednio między urządzeniami, zaszyfrowane, i nigdy do internetu ani do nas (patrz niżej)."
+          "W grze nie ma kont, reklam, śledzenia ani analityki tego, jak grasz. Gra wysyła do internetu tylko dwie rzeczy: informacje potrzebne do zakupu {{fullRoadtrip}} (dane zakupu są też wykorzystywane do statystyk sprzedaży w RevenueCat) oraz żądanie pliku ustawień z naszej strony internetowej, bez identyfikatora i bez żadnych informacji o Tobie. W {{pgName}} możesz też ścigać się ze znajomymi w tej samej sieci Wi-Fi. Dane są wtedy wysyłane bezpośrednio między urządzeniami, zaszyfrowane, i nigdy do internetu ani do nas (patrz niżej)."
         ]
       },
       {
@@ -71,6 +71,14 @@
           "Identyfikator jest losowy. Nie zawiera Twojego imienia i nazwiska ani adresu e-mail i nie możemy na jego podstawie ustalić, kim jesteś.",
           "Informacje są wykorzystywane, aby zapewnić Ci dostęp do tego, co kupiłeś, oraz do zbiorczych statystyk sprzedaży. Podstawą prawną jest umowa zakupu, którą zawieramy z Tobą (art. 6 ust. 1 lit. b RODO).",
           "Przekazywanie danych do USA odbywa się na podstawie standardowych klauzul umownych UE lub równoważnej podstawy stosowanej przez RevenueCat."
+        ]
+      },
+      {
+        "heading": "Ustawienia z naszej strony internetowej (od wersji 1.2)",
+        "body": [
+          "Gra pobiera mały plik ustawień z naszej strony internetowej (nordicdigitalapp.com/config). Żądanie nie zawiera identyfikatora, Twojego pseudonimu ani niczego o tym, jak grasz.",
+          "Jak przy każdym żądaniu w internecie, Vercel (USA), który obsługuje naszą stronę, otrzymuje Twój adres IP i zwykłe informacje techniczne o żądaniu, wyłącznie po to, aby wysłać plik. Pod tym adresem nie ma śledzenia, plików cookie ani analityki.",
+          "Podstawą prawną jest nasz prawnie uzasadniony interes polegający na możliwości zmiany ustawień gry bez nowej wersji (art. 6 ust. 1 lit. f RODO). Przekazywanie danych do USA odbywa się na podstawie standardowych klauzul umownych UE."
         ]
       },
       {

@@ -6,7 +6,7 @@
       {
         "heading": "Kort sagt",
         "body": [
-          "Spelet har inget konto, ingen reklam, ingen spårning och ingen analys av hur du spelar. Det enda som skickas från spelet till internet är det som behövs för köpet av {{fullRoadtrip}}, och köpuppgifterna används också för försäljningsstatistik i RevenueCat. I {{pgName}} kan du också köra med vänner på samma wifi. Då skickas data direkt mellan enheterna, krypterat, och aldrig till internet eller till oss (se nedan)."
+          "Spelet har inget konto, ingen reklam, ingen spårning och ingen analys av hur du spelar. Spelet skickar bara två saker till internet: det som behövs för köpet av {{fullRoadtrip}} (köpuppgifterna används också för försäljningsstatistik i RevenueCat), och en begäran om en inställningsfil från vår webbplats, utan ID och utan något om dig. I {{pgName}} kan du också köra med vänner på samma wifi. Då skickas data direkt mellan enheterna, krypterat, och aldrig till internet eller till oss (se nedan)."
         ]
       },
       {
@@ -71,6 +71,14 @@
           "ID:t är slumpmässigt. Det innehåller inte ditt namn eller din e-post, och vi kan inte se vem du är utifrån det.",
           "Uppgifterna används för att ge dig tillgång till det du har köpt och för sammanställd försäljningsstatistik. Den rättsliga grunden är vårt avtal med dig om köpet (dataskyddsförordningen artikel 6.1 b).",
           "Överföringar till USA sker med stöd av EU:s standardavtalsklausuler eller en motsvarande grund som RevenueCat använder."
+        ]
+      },
+      {
+        "heading": "Inställningar från vår webbplats (från version 1.2)",
+        "body": [
+          "Spelet hämtar en liten inställningsfil från vår webbplats (nordicdigitalapp.com/config). Begäran innehåller inget ID, inte ditt smeknamn och ingenting om hur du spelar.",
+          "Som vid alla förfrågningar på internet får Vercel (USA), som driver vår webbplats, din IP-adress och vanlig teknisk information om begäran, bara för att kunna skicka filen. Det finns ingen spårning, inga cookies och ingen analys på den här adressen.",
+          "Den rättsliga grunden är vårt berättigade intresse av att kunna ändra inställningar i spelet utan en ny version (dataskyddsförordningen artikel 6.1 f). Överföringar till USA sker med stöd av EU:s standardavtalsklausuler."
         ]
       },
       {
