@@ -228,7 +228,11 @@
       "snapshot": "{{what}}: Stand {{date}}, unabhängig vom gewählten Zeitraum.",
       "showMore": "{{n}} weitere anzeigen",
       "shownOf": "{{shown}} von {{total}} angezeigt",
-      "noDataInPeriod": "Keine Daten im gewählten Zeitraum"
+      "noDataInPeriod": "Keine Daten im gewählten Zeitraum",
+      "users": "Nutzer",
+      "signedInUsers": "Angemeldete Nutzer",
+      "notApplicable": "Nicht relevant",
+      "usersNoSignIn": "Die App hat keine Anmeldung, daher gibt es keine Nutzer zu zählen."
     },
     "approval": "Zur Freigabe",
     "approvalEmpty": "Nichts wartet auf Freigabe.",

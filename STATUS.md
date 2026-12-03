@@ -2,6 +2,13 @@
 
 Sist oppdatert: 2026-12-03
 
+## Road to Nordkapp: statistikk på /admin/road-to-nordkapp (gren feat/road-to-nordkapp-stats, venter på Marcos ja)
+- Ny kilde `road_to_nordkapp` i lib/stats.js: `${SALDO_STATS_URL}/road_to_nordkapp?includeTest=0|1`, samme nøkkel og kursomregning
+  som «saldo». Blokker: period, stores, revenue, users. data/apps.json: home.stats.source = road_to_nordkapp.
+- `users`: bare koden "not_applicable" slipper gjennom → kortet «Brukere» viser «Ikke relevant» (4 nye nøkler, 18 språk); null = «Ingen data ennå».
+- Uten valuta (RevenueCat ikke satt opp) vises ikke «Mangler valutakurs»; grunnen «RevenueCat: Ikke satt opp» står. Saldo har alltid valuta.
+- Sjekket lokalt mot ekte svar 03.12 (lys, mørk, arabisk); Saldo-siden uendret.
+
 ## Road to Nordkapp: personvern for innstillingsfilen (merget og publisert 03.12, samme dag som 1.2 sendes inn)
 - «Kort fortalt»: spillet sender to ting til internett (kjøpet + forespørsel etter innstillingsfilen). Nytt avsnitt
   «Innstillinger fra nettsiden vår (fra versjon 1.2)» etter «Kjøp i spillet», 18 språk. Dato 03.12.

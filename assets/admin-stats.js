@@ -17,6 +17,8 @@
 // data starts later than the period says «From <date>». Long tables and lists show 10 rows, then «Show 10 more».
 
 export const MISSING = '–';
+/** (03.12) The «users» code for an app without sign-in (Road to Nordkapp): «Not relevant», never 0 or an error. lib/stats.js keeps only this. */
+export const USERS_NOT_APPLICABLE = 'not_applicable';
 
 const isObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const isNumber = (v) => typeof v === 'number' && Number.isFinite(v);
@@ -535,7 +537,8 @@ function revenueSection(d, s, f, range) {
   const money = (v) => (cur ? f.money(v, cur) : f.number(v));
   // The converted amount is «ca.»; without a rate the cell is «–» and the rate line says why (never 0).
   const approxMoney = (v) => (hasRate && isNumber(v) ? fillText(s.approx, { value: f.money(v, to) }) : MISSING);
-  const rateLine = !conv
+  // (03.12) No currency at all (RevenueCat not set up, Road to Nordkapp): the reason above says so – no «rate missing» line.
+  const rateLine = !conv || !cur
     ? null
     : hasRate
       ? fillText(s.rate, { from: cur ?? MISSING, rate: f.rate(conv.rate), to, date: f.date(conv.date) }) + (conv.stale ? ` (${s.rateStale})` : '')
@@ -579,6 +582,12 @@ function revenueSection(d, s, f, range) {
   };
 }
 
+/** (03.12) Signed-in users: «Not relevant» when the app has no sign-in; null = «No data yet». */
+function usersSection(d, s) {
+  const na = d.users === USERS_NOT_APPLICABLE;
+  return { id: 'users', title: s.users, note: na ? s.usersNoSignIn : null, tiles: [{ label: s.signedInUsers, value: na ? s.notApplicable : s.noDataYet }] };
+}
+
 const rowsSection = (id, title, rows, s, note = null) => ({ id, title, rows, note, empty: rows.length ? null : s.noDataYet });
 
 /**
@@ -603,6 +612,7 @@ export function statsView(data, t, lang, eventNames = {}, options = {}) {
     ['consent', () => consentSection(d, s, f, range)],
     ['revenue', () => revenueSection(d, s, f, range)],
     ['stores', () => storesSection(d, s, f, range)],
+    ['users', () => usersSection(d, s)],
     ['retention', () => rowsSection('retention', s.retention, entries(d.retention).map(([k, v]) => ({ label: retentionLabel(k, s), value: isNumber(v) ? f.share(v) : s.noDataYet })), s, usage)],
     ['onboarding', () => rowsSection('onboarding', s.onboarding, entries(d.onboarding).map(([k, v]) => ({ label: s.onboardingSteps?.[k] ?? k, value: valueOf(v, f, s) })), s, usage)],
     ['events', () => rowsSection('events', s.events, mapRows(d.events, (k) => names[k] ?? k, f), s, usage)],

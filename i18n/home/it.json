@@ -228,7 +228,11 @@
       "snapshot": "{{what}}: stato al {{date}}, qualunque sia il periodo scelto.",
       "showMore": "Mostra altri {{n}}",
       "shownOf": "{{shown}} di {{total}} mostrati",
-      "noDataInPeriod": "Nessun dato nel periodo scelto"
+      "noDataInPeriod": "Nessun dato nel periodo scelto",
+      "users": "Utenti",
+      "signedInUsers": "Utenti con accesso",
+      "notApplicable": "Non pertinente",
+      "usersNoSignIn": "L’app non prevede l’accesso, quindi non ci sono utenti da contare."
     },
     "approval": "Da approvare",
     "approvalEmpty": "Niente in attesa di approvazione.",

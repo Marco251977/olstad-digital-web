@@ -228,7 +228,11 @@
       "snapshot": "{{what}}: {{date}} itibarıyla durum, seçilen dönemden bağımsız.",
       "showMore": "{{n}} tane daha göster",
       "shownOf": "{{total}} içinden {{shown}} gösteriliyor",
-      "noDataInPeriod": "Seçilen dönemde veri yok"
+      "noDataInPeriod": "Seçilen dönemde veri yok",
+      "users": "Kullanıcılar",
+      "signedInUsers": "Oturum açmış kullanıcılar",
+      "notApplicable": "Geçerli değil",
+      "usersNoSignIn": "Uygulamada oturum açma olmadığı için sayılacak kullanıcı yok."
     },
     "approval": "Onay bekleyenler",
     "approvalEmpty": "Onay bekleyen bir şey yok.",

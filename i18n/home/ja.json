@@ -228,7 +228,11 @@
       "snapshot": "{{what}}：{{date}}時点の状況（選択した期間に関係なく）",
       "showMore": "さらに{{n}}件表示",
       "shownOf": "{{total}}件中{{shown}}件を表示",
-      "noDataInPeriod": "選択した期間のデータはありません"
+      "noDataInPeriod": "選択した期間のデータはありません",
+      "users": "ユーザー",
+      "signedInUsers": "ログイン中のユーザー",
+      "notApplicable": "該当なし",
+      "usersNoSignIn": "このアプリにはログイン機能がないため、数えるユーザーはいません。"
     },
     "approval": "承認待ち",
     "approvalEmpty": "承認待ちのものはありません。",

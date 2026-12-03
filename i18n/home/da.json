@@ -228,7 +228,11 @@
       "snapshot": "{{what}}: status {{date}}, uanset valgt periode.",
       "showMore": "Vis {{n}} mere",
       "shownOf": "Viser {{shown}} af {{total}}",
-      "noDataInPeriod": "Ingen data i den valgte periode"
+      "noDataInPeriod": "Ingen data i den valgte periode",
+      "users": "Brugere",
+      "signedInUsers": "Loggede ind-brugere",
+      "notApplicable": "Ikke relevant",
+      "usersNoSignIn": "Appen har ingen login, så der er ingen brugere at tælle."
     },
     "approval": "Til godkendelse",
     "approvalEmpty": "Intet venter på godkendelse.",

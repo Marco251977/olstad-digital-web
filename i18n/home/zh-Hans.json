@@ -228,7 +228,11 @@
       "snapshot": "{{what}}：截至 {{date}} 的状态，与所选时间段无关。",
       "showMore": "再显示 {{n}} 条",
       "shownOf": "已显示 {{shown}} / {{total}}",
-      "noDataInPeriod": "所选时间段内没有数据"
+      "noDataInPeriod": "所选时间段内没有数据",
+      "users": "用户",
+      "signedInUsers": "已登录用户",
+      "notApplicable": "不适用",
+      "usersNoSignIn": "此应用没有登录功能，因此没有可统计的用户。"
     },
     "approval": "待审批",
     "approvalEmpty": "没有待审批的内容。",
