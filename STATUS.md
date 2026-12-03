@@ -1,15 +1,14 @@
 # Status – olstad-digital-web
 
-Sist oppdatert: 2026-12-02
+Sist oppdatert: 2026-12-03
 
-## Road to Nordkapp: personvern for innstillingsfilen (gren feat/road-to-nordkapp-config-privacy, IKKE pushet)
+## Road to Nordkapp: personvern for innstillingsfilen (merget og publisert 03.12, samme dag som 1.2 sendes inn)
 - «Kort fortalt»: spillet sender to ting til internett (kjøpet + forespørsel etter innstillingsfilen). Nytt avsnitt
-  «Innstillinger fra nettsiden vår (fra versjon 1.2)» etter «Kjøp i spillet», 18 språk. lastUpdated 2026-12-02: settes til
-  publiseringsdagen ved merge.
-- Overføring til USA: EUs standardavtaler (Vercels DPA). Vercel sier selv at de er DPF-sertifisert, men det er ikke bekreftet
-  i den offisielle lista, så DPF er ikke nevnt.
-- Korrektur før publisering: hindi, arabisk, finsk. Publiseres etter Marcos ja (trolig når 1.2 sendes til gjennomgang) og
-  etter at spill-agenten har bekreftet hva forespørselen inneholder.
+  «Innstillinger fra nettsiden vår (fra versjon 1.2)» etter «Kjøp i spillet», 18 språk. Dato 03.12.
+- Spill-agenten bekreftet forespørselen: bare Host, User-Agent (RoadToNordkapp) og Accept: application/json, uten
+  parametere, ID, kallenavn, språk, versjon eller spilldata.
+- Overføring til USA: EUs standardavtaler (Vercels DPA). DPF er ikke nevnt (ikke bekreftet i den offisielle lista).
+- Korrektur ønskes fortsatt for hindi, arabisk og finsk.
 
 ## Road to Nordkapp: innstillingsfil /config (merget og publisert 02.12)
 - config/road-to-nordkapp.json og config/road-to-nordkapp-test.json, begge {"schema":1}. Feltene dokumenteres i spill-repoet.
