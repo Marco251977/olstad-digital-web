@@ -54,6 +54,7 @@ test('the summary: unknown fields and text are dropped, a missing number stays n
   assert.equal(cleanOverview({ users: 'not_applicable' }).users, 'not_applicable');
   assert.deepEqual(cleanOverview({ users: { total: 5, newInPeriod: 'x', email: 'a@b.no' } }).users, { total: 5, newInPeriod: null });
   assert.deepEqual(cleanOverview({ users: { error: 'not_configured' } }).users, { error: 'not_configured' });
+  assert.deepEqual(cleanOverview({ users: { total: 46, new: 3 } }).users, { total: 46, newInPeriod: 3 }); // «new» read too
   assert.deepEqual(cleanOverview({ users: { error: 'some sentence here' } }).users, { error: 'error' });
   assert.equal(cleanOverview({ users: 0 }).users, null);
   assert.equal(cleanOverview({ revenue: { month: { month: 'desember', revenue: 3 } } }).revenue.month, null);
@@ -84,6 +85,8 @@ test('the app list falls back to the website apps with statistics before Saldo p
   assert.equal(before.body.fallback, true);
   assert.deepEqual(before.body.apps.map((a) => a.id), knownApps().map((a) => a.id));
   assert.ok(before.body.apps.some((a) => a.id === 'plantravel'));
+  // data/apps.json links each website app to its stats id.
+  assert.deepEqual(before.body.apps.map((a) => a.id).sort(), ['plantravel', 'road_to_nordkapp', 'saldo_pocket']);
   const after = await fetchOverviewApps(ENV, fakeFetch(() => ok(SAMPLE_APPS)).fetcher);
   assert.equal(after.body.fallback, false);
   assert.equal(after.body.apps.length, 4);

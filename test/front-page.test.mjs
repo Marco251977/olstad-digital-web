@@ -115,7 +115,8 @@ test('/admin: one card per app in the app list, a page per app, stats only for s
   // website app is in its data with its own page /admin/<id> («Appens egen side», «Til godkjenning»).
   const overview = read('admin.html');
   for (const id of ids) {
-    assert.ok(overview.includes(`"${id}":{"id":"${id}"`), id);
+    const summaryId = apps.find((x) => x.home?.id === id).home.stats?.summaryId ?? id;
+    assert.ok(overview.includes(`"${summaryId}":{"id":"${id}"`), id);
     const page = read(`admin/${id}.html`);
     assert.ok(page.includes(`data-app="${id}"`), id);
     assert.match(page, /href="\/admin"/);

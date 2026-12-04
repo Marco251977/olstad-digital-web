@@ -33,7 +33,6 @@ export const plural = (texts, key, count, lang, vars = {}) => fill(texts[`${key}
 /** The sum of the numbers; null when there is none (never 0 for «no data»). */
 export const sumOf = (values) => values.reduce((a, v) => (isNumber(v) ? (a ?? 0) + v : a), null);
 const addDays = (day, n) => new Date(Date.parse(`${day}T00:00:00Z`) + n * 86400000).toISOString().slice(0, 10);
-export const webId = (statsId) => String(statsId).replace(/_/g, '-');
 
 /** Every day the summary has (the period, else the days the parts send), oldest first. */
 export function daysOf(d) {
@@ -530,7 +529,7 @@ export function errorText(j, x) {
 
 /**
  * The whole overview into box. opts: texts (i18n/admin/<lang>.json), lang, call (the page's POST to /api/admin),
- * apps (the website's apps by id: name, icon, approval, page, usage), statsTexts + eventNames (for PlanTravel's usage
+ * apps (the website's apps by stats id: their website id, name, icon, approval, usage), statsTexts + eventNames (for PlanTravel's usage
  * section, the same texts as /admin/<app> in this language). Returns { reload }.
  */
 export function mountOverview(box, opts, doc = document, win = window) {
@@ -547,6 +546,8 @@ export function mountOverview(box, opts, doc = document, win = window) {
   let chosen = null;
   let range = '30d';
 
+  // The website's id of an app (?app=, /admin/<id>): from data/apps.json, else the stats id with «-».
+  const webId = (statsId) => web[statsId]?.id ?? String(statsId).replace(/_/g, '-');
   const params = () => new URLSearchParams(win.location.search);
   const fromUrl = () => {
     const p = params();
@@ -665,7 +666,7 @@ export function mountOverview(box, opts, doc = document, win = window) {
     panel.setAttribute('aria-labelledby', cards[chosen.id].button.id);
     panel.textContent = '';
     const app = chosen;
-    const w = web[webId(app.id)] ?? null;
+    const w = web[app.id] ?? null;
     const head = el('div', 'ov-head');
     const h = el('div', 'admin-app-head');
     if (w?.icon) {
@@ -787,7 +788,7 @@ export function mountOverview(box, opts, doc = document, win = window) {
   const buildCards = () => {
     row.textContent = '';
     list.forEach((app) => {
-      const w = web[webId(app.id)] ?? null;
+      const w = web[app.id] ?? null;
       const b = el('button', 'ov-card');
       b.type = 'button';
       b.id = `ov-tab-${app.id}`;

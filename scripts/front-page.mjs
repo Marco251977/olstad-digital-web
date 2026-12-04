@@ -208,7 +208,8 @@ export function adminPage({ homes, company, esc, fallback, apps, app = null, eve
         .filter((a) => a.home)
         .map((a) => `<li><a class="admin-card admin-app-link" href="/admin/${esc(a.home.id)}">${icon(a)}<span class="admin-app-text"><strong>${esc(a.name)}</strong><span class="muted" data-t="${status(a)}">${esc(t[status(a)])}</span></span>${next}</a></li>`)
         .join('')}</ul>`;
-  // /admin (Marco 04.12): the overview with a card per app (assets/admin-overview.js). Its texts are only in the languages
+  // /admin (Marco 04.12): the overview with a card per app (assets/admin-overview.js), the website's apps by their stats
+  // id (home.stats.summaryId, saldo_pocket). Its texts are only in the languages
   // i18n/admin has (Norwegian); the sign-in around it stays in the visitor's language. Per website app: name, icon, whether
   // it has «Til godkjenning», and whether it has usage numbers from its own server (a stats source that is not Saldo's
   // stats-summary, today PlanTravel) with that app's event names in the overview's language.
@@ -217,7 +218,7 @@ export function adminPage({ homes, company, esc, fallback, apps, app = null, eve
   var OVERVIEW = ${JSON.stringify({
     lang: overview.lang,
     texts: overview.texts,
-    apps: Object.fromEntries(apps.filter((a) => a.home).map((a) => [a.home.id, { id: a.home.id, name: a.name, icon: a.home.icon, approval: Boolean(a.home.approval?.source), usage: Boolean(a.home.stats?.source && SOURCES[a.home.stats.source]?.url !== 'SALDO_STATS_URL') }])),
+    apps: Object.fromEntries(apps.filter((a) => a.home).map((a) => [a.home.stats?.summaryId ?? a.home.id, { id: a.home.id, name: a.name, icon: a.home.icon, approval: Boolean(a.home.approval?.source), usage: Boolean(a.home.stats?.source && SOURCES[a.home.stats.source]?.url !== 'SALDO_STATS_URL') }])),
     eventNames: overview.eventNames ?? {},
   }).replace(/\{\{(\w+)\}\}/g, '%$1%').replace(/</g, '\\u003c')};` // {{x}} → %x% (filled in the page)
     : '';
