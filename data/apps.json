@@ -56,7 +56,7 @@
         ],
         "published": true,
         "stats": {
-          "source": "saldo"
+          "source": "saldo", "summaryId": "saldo_pocket"
         },
         "approval": null,
         "notices": {
@@ -103,7 +103,7 @@
         ],
         "published": true,
         "stats": {
-          "source": "road_to_nordkapp"
+          "source": "road_to_nordkapp", "summaryId": "road_to_nordkapp"
         },
         "approval": null
       }
@@ -135,7 +135,7 @@
         },
         "website": "https://plantravelapp.no",
         "stats": {
-          "source": "plantravel",
+          "source": "plantravel", "summaryId": "plantravel",
           "eventNames": "data/plantravel-event-names.json"
         },
         "links": [

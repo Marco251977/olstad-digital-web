@@ -12,7 +12,9 @@
     "danger": "#B3261E",
     "on-danger": "#FFFFFF",
     "warn-bg": "#FFF4D6",
-    "warn-text": "#5C4300"
+    "warn-text": "#5C4300",
+    "series-1": "#2A78D6",
+    "series-2": "#E2622F"
   },
   "dark": {
     "bg": "#121417",
@@ -27,7 +29,9 @@
     "danger": "#F2B8B5",
     "on-danger": "#121417",
     "warn-bg": "#3A2F10",
-    "warn-text": "#F5D98B"
+    "warn-text": "#F5D98B",
+    "series-1": "#3987E5",
+    "series-2": "#D95926"
   },
   "pairs": [
     [
@@ -89,6 +93,28 @@
     [
       "accent-text",
       "on-accent"
+    ],
+    [
+      "danger",
+      "surface"
+    ]
+  ],
+  "graphics": [
+    [
+      "series-1",
+      "surface"
+    ],
+    [
+      "series-2",
+      "surface"
+    ],
+    [
+      "series-1",
+      "bg"
+    ],
+    [
+      "series-2",
+      "bg"
     ]
   ]
 }

@@ -6,6 +6,7 @@
 // - languages: app-core (the same 18 as the apps, in the apps' order: languageChoiceOrder).
 import { CORE_LANGUAGES, languageChoiceOrder } from 'app-core';
 
+import { SOURCES } from '../lib/stats.js';
 import { STORE_BADGES_HEAD, storeBadges } from './store-badges.mjs';
 
 export const LANGUAGE_COOKIE = 'lang';
@@ -182,7 +183,7 @@ export function approvalButton(app, t, esc) {
  * from /api/admin (action «stats»; «No data yet» until the app has a source). The page is in the visitor's language (the
  * saved choice, ?lang=, or the browser's), with every language's texts from i18n/home (admin.*).
  */
-export function adminPage({ homes, company, esc, fallback, apps, app = null, eventNames = null }) {
+export function adminPage({ homes, company, esc, fallback, apps, app = null, eventNames = null, overview = null }) {
   // The app's names for its usage events per language (data/<app>-event-names.json, the app's own file); a missing name = the id.
   const namesScript = eventNames ? `
   var NAMES = ${JSON.stringify(eventNames).replace(/</g, '\u003c')};` : '';
@@ -200,11 +201,27 @@ export function adminPage({ homes, company, esc, fallback, apps, app = null, eve
       ${app.home.stats?.source ? `<label class="admin-toggle"><input type="checkbox" id="include-test" role="switch"><span data-t="includeTest">${esc(t.includeTest)}</span></label>` : ''}
       <div id="stats" class="admin-stats" data-app="${esc(app.home.id)}" aria-live="polite"><p class="admin-card muted" data-t="checking">${esc(t.checking)}</p></div>
       ${app.home.notices?.source ? `<div id="notices" class="admin-stats admin-notices" data-app="${esc(app.home.id)}"></div>` : ''}`
-    : `<h2 data-t="apps">${esc(t.apps)}</h2>
+    : overview
+      ? `<div id="overview" class="admin-overview" lang="${esc(overview.lang)}" dir="${overview.rtl ? 'rtl' : 'ltr'}"></div>`
+      : `<h2 data-t="apps">${esc(t.apps)}</h2>
       <ul class="admin-apps">${apps
         .filter((a) => a.home)
         .map((a) => `<li><a class="admin-card admin-app-link" href="/admin/${esc(a.home.id)}">${icon(a)}<span class="admin-app-text"><strong>${esc(a.name)}</strong><span class="muted" data-t="${status(a)}">${esc(t[status(a)])}</span></span>${next}</a></li>`)
         .join('')}</ul>`;
+  // /admin (Marco 04.12): the overview with a card per app (assets/admin-overview.js), the website's apps by their stats
+  // id (home.stats.summaryId, saldo_pocket). Its texts are only in the languages
+  // i18n/admin has (Norwegian); the sign-in around it stays in the visitor's language. Per website app: name, icon, whether
+  // it has «Til godkjenning», and whether it has usage numbers from its own server (a stats source that is not Saldo's
+  // stats-summary, today PlanTravel) with that app's event names in the overview's language.
+  const overviewScript = overview
+    ? `
+  var OVERVIEW = ${JSON.stringify({
+    lang: overview.lang,
+    texts: overview.texts,
+    apps: Object.fromEntries(apps.filter((a) => a.home).map((a) => [a.home.stats?.summaryId ?? a.home.id, { id: a.home.id, name: a.name, icon: a.home.icon, approval: Boolean(a.home.approval?.source), usage: Boolean(a.home.stats?.source && SOURCES[a.home.stats.source]?.url !== 'SALDO_STATS_URL') }])),
+    eventNames: overview.eventNames ?? {},
+  }).replace(/\{\{(\w+)\}\}/g, '%$1%').replace(/</g, '\\u003c')};` // {{x}} → %x% (filled in the page)
+    : '';
   return `${head({ lang: fallback, dir: 'ltr', title: `${esc(app ? app.name : t.title)} – ${esc(company.name)}`, description: esc(t.title), canonical: null, esc, extra: '\n  <meta name="robots" content="noindex, nofollow">' })}
 <body>
   <header class="top">
@@ -212,7 +229,7 @@ export function adminPage({ homes, company, esc, fallback, apps, app = null, eve
       ${logo(fallback, company, esc, esc(company.name))}
     </div>
   </header>
-  <main id="content" class="wrap admin${app ? ' admin-wide' : ''}">
+  <main id="content" class="wrap admin${app || overview ? ' admin-wide' : ''}">
     <h1 data-t="title">${esc(t.title)}</h1>
     <form id="password-form" class="admin-form" method="post" action="/admin" hidden>
       <label for="login-email" data-t="email">${esc(t.email)}</label>
@@ -246,7 +263,7 @@ export function adminPage({ homes, company, esc, fallback, apps, app = null, eve
   <script>
 (function () {
   var TEXTS = ${texts};
-  var RTL = ${rtl};${namesScript}
+  var RTL = ${rtl};${namesScript}${overviewScript}
   var saved = (document.cookie.match(/(?:^|; )${LANGUAGE_COOKIE}=([^;]+)/) || [])[1];
   var asked = new URLSearchParams(location.search).get('lang');
   var browser = (navigator.languages || [navigator.language]).map(function (l) { return l === 'nn' || l === 'no' || /^n[bno]-/.test(l) ? 'nb' : /^zh/.test(l) ? 'zh-Hans' : /^pt/.test(l) ? 'pt-BR' : l.split('-')[0]; });
@@ -403,9 +420,20 @@ export function adminPage({ homes, company, esc, fallback, apps, app = null, eve
       notices = m.mountNotices(box, t, lang, call, failText);
     }).catch(function () { line(box, t.notices.failed); });
   };
-  var show = function (email) {
+${overview ? `  // /admin: the overview (cards per app and the chosen app's details), loaded once after sign-in.
+  var overviewMounted = false;
+  var loadOverview = function () {
+    var box = $('overview');
+    if (!box || overviewMounted || typeof OVERVIEW !== 'object') return;
+    overviewMounted = true;
+    line(box, t.loading);
+    import('/assets/admin-overview.js').then(function (m) {
+      m.mountOverview(box, { texts: OVERVIEW.texts, lang: OVERVIEW.lang, call: call, apps: OVERVIEW.apps, statsTexts: TEXTS[OVERVIEW.lang] || t, eventNames: OVERVIEW.eventNames });
+    }).catch(function () { overviewMounted = false; line(box, t.offline); });
+  };
+` : ''}  var show = function (email) {
     form(''); $('inside').hidden = false; $('who').textContent = email; say('');
-    loadStats();
+${overview ? '    loadOverview();\n' : ''}    loadStats();
     countQueue();
     loadNotices();
   };

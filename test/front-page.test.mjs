@@ -111,14 +111,17 @@ test('/admin: every failure is a code the page has a text for – too many attem
 
 test('/admin: one card per app in the app list, a page per app, stats only for signed-in allowed users and known apps', async () => {
   const ids = apps.filter((a) => a.home).map((a) => a.home.id);
+  // (04.12) /admin is the overview: one card per app, made in the page from the app list (assets/admin-overview.js); every
+  // website app is in its data with its own page /admin/<id> («Appens egen side», «Til godkjenning»).
   const overview = read('admin.html');
   for (const id of ids) {
-    assert.ok(overview.includes(`href="/admin/${id}"`), id);
+    const summaryId = apps.find((x) => x.home?.id === id).home.stats?.summaryId ?? id;
+    assert.ok(overview.includes(`"${summaryId}":{"id":"${id}"`), id);
     const page = read(`admin/${id}.html`);
     assert.ok(page.includes(`data-app="${id}"`), id);
     assert.match(page, /href="\/admin"/);
   }
-  assert.equal((overview.match(/class="admin-card admin-app-link"/g) ?? []).length, ids.length);
+  assert.match(overview, /id="overview"/);
   const env = { ...AUTH, SUPABASE_URL: 'https://x.supabase.co', SUPABASE_ANON_KEY: 'k' };
   const fetcher = async () => new Response('{}', { status: 500 });
   const stats = (app, token) => handle(new Request('https://h/api/admin', { method: 'POST', headers: token ? cookieFor(token === 'good' ? 'owner@example.com' : 'other@example.com', env) : {}, body: JSON.stringify({ action: 'stats', app }) }), env, fetcher);

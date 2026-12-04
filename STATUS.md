@@ -1,6 +1,22 @@
 # Status – olstad-digital-web
 
-Sist oppdatert: 2026-12-03
+Sist oppdatert: 2026-12-04
+
+## /admin: statistikksiden med kort for hver app (Marco sa ja 04.12: merget og publisert)
+- /admin (samme adresse, samme innlogging) viser en rad med ett kort per app (nedlastinger siste 7 dager med pil mot de
+  7 før, aktive enheter Android, inntekt denne måneden i NOK) og detaljene for valgt app under. Valgt app og periode står i
+  adressen (?app=plantravel&range=all). Raden ruller sidelengs; nye apper kommer fra applisten i dataene.
+- Data: Saldos stats-summary `/apps` og `/<id>?range=30d|all` via lib/overview.js (bare på serveren, SALDO_STATS_KEY).
+  Id-ene kobles til appene i data/apps.json med `home.stats.summaryId`. users: `newInPeriod` (Saldos format), `new` leses også.
+  Sjekket mot ekte svar 04.12.
+- PlanTravel: «Bruk i appen (fra PlanTravel-serveren)» under PlanTravel-kortet, samme visning som /admin/plantravel.
+  De gamle butikktallene der beholdes inntil videre (Marco 04.12).
+- Bare norsk: i18n/admin/nb.json (nøkler), innloggingen rundt er som før. Fargene til grafene: --series-1/2 i data/theme.json,
+  sjekket mot 3:1 i bygget (check-contrast, `graphics`). Test: test/admin-overview.test.mjs.
+- Uendret: /admin/<app> (godkjenningskøen, abonnementsvarsel, statistikk), innloggingen, de offentlige sidene.
+- Lokalt: `npm run preview` → http://localhost:4173/admin med eksempeltall; `PREVIEW_ADMIN=real` + nøklene i miljøet = ekte tall.
+- Spørsmål til Saldo-agenten (data, ikke nettsiden): App Store-salg for Saldo Pocket bare til 11.11; App Store-analyse «OK»
+  uten dager; «siden lansering» for Saldo starter 1.11 mens applisten sier 2025-12-03; PlanTravel står uten RevenueCat.
 
 ## Road to Nordkapp: statistikk på /admin/road-to-nordkapp (Marco sa ja 03.12: merget og publisert)
 - Ny kilde `road_to_nordkapp` i lib/stats.js: `${SALDO_STATS_URL}/road_to_nordkapp?includeTest=0|1`, samme nøkkel og kursomregning
