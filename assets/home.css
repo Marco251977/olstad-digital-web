@@ -286,7 +286,7 @@ a:focus-visible, summary:focus-visible, button:focus-visible, input:focus-visibl
 .ov-source-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; }
 .ov-source-state { font-weight: 600; }
 .ov-source-state.ov-failed { color: var(--danger); }
-.ov-source-state.ov-never { color: var(--muted); font-weight: 400; }
+.ov-source-state.ov-never, .ov-source-state.ov-empty { color: var(--muted); font-weight: 400; }
 .ov-source-facts { display: flex; flex-wrap: wrap; gap: 2px 24px; margin: 0; font-size: 0.9375rem; color: var(--muted); }
 .ov-source-facts > div { display: flex; gap: 6px; }
 .ov-source-facts dd { margin: 0; color: var(--text); font-variant-numeric: tabular-nums; }

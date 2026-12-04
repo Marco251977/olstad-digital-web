@@ -2,6 +2,12 @@
 
 Sist oppdatert: 2026-12-04
 
+## /admin «Status per kilde»: «Ingen tall ennå» i stedet for OK (Marco sa ja 04.12: merget og publisert)
+- Hentet uten feil og en dag med tall (sources.<kilde>.lastDay) → «OK». Hentet uten feil, men lastDay null → «Ingen tall ennå»
+  i dempet farge (--muted, samme som «Ikke hentet ennå»). Feil → som før. Gjelder alle kilder og apper, også den utledede visningen.
+- Tekstnøkkel sources.empty i i18n/admin/nb.json. Test: «status per source …» i test/admin-overview.test.mjs.
+- Sjekket lokalt mot ekte tall 04.12: Saldo Pocket, App Store (analyse) = «Ingen tall ennå».
+
 ## /admin: statistikksiden med kort for hver app (Marco sa ja 04.12: merget og publisert)
 - /admin (samme adresse, samme innlogging) viser en rad med ett kort per app (nedlastinger siste 7 dager med pil mot de
   7 før, aktive enheter Android, inntekt denne måneden i NOK) og detaljene for valgt app under. Valgt app og periode står i
