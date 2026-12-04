@@ -2,6 +2,11 @@
 
 Felles regler står i ~/.claude/CLAUDE.md. Her står bare det som er særegent for nettsiden.
 
+## Fast regel: push bare når sjekken er grønn (Marco 04.12)
+- `npm run check` og `git push` kjøres alltid i samme kommando med `&&`, så push aldri skjer hvis sjekken feiler:
+  `node scripts/build-pages.mjs && npm run check && git push …`. Det samme gjelder merge til main: `git merge … && npm run check && git push origin main`.
+- Aldri `;` eller separate kommandoer mellom sjekk og push.
+
 ## Prosjektkunnskap
 - Statiske sider generert av `scripts/build-pages.mjs` fra `data/` og `i18n/`, og committet. Etter endring: `node scripts/build-pages.mjs`, så `npm run check` (språk, kontrast, bygg-sjekk, tester).
 - Server: bare `api/admin.js` (Vercel-funksjon). Nøkler bare i Vercel-miljøet; navn i `.env.example`.
