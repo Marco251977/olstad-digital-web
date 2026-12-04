@@ -8,7 +8,7 @@ import { test } from 'node:test';
 import { handle } from '../api/admin.js';
 import { SESSION_COOKIE, sessionValue } from '../lib/admin-auth.js';
 import { cleanApps, cleanOverview, fetchOverview, fetchOverviewApps, knownApps } from '../lib/overview.js';
-import { analyticsRows, cardModel, countryRows, downloadsWindow, inNok, niceMax, plural, reasonText, sourceRows, sumOf } from '../assets/admin-overview.js';
+import { analyticsRows, cardModel, countryRows, downloadsWindow, inNok, niceMax, plural, reasonText, sourceRows, sourceStateText, sumOf } from '../assets/admin-overview.js';
 import { SAMPLE_APPS, sampleSummary } from './fixtures/overview-sample.mjs';
 
 const read = (f) => fs.readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
@@ -186,4 +186,27 @@ test('/admin: the overview page with noindex and the series tokens; /admin/<app>
   assert.equal(tokens.match(/--series-1:/g).length, 2); // light and dark
   assert.equal(tokens.match(/--series-2:/g).length, 2);
   assert.ok(!/#[0-9a-f]{3,6}\b/i.test(read('assets/admin-overview.js'))); // colours only from tokens
+});
+
+test('status per source: OK only with a day of numbers, «Ingen tall ennå» without one, errors as before', () => {
+  const at = '2026-12-04T14:18:52Z';
+  const d = { sources: {
+    apple_sales: { ok: true, reason: null, fetchedAt: at, lastDay: '2026-12-02' },
+    apple_analytics: { ok: true, reason: null, fetchedAt: at, lastDay: null },
+    google_play: { ok: true, reason: 'no_files', fetchedAt: at, lastDay: null },
+    revenuecat: { ok: false, reason: 'forbidden', fetchedAt: at, lastDay: '2026-12-01' },
+  } };
+  const rows = Object.fromEntries(sourceRows(d).rows.map((r) => [r.id, r]));
+  assert.equal(rows.apple_sales.state, 'ok');
+  assert.equal(sourceStateText(rows.apple_sales, X), 'OK');
+  assert.equal(rows.apple_analytics.state, 'empty');
+  assert.equal(sourceStateText(rows.apple_analytics, X), 'Ingen tall ennå');
+  assert.equal(sourceStateText(rows.google_play, X), 'Ingen tall ennå (Ingen filer ennå)');
+  assert.equal(rows.revenuecat.state, 'failed'); // an error stays an error, also with older numbers
+  assert.equal(sourceStateText(rows.revenuecat, X), 'Feil: Ingen tilgang');
+  // Derived from the parts (an older stats-summary): the same rule.
+  const old = sourceRows({ stores: { ios: { fetchedAt: at, reason: null, days: { '2026-12-03': { downloads: null } } } } });
+  assert.equal(old.rows[0].state, 'empty');
+  // The neutral colour is the muted token (checked for contrast in light and dark), never the error colour.
+  assert.match(read('assets/home.css'), /\.ov-source-state\.ov-empty \{ color: var\(--muted\)/);
 });

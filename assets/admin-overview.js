@@ -122,7 +122,8 @@ const newestDay = (days) => Object.keys(isObject(days) ? days : {}).filter((k) =
 /**
  * The status per source: from the summary's «sources» (stats-summary from 04.12: ok, reason, fetchedAt, lastDay); before
  * that derived from the parts (App Store, Google Play, RevenueCat: when they were fetched, their reason, the newest day
- * with a number). state: ok | failed | never.
+ * with a number). state: ok | empty | failed | never. «empty» (Marco 04.12): fetched without an error but no day with
+ * numbers yet (lastDay null) – never «OK» then.
  */
 export function sourceRows(d) {
   if (isObject(d?.sources) && Object.keys(d.sources).length) {
@@ -130,7 +131,7 @@ export function sourceRows(d) {
       derived: false,
       rows: Object.entries(d.sources).map(([id, s]) => ({
         id,
-        state: s?.ok === true ? 'ok' : s?.ok === false ? 'failed' : 'never',
+        state: s?.ok === true ? (s?.lastDay ? 'ok' : 'empty') : s?.ok === false ? 'failed' : 'never',
         reason: typeof s?.reason === 'string' ? s.reason : null,
         lastDay: s?.lastDay ?? null,
         fetchedAt: s?.fetchedAt ?? null,
@@ -138,7 +139,7 @@ export function sourceRows(d) {
     };
   }
   const part = (id, p, lastDay) =>
-    isObject(p) ? { id, state: p.fetchedAt ? (p.reason ? 'failed' : 'ok') : 'never', reason: p.reason ?? null, lastDay, fetchedAt: p.fetchedAt ?? null } : null;
+    isObject(p) ? { id, state: p.fetchedAt ? (p.reason ? 'failed' : lastDay ? 'ok' : 'empty') : 'never', reason: p.reason ?? null, lastDay, fetchedAt: p.fetchedAt ?? null } : null;
   return {
     derived: true,
     rows: [
@@ -146,6 +147,14 @@ export function sourceRows(d) {
       part('revenuecat', d?.revenue, d?.revenue?.asOf ?? newestDay(d?.revenue?.days)),
     ].filter(Boolean),
   };
+}
+
+/** The status text of a source row: OK, «Ingen tall ennå», «Feil: …» or «Ikke hentet ennå» (a reason in brackets). */
+export function sourceStateText(s, x) {
+  const why = reasonText(s.reason, x);
+  if (s.state === 'ok' || s.state === 'empty') return why ? `${x.sources[s.state]} (${why})` : x.sources[s.state];
+  if (s.state === 'failed') return `${x.sources.failed}: ${why ?? MISSING}`;
+  return x.sources.never;
 }
 
 /** A reason code (or «source:code,source:code») as text. */
@@ -497,7 +506,7 @@ function renderDetails(box, d, app, x, f, money, moneyShort, doc, observers) {
     const li = el('li', 'ov-source');
     const top = el('div', 'ov-source-top');
     top.appendChild(el('strong', null, x.sources.names[s.id] ?? s.id));
-    top.appendChild(el('span', `ov-source-state ov-${s.state}`, s.state === 'ok' ? (s.reason ? `${x.sources.ok} (${reasonText(s.reason, x)})` : x.sources.ok) : s.state === 'failed' ? `${x.sources.failed}: ${reasonText(s.reason, x) ?? MISSING}` : x.sources.never));
+    top.appendChild(el('span', `ov-source-state ov-${s.state}`, sourceStateText(s, x)));
     li.appendChild(top);
     const dl2 = el('dl', 'ov-source-facts');
     for (const [k, v] of [[x.sources.lastDay, s.lastDay ? f.date(s.lastDay) : MISSING], [x.sources.fetchedAt, s.fetchedAt ? f.dateTime(s.fetchedAt) : MISSING]]) {

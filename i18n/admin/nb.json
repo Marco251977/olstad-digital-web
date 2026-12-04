@@ -105,6 +105,7 @@
     "lastDay": "Tallene gjelder",
     "fetchedAt": "Sist hentet",
     "ok": "OK",
+    "empty": "Ingen tall ennå",
     "failed": "Feil",
     "never": "Ikke hentet ennå",
     "derived": "Utledet fra tallene (den felles statistikken sender ikke status per kilde ennå).",
