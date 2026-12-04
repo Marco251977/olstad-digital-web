@@ -1,0 +1,143 @@
+{
+  "heading": "Statistikk for appene",
+  "appsLabel": "Apper",
+  "loadingApps": "Henter appene …",
+  "loading": "Henter tall …",
+  "noApps": "Ingen apper i statistikken ennå.",
+  "fallbackNote": "Den nye applisten fra den felles statistikken er ikke publisert ennå. Appene vises fra nettsidens egen liste.",
+  "retry": "Prøv igjen",
+  "errors": {
+    "failed": "Kunne ikke hente tallene.",
+    "offline": "Uten nett. Prøver igjen når nettet er tilbake.",
+    "statsNotConfigured": "Statistikken er ikke satt opp på serveren. Mangler:",
+    "sourceRefused": "Kilden avviste nøkkelen.",
+    "sourceFailed": "Kilden svarte ikke som ventet.",
+    "signedOut": "Du er logget ut. Last inn siden og logg inn på nytt."
+  },
+  "card": {
+    "downloads": "Nedlastinger siste 7 dager",
+    "downloadsUntil": "t.o.m. {{date}}",
+    "vsPrevious": "{{change}} mot de 7 dagene før ({{previous}})",
+    "up": "Opp",
+    "down": "Ned",
+    "same": "Uendret",
+    "noCompare": "Ingen tall for de 7 dagene før",
+    "activeDevices": "Aktive enheter",
+    "revenueMonth": "Inntekt {{month}}",
+    "selected": "Valgt"
+  },
+  "range": {
+    "label": "Periode",
+    "30d": "Siste 30 dager",
+    "all": "Siden lansering",
+    "text_one": "{{from}} – {{to}} ({{count}} dag)",
+    "text_other": "{{from}} – {{to}} ({{count}} dager)",
+    "notYet": "«Siden lansering» kommer når Saldo-agenten har publisert den nye statistikken. Viser de siste 30 dagene."
+  },
+  "links": {
+    "approval": "Til godkjenning",
+    "appPage": "Appens egen side"
+  },
+  "platforms": {
+    "ios": "iPhone",
+    "android": "Android"
+  },
+  "downloads": {
+    "title": "Nedlastinger per dag",
+    "total": "Totalt i perioden: {{value}}"
+  },
+  "active": {
+    "title": "Aktive enheter",
+    "note": "Bare Android. Apple oppgir ikke aktive enheter.",
+    "latest": "Sist: {{value}} ({{date}})"
+  },
+  "analytics": {
+    "title": "App Store-analyse",
+    "note": "Summen for perioden. App Store og Google Play side om side.",
+    "metric": "Tall",
+    "appStore": "App Store",
+    "googlePlay": "Google Play",
+    "metrics": {
+      "page_views": "Sidevisninger i butikken",
+      "downloads": "Nedlastinger (første gang)",
+      "redownloads": "Lastet ned på nytt",
+      "store_acquisitions": "Hentet fra butikksiden",
+      "uninstalls": "Avinstalleringer",
+      "crashes": "Krasj",
+      "anrs": "Appen svarte ikke (ANR)"
+    }
+  },
+  "revenue": {
+    "title": "RevenueCat",
+    "newCustomers": "Nye kunder i perioden",
+    "trials": "Prøveperioder nå",
+    "subscriptions": "Aktive abonnementer nå",
+    "revenuePeriod": "Inntekt i perioden",
+    "revenueMonth": "Inntekt {{month}}",
+    "mrr": "Månedlig gjentakende inntekt (MRR)",
+    "chart": "Inntekt per dag",
+    "approx": "ca. {{value}}",
+    "snapshot": "Prøveperioder, abonnementer og MRR gjelder {{date}}.",
+    "ownPurchases": "Egne kjøp er med (RevenueCat kan ikke filtrere dem bort).",
+    "notUsed": "Appen selger ikke gjennom RevenueCat."
+  },
+  "users": {
+    "title": "Innloggede brukere",
+    "total": "Totalt",
+    "newInPeriod": "Nye i perioden",
+    "notApplicable": "Ikke relevant",
+    "noSignIn": "Appen har ingen innlogging.",
+    "notConfigured": "Tellingen er ikke satt opp.",
+    "failed": "Tellingen feilet."
+  },
+  "countries": {
+    "title": "Topp-land",
+    "note": "Nedlastinger i perioden, de 10 største landene.",
+    "country": "Land",
+    "total": "Totalt",
+    "other": "Andre land",
+    "none": "Ingen land med nedlastinger i perioden."
+  },
+  "sources": {
+    "title": "Status per kilde",
+    "source": "Kilde",
+    "status": "Status",
+    "lastDay": "Tallene gjelder",
+    "fetchedAt": "Sist hentet",
+    "ok": "OK",
+    "failed": "Feil",
+    "never": "Ikke hentet ennå",
+    "derived": "Utledet fra tallene (den felles statistikken sender ikke status per kilde ennå).",
+    "names": {
+      "apple_sales": "App Store (salg)",
+      "apple_analytics": "App Store (analyse)",
+      "google_play": "Google Play",
+      "revenuecat": "RevenueCat",
+      "ios": "App Store",
+      "android": "Google Play"
+    },
+    "reasons": {
+      "not_configured": "Ikke satt opp",
+      "bad_key": "Feil nøkkel",
+      "forbidden": "Ingen tilgang",
+      "no_ongoing_request": "Analysen er ikke bestilt hos Apple",
+      "no_files": "Ingen filer ennå",
+      "no_report": "Ingen rapport",
+      "unexpected_shape": "Uventet svar",
+      "unknown_measure": "Ukjent måltall",
+      "never_fetched": "Ikke hentet ennå",
+      "error": "Feil"
+    }
+  },
+  "chart": {
+    "table": "Vis som tabell",
+    "date": "Dato",
+    "empty": "Ingen tall i perioden.",
+    "keys": "Bruk piltastene for å gå mellom dagene."
+  },
+  "plantravel": {
+    "title": "Bruk i appen (fra PlanTravel-serveren)",
+    "note": "Tall fra PlanTravels egen server, som før. Butikktallene i denne delen er den gamle kilden. De fjernes først når Marco sier ja.",
+    "includeTest": "Ta med testtrafikk"
+  }
+}

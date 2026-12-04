@@ -420,7 +420,16 @@ const year = String(Math.max(2026, new Date().getUTCFullYear()));
 for (const lang of LANGS) files.set(`${lang}/index.html`, frontPage({ lang, dir: dirOf(lang), apps, company, home: homeTexts[lang], common: common[lang], esc, fill, origin: ORIGIN, langs: LANGS, year, storeTexts }));
 files.set('index.html', fallbackPage(''));
 // /admin: one card per app in the app list; /admin/<app>: that app's statistics (a new app in data/apps.json = a new card and page).
-files.set('admin.html', adminPage({ homes: homeTexts, company, esc, fallback: FALLBACK_LANGUAGE, apps }));
+// /admin: the overview (Marco 04.12) in the language of i18n/admin (Norwegian only; the first file there), with the event
+// names of the apps that have usage numbers from their own server (PlanTravel) in that language.
+const overviewLang = fs.readdirSync(path.join(root, 'i18n/admin')).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5)).sort()[0];
+const overview = {
+  lang: overviewLang,
+  rtl: CORE_LANGUAGES.find((l) => l.code === overviewLang)?.rtl === true,
+  texts: read(`i18n/admin/${overviewLang}.json`),
+  eventNames: Object.fromEntries(apps.filter((a) => a.home?.stats?.eventNames).map((a) => [a.home.id, read(a.home.stats.eventNames).names?.[overviewLang] ?? {}])),
+};
+files.set('admin.html', adminPage({ homes: homeTexts, company, esc, fallback: FALLBACK_LANGUAGE, apps, overview }));
 // An app's own names for its usage events (copied from the app's repo by its sync script – scripts/sync-plantravel.mjs).
 const eventNamesOf = (app) => (app.home.stats?.eventNames ? read(app.home.stats.eventNames).names : null);
 for (const app of apps.filter((x) => x.home)) files.set(`admin/${app.home.id}.html`, adminPage({ homes: homeTexts, company, esc, fallback: FALLBACK_LANGUAGE, apps, app, eventNames: eventNamesOf(app) }));

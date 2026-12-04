@@ -1,6 +1,21 @@
 # Status – olstad-digital-web
 
-Sist oppdatert: 2026-12-03
+Sist oppdatert: 2026-12-04
+
+## /admin: statistikksiden med kort for hver app (grenen feat/admin-oversikt, IKKE pushet – venter på Marcos ja)
+- /admin (samme adresse, samme innlogging) viser nå en rad med ett kort per app (nedlastinger siste 7 dager med pil mot de
+  7 før, aktive enheter Android, inntekt denne måneden i NOK) og detaljene for valgt app under. Valgt app og periode står i
+  adressen (?app=plantravel&range=all). Raden ruller sidelengs; nye apper kommer fra applisten i dataene.
+- Data: Saldos stats-summary `/apps` og `/<app>?range=30d|all` via lib/overview.js (bare på serveren, SALDO_STATS_KEY).
+  Før `/apps` fantes falt listen tilbake til appene i data/apps.json. Publisert av Saldo-agenten 04.12, sjekket mot ekte svar.
+- PlanTravel: «Bruk i appen (fra PlanTravel-serveren)» under PlanTravel-kortet, samme visning som /admin/plantravel
+  (inkl. de gamle butikktallene). Den gamle kilden fjernes først etter Marcos ja.
+- Bare norsk: i18n/admin/nb.json (nøkler), innloggingen rundt er som før. Fargene til grafene: --series-1/2 i data/theme.json,
+  sjekket mot 3:1 i bygget (check-contrast, `graphics`). Test: test/admin-overview.test.mjs.
+- Uendret: /admin/<app> (godkjenningskøen, abonnementsvarsel, statistikk), innloggingen, de offentlige sidene.
+- Lokalt: `npm run preview` → http://localhost:4173/admin med eksempeltall; `PREVIEW_ADMIN=real` + nøklene i miljøet = ekte tall.
+- Venter på Marco: se siden lokalt, ja til push (Vercel-forhåndsversjon), så ja til merge. Etterpå: ja til å fjerne de gamle
+  butikktallene under PlanTravel.
 
 ## Road to Nordkapp: statistikk på /admin/road-to-nordkapp (Marco sa ja 03.12: merget og publisert)
 - Ny kilde `road_to_nordkapp` i lib/stats.js: `${SALDO_STATS_URL}/road_to_nordkapp?includeTest=0|1`, samme nøkkel og kursomregning

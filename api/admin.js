@@ -22,6 +22,10 @@
 // 'months' | 'purchase', purchase, includeTest } = the app's proof log of the subscription notice (data null when the app
 // has no source, home.notices.source). Errors: notices_not_configured (503), notices_missing (503: the function or the
 // table does not exist yet), source_refused / source (502), source_timeout (504), bad_request (400).
+// The overview on /admin (lib/overview.js, Marco 04.12), also only with the session cookie: { action: 'overviewApps' } =
+// { apps, fallback } (every app in Saldo's stats-summary list) · { action: 'overview', app, range: '30d' | 'all' } = that
+// app's numbers ({ data }); app is the stats id (saldo_pocket). Errors as for the statistics, bad_request (400) for an
+// unknown app id or range.
 // Every failure is an error code the page turns into a text: refused (403), wrong_login (401), locked / rate_limited (429),
 // not_configured (503, with the missing setting names), wrong_code / signed_out (401), server (502, with Supabase's status and
 // code); for the statistics also stats_not_configured (503), source_refused / source (502) and source_timeout (504).
@@ -30,6 +34,7 @@ import appList from '../data/apps.json' with { type: 'json' };
 import { clearFailures, clearSessionCookie, locked, passwordMatches, recordFailure, sessionCookie, sessionEmail } from '../lib/admin-auth.js';
 import { actionRequest, fetchQueue, fetchQueueCount, queueAction } from '../lib/approval.js';
 import { fetchNotices } from '../lib/notices.js';
+import { fetchOverview, fetchOverviewApps } from '../lib/overview.js';
 import { fetchStats } from '../lib/stats.js';
 
 /** The apps /admin shows: every app in the app list with a «home» part (the same list as the front page). */
@@ -124,12 +129,16 @@ async function answer(request, env, fetcher) {
     // The same 30-day session cookie as the password.
     return json(200, { email }, [sessionCookie(email, env), clearFailures(request, email, env)]);
   }
-  if (['me', 'stats', 'queue', 'queueCount', 'queueAction', 'notices'].includes(body.action)) {
+  if (['me', 'stats', 'queue', 'queueCount', 'queueAction', 'notices', 'overviewApps', 'overview'].includes(body.action)) {
     const email = sessionEmail(request, env);
     if (!email) return json(401, { error: 'signed_out' }, [clearSessionCookie()]);
     // Taken off the list = out, also with a cookie that is still valid.
     if (!allowed(email, env)) return json(403, { error: 'refused' }, [clearSessionCookie()]);
     if (body.action === 'me') return json(200, { email });
+    if (body.action === 'overviewApps' || body.action === 'overview') {
+      const o = body.action === 'overviewApps' ? await fetchOverviewApps(env, fetcher) : await fetchOverview(body.app, body.range, env, fetcher);
+      return json(o.status, o.body);
+    }
     if (!ADMIN_APPS.includes(body.app)) return json(404, { error: 'unknown_app' });
     const home = appList.apps.find((a) => a.home?.id === body.app).home;
     if (body.action === 'notices') {
