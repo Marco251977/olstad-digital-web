@@ -83,6 +83,17 @@ export function inNok(d, v) {
   return r.converted?.currency === 'NOK' && isNumber(rate) ? { value: Math.round(v * rate * 100) / 100, approx: true } : null;
 }
 
+/** Per store the newest day it has delivered a download number for (Apple and Google come late, each on its own day). */
+export function storesUntil(d) {
+  return Object.fromEntries(PLATFORMS.map((p) => [p, latest(d, p, 'downloads').date]));
+}
+
+/**
+ * Trials, active subscriptions and MRR only mean something for an app with subscription products: hidden when the app
+ * list says it has none (a one-time purchase only). Unknown (null, the fallback list) = shown.
+ */
+export const hasSubscriptions = (app) => app?.subscriptions !== false;
+
 /** The card: downloads (7 against 7), active devices (Android, newest day), revenue this month in NOK. */
 export function cardModel(d) {
   const month = isObject(d?.revenue?.month) ? d.revenue.month : null;
@@ -449,16 +460,17 @@ function renderDetails(box, d, app, x, f, money, moneyShort, doc, observers) {
       return a ? (a.approx ? fill(x.revenue.approx, { value: money(a.value) }) : money(a.value)) : MISSING;
     };
     const month = r?.month?.month ? f.month(r.month.month) : null;
+    const subs = hasSubscriptions(app);
     const items = [
-      { label: x.revenue.newCustomers, value: n(sumOf(days.map((day) => r?.days?.[day]?.new_customers))) },
-      { label: x.revenue.trials, value: n(all.active_trials) },
-      { label: x.revenue.subscriptions, value: n(all.active_subscriptions) },
+      { label: x.revenue.newCustomers, value: n(sumOf(days.map((day) => r?.days?.[day]?.new_customers))), sub: x.revenue.newCustomersSub },
+      subs && { label: x.revenue.trials, value: n(all.active_trials) },
+      subs && { label: x.revenue.subscriptions, value: n(all.active_subscriptions) },
       { label: x.revenue.revenuePeriod, value: nok(sumOf(revDays)) },
       { label: fill(x.revenue.revenueMonth, { month: month ?? '' }).trim(), value: nok(r?.month?.revenue) },
-      { label: x.revenue.mrr, value: nok(all.mrr) },
-    ].map((it) => ({ ...it, none: it.value === MISSING }));
+      subs && { label: x.revenue.mrr, value: nok(all.mrr) },
+    ].filter(Boolean).map((it) => ({ ...it, none: it.value === MISSING }));
     rc.appendChild(tiles(doc, items));
-    const notes = [r?.asOf ? fill(x.revenue.snapshot, { date: f.date(r.asOf) }) : null, r?.note === 'includes_own_purchases' ? x.revenue.ownPurchases : null, reasonText(r?.reason, x)].filter(Boolean);
+    const notes = [x.revenue.newCustomersNote, subs && r?.asOf ? fill(x.revenue.snapshot, { date: f.date(r.asOf) }) : null, r?.note === 'includes_own_purchases' ? x.revenue.ownPurchases : null, reasonText(r?.reason, x)].filter(Boolean);
     for (const t of notes) rc.appendChild(el('p', 'muted stats-note', t));
     const revNok = revDays.map((v) => inNok(d, v)?.value ?? null);
     rc.appendChild(lineChart(doc, { title: x.revenue.chart, days, f, x, format: (v) => (isNumber(v) ? money(v) : MISSING), tick: (v) => moneyShort(v), series: [{ label: x.revenue.chart, values: revNok, color: 'var(--series-1)' }] }, observers));
@@ -468,7 +480,13 @@ function renderDetails(box, d, app, x, f, money, moneyShort, doc, observers) {
   // App Store analytics (App Store and Google Play side by side).
   const an = section(doc, x.analytics.title);
   an.appendChild(el('p', 'muted stats-note', x.analytics.note));
-  an.appendChild(table(doc, [x.analytics.metric, x.analytics.appStore, x.analytics.googlePlay], analyticsRows(d).map((row) => [x.analytics.metrics[row.metric] ?? row.metric, n(row.ios), n(row.android)])));
+  // Each column says the last day that store has delivered numbers for, so the sums can be checked against the store's own page.
+  const column = (store, p) => {
+    const day = newestDay(d.stores?.[p]?.days);
+    return day ? fill(x.analytics.columnUntil, { store, date: f.date(day) }) : store;
+  };
+  an.appendChild(table(doc, [x.analytics.metric, column(x.analytics.appStore, 'ios'), column(x.analytics.googlePlay, 'android')], analyticsRows(d).map((row) => [x.analytics.metrics[row.metric] ?? row.metric, n(row.ios), n(row.android)])));
+  for (const t of [x.analytics.pageViewsIos, x.analytics.pageViewsAndroid]) an.appendChild(el('p', 'muted stats-note', t));
   grid.appendChild(an);
 
   // Signed-in users.
@@ -652,7 +670,10 @@ export function mountOverview(box, opts, doc = document, win = window) {
           trend.appendChild(doc.createTextNode(` ${x.card[dir]} ${fill(x.card.vsPrevious, { change, previous: f.number(dl.previous) })}`));
           sub.appendChild(trend);
         } else sub.appendChild(el('span', null, x.card.noCompare));
-        sub.appendChild(el('span', 'ov-card-until', fill(x.card.downloadsUntil, { date: f.date(dl.until) })));
+        // The last day each store has delivered numbers for (they come late, each on its own day).
+        const until = storesUntil(res.data);
+        const stores = [[x.analytics.appStore, until.ios], [x.analytics.googlePlay, until.android]].filter(([, day]) => day).map(([store, day]) => fill(x.card.untilStore, { store, date: f.date(day) }));
+        sub.appendChild(el('span', 'ov-card-until', fill(x.card.downloadsUntil, { stores: stores.join(', ') })));
       }
       line(x.card.downloads, f.number(dl.current), sub, !isNumber(dl.current));
       const ad = m.activeDevices;
