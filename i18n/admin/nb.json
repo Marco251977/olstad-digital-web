@@ -59,7 +59,8 @@
     "appStore": "App Store",
     "googlePlay": "Google Play",
     "metrics": {
-      "page_views": "Sidevisninger i butikken",
+      "page_views_unique": "Sidevisninger (unike enheter)",
+      "page_views": "Sidevisninger (alle visninger)",
       "downloads": "Nedlastinger (første gang)",
       "redownloads": "Lastet ned på nytt",
       "store_acquisitions": "Hentet fra butikksiden",
@@ -68,8 +69,8 @@
       "anrs": "Appen svarte ikke (ANR)"
     },
     "columnUntil": "{{store}} (t.o.m. {{date}})",
-    "pageViewsIos": "Sidevisninger, App Store: alle visninger av produktsiden (Apples «Counts»), også flere fra samme enhet. App Store Connect viser «Product Page Views (Unique Devices)» som standard, så tallet her blir høyere enn der.",
-    "pageViewsAndroid": "Sidevisninger, Google Play: «Besøkende på butikkoppføringen», lagt sammen per dag fram til datoen i kolonnen. Play Console viser som standard de siste 28 dagene, også dager Google ennå ikke har levert hit. Velg samme datoer i Play Console for å sammenligne."
+    "pageViewsUnique": "Sidevisninger (unike enheter): enheter som så produktsiden (Apples «Unique Counts»), samme mål som App Store Connect viser som standard. Tallet summeres per dag og land, så summen for en periode kan bli litt høyere enn Apples unike for hele perioden. Apple utelater noen rader av personvernhensyn, så tallet kan også ligge litt under App Store Connect. Google Play har ikke dette målet.",
+    "pageViewsAll": "Sidevisninger (alle visninger): App Store teller hver visning, også flere fra samme enhet. Google Play viser «Besøkende på butikkoppføringen», lagt sammen per dag fram til datoen i kolonnen. Velg samme datoer i butikken for å sammenligne."
   },
   "revenue": {
     "title": "RevenueCat",

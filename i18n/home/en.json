@@ -159,7 +159,8 @@
         "redownloads": "Re-downloads",
         "uninstalls": "Uninstalls",
         "active_devices": "Active devices",
-        "page_views": "Store page views",
+        "page_views_unique": "Store page views (unique devices)",
+        "page_views": "Store page views (all views)",
         "store_acquisitions": "Installs from the store page",
         "crashes": "Crashes",
         "anrs": "ANRs (app not responding)"
@@ -199,6 +200,8 @@
       "mrrIn": "MRR ({{currency}})",
       "revenueIn": "Revenue ({{currency}})",
       "newCustomers": "New customers",
+      "newCustomersNote": "“New customers” is RevenueCat’s own measure: app IDs that RevenueCat sees for the first time, even without a purchase. Every install, including a reinstall on the same device, creates a new anonymous ID, and test builds and emulators can count too. That is why the number is higher than the downloads.",
+      "pageViewsNote": "App Store, unique devices: Apple’s “Unique Counts”, the same measure App Store Connect shows by default. It is summed per day and country, so the total for a period can be slightly higher than Apple’s unique count for the whole period, and Apple leaves out some rows for privacy, so it can also be slightly lower. “All views” counts every view, including several from the same device.",
       "cancellations": "Cancellations",
       "rate": "1 {{from}} = {{rate}} {{to}} · rate from {{date}}",
       "rateStale": "old rate",

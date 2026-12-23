@@ -34,7 +34,7 @@ import appList from '../data/apps.json' with { type: 'json' };
 import { clearFailures, clearSessionCookie, locked, passwordMatches, recordFailure, sessionCookie, sessionEmail } from '../lib/admin-auth.js';
 import { actionRequest, fetchQueue, fetchQueueCount, queueAction } from '../lib/approval.js';
 import { fetchNotices } from '../lib/notices.js';
-import { fetchOverview, fetchOverviewApps } from '../lib/overview.js';
+import { fetchOverview, fetchOverviewApps, subscriptionsOf } from '../lib/overview.js';
 import { fetchStats } from '../lib/stats.js';
 
 /** The apps /admin shows: every app in the app list with a «home» part (the same list as the front page). */
@@ -169,6 +169,8 @@ async function answer(request, env, fetcher) {
     // No statistics source connected (yet) – «No data yet».
     if (!home.stats?.source) return json(200, { app: body.app, data: null });
     const s = await fetchStats(home.stats.source, { includeTest: body.includeTest === true }, env, fetcher);
+    // (23.12) Trials, subscriptions and MRR only for an app with subscription products: the flag from Saldo's app list.
+    if (s.status === 200 && s.body.data?.revenue && home.stats.summaryId) s.body.data.revenue.subscriptions = await subscriptionsOf(home.stats.summaryId, env, fetcher);
     return json(s.status, s.status === 200 ? { app: body.app, ...s.body } : s.body);
   }
   return json(400, { error: 'bad_request' });

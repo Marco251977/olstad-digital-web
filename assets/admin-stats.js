@@ -26,9 +26,9 @@ const fillText = (template, vars) => String(template ?? '').replace(/%(\w+)%/g, 
 const entries = (v) => (isObject(v) ? Object.entries(v) : []);
 
 /** Store metrics in the shared order (PlanTravel and Saldo: store_stats_daily). active_devices is a level, not a sum. */
-export const STORE_METRICS = ['downloads', 'redownloads', 'uninstalls', 'active_devices', 'page_views', 'store_acquisitions', 'crashes', 'anrs'];
+export const STORE_METRICS = ['downloads', 'redownloads', 'uninstalls', 'active_devices', 'page_views_unique', 'page_views', 'store_acquisitions', 'crashes', 'anrs'];
 const LEVEL_METRICS = new Set(['active_devices']);
-const COUNTRY_METRICS = ['downloads', 'uninstalls', 'page_views'];
+const COUNTRY_METRICS = ['downloads', 'uninstalls', 'page_views_unique', 'page_views'];
 /** Rows shown at first in a long table or list, and how many more each «Show 10 more» adds. */
 export const PAGE = 10;
 /** The period choices, in the order shown; «all» is the default. */
@@ -500,7 +500,8 @@ function storePart(platform, p, s, f, range, to) {
   return {
     title,
     meta: [p.fetchedAt ? fillText(s.fetchedAt, { date: f.dateTime(p.fetchedAt) }) : s.notFetched, startNote(first, range, s, f)].filter(Boolean),
-    notes: [reasonText(p.reason, s), ...reasons].filter(Boolean),
+    // (23.12) Unique devices (Apple's «Unique Counts»): what the measure is, as on /admin.
+    notes: [reasonText(p.reason, s), ...reasons, metrics.includes('page_views_unique') ? s.pageViewsNote : null].filter(Boolean),
     empty: metrics.length ? (view ? null : s.noDataInPeriod) : s.noDataYet,
     series: view,
     // The countries are sums over every day the server has (they cannot follow the period).
@@ -532,13 +533,14 @@ function revenueSection(d, s, f, range) {
   if (!isObject(r)) return { id: 'revenue', title: s.revenue, empty: s.noDataYet };
   const cur = typeof r.currency === 'string' ? r.currency : null;
   const conv = isObject(r.converted) ? r.converted : null;
-  const to = conv?.currency ?? null;
+  // (23.12) Revenue already in the target currency (NOK → NOK): no conversion, so no rate line and no «ca.» columns.
+  const to = conv?.currency && conv.currency !== cur ? conv.currency : null;
   const hasRate = Boolean(conv && isNumber(conv.rate));
   const money = (v) => (cur ? f.money(v, cur) : f.number(v));
   // The converted amount is «ca.»; without a rate the cell is «–» and the rate line says why (never 0).
   const approxMoney = (v) => (hasRate && isNumber(v) ? fillText(s.approx, { value: f.money(v, to) }) : MISSING);
   // (03.12) No currency at all (RevenueCat not set up, Road to Nordkapp): the reason above says so – no «rate missing» line.
-  const rateLine = !conv || !cur
+  const rateLine = !conv || !cur || !to
     ? null
     : hasRate
       ? fillText(s.rate, { from: cur ?? MISSING, rate: f.rate(conv.rate), to, date: f.date(conv.date) }) + (conv.stale ? ` (${s.rateStale})` : '')
@@ -554,6 +556,9 @@ function revenueSection(d, s, f, range) {
   // Revenue per day with its converted value; weeks and months are the sums of the days.
   const joined = Object.fromEntries(Object.entries(days).map(([k, v]) => [k, { ...v, revenue_to: hasRate ? convDays[k]?.revenue ?? null : null }]));
   // Subscriptions, trials and MRR are the state on the newest day: they cannot follow the period.
+  // (23.12) No subscription products (revenue.subscriptions false, from Saldo's app list, api/admin.js): no trials,
+  // subscriptions or MRR. Unknown (null, missing) = shown as before.
+  const subs = r.subscriptions !== false;
   const snapshot = r.asOf ? fillText(s.snapshot, { what: s.activeSubscriptions, date: f.date(r.asOf) }) : null;
   const view = Object.keys(days).length
     ? series(
@@ -561,7 +566,7 @@ function revenueSection(d, s, f, range) {
           { id: 'revenue', label: fillText(s.revenueIn, { currency: cur ?? MISSING }), format: money },
           ...(to ? [{ id: 'revenue_to', label: fillText(s.revenueIn, { currency: to }), format: approxMoney }] : []),
           { id: 'new_customers', label: s.newCustomers, format: f.number },
-          { id: 'cancellations', label: s.cancellations, format: f.number },
+          ...(subs ? [{ id: 'cancellations', label: s.cancellations, format: f.number }] : []),
         ],
         (unit) => (unit === 'day' ? joined : aggregate(joined, unit, new Set())),
         f,
@@ -571,9 +576,9 @@ function revenueSection(d, s, f, range) {
   return {
     id: 'revenue',
     title: s.revenue,
-    meta: [r.asOf ? fillText(s.asOf, { date: f.date(r.asOf) }) : null, r.fetchedAt ? fillText(s.fetchedAt, { date: f.dateTime(r.fetchedAt) }) : s.notFetched, startNote(firstKey(allDays), range, s, f)].filter(Boolean),
-    notes: [reasonText(r.reason, s), rateLine, noteText(r.note, s)].filter(Boolean),
-    tables: [
+    meta: [subs && r.asOf ? fillText(s.asOf, { date: f.date(r.asOf) }) : null, r.fetchedAt ? fillText(s.fetchedAt, { date: f.dateTime(r.fetchedAt) }) : s.notFetched, startNote(firstKey(allDays), range, s, f)].filter(Boolean),
+    notes: [reasonText(r.reason, s), rateLine, noteText(r.note, s), s.newCustomersNote].filter(Boolean),
+    tables: !subs ? [] : [
       plans.length ? { title: s.byPlan, columns, rows: plans.map((p) => row(s.plans?.[p] ?? p, current[p]?.all, conv?.current?.[p]?.all)), legend: s.noDataLegend, note: snapshot } : null,
       platforms.length ? { title: s.byPlatform, columns, rows: platforms.map((p) => row(s.platformNames?.[p] ?? p, current.all?.[p], conv?.current?.all?.[p])), legend: s.noDataLegend, note: snapshot } : null,
     ].filter(Boolean),

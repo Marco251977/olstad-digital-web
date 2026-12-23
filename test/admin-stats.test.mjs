@@ -672,3 +672,78 @@ test('Road to Nordkapp: stats-summary/road_to_nordkapp with Saldo’s key, users
     for (const k of ['users', 'signedInUsers', 'notApplicable', 'usersNoSignIn']) assert.ok(tl[k], `${l.code} ${k}`);
   }
 });
+
+// (23.12) Trials, subscriptions and MRR only for an app with subscription products (Saldo's app list says it), and the
+// explanation of RevenueCat's «new customers» in every language.
+test('/admin/<app>: no subscription tables when the app list says the app has no subscriptions; «new customers» explained', async () => {
+  const RTN = {
+    app: 'road_to_nordkapp',
+    period: { from: '2026-12-01', to: '2026-12-02', days: 2 },
+    stores: { ios: { fetchedAt: '2026-12-02T16:41:02.235+00:00', days: { '2026-12-01': STORE_DAY({ downloads: 3 }) } } },
+    revenue: { currency: 'NOK', asOf: '2026-12-02', current: { all: { all: { active_subscriptions: 0, active_trials: 0, mrr: 0 } } }, days: { '2026-12-01': { revenue: 0, new_customers: 4, cancellations: 0 } } },
+    users: 'not_applicable',
+  };
+  const APPS = { apps: [{ id: 'road_to_nordkapp', name: 'Road to Nordkapp', subscriptions: false }] };
+  const answer = (apps) => (url) => {
+    const u = String(url);
+    if (u.includes('/exchange-rates')) return new Response(JSON.stringify(RATES), { status: 200 });
+    if (u.endsWith('/stats-summary/apps')) return apps ? new Response(JSON.stringify(apps), { status: 200 }) : new Response('{}', { status: 500 });
+    return new Response(JSON.stringify(RTN), { status: 200 });
+  };
+  const ask = async (apps) => {
+    const f = fakeFetch(answer(apps));
+    const r = await handle(new Request('https://h/api/admin', { method: 'POST', headers: session('good', SALDO_ENV), body: JSON.stringify({ action: 'stats', app: 'road-to-nordkapp' }) }), SALDO_ENV, f.fetcher);
+    return JSON.parse(await r.text()).data;
+  };
+  const t = textsFor('nb');
+  const none = await ask(APPS);
+  assert.equal(none.revenue.subscriptions, false);
+  const rev = byId(statsView(none, t, 'nb')).revenue;
+  assert.deepEqual(rev.tables, [], 'no table with trials, subscriptions and MRR');
+  assert.ok(!rev.meta.some((m) => m.startsWith('Status ')), 'no «status <date>» for the subscription numbers');
+  assert.ok(rev.notes.includes(t.stats.newCustomersNote));
+  // The list not there (or the app not in it): shown as before.
+  const unknown = await ask(null);
+  assert.equal(unknown.revenue.subscriptions, null);
+  assert.equal(byId(statsView(unknown, t, 'nb')).revenue.tables.length, 1, 'the table per plan as before');
+  const yes = await ask({ apps: [{ id: 'road_to_nordkapp', name: 'Road to Nordkapp', subscriptions: true }] });
+  assert.equal(byId(statsView(yes, t, 'nb')).revenue.tables.length, 1);
+  for (const l of CORE_LANGUAGES) {
+    const note = textsFor(l.code).stats.newCustomersNote;
+    assert.ok(note && note.includes('RevenueCat'), `${l.code} newCustomersNote`);
+    if (l.code !== 'nb') assert.notEqual(note, t.stats.newCustomersNote, `${l.code}: translated`);
+  }
+});
+
+test('(23.12) /admin/<app>: no «cancellations» without subscriptions, no rate line or «ca.» column without a conversion, unique page views', () => {
+  const t = textsFor('nb');
+  const base = {
+    period: { from: '2026-12-01', to: '2026-12-02', days: 2 },
+    revenue: { currency: 'NOK', asOf: '2026-12-02', current: { all: { all: { active_subscriptions: 0, active_trials: 0, mrr: 0 } } }, days: { '2026-12-01': { revenue: 10, new_customers: 4, cancellations: 0 } }, converted: { currency: 'NOK', rate: 1, date: '2026-12-02', stale: false, current: {}, days: { '2026-12-01': { revenue: 10 } } } },
+    stores: { ios: { fetchedAt: '2026-12-02T10:00:00Z', days: { '2026-12-01': STORE_DAY({ page_views: 7, page_views_unique: 5 }) }, countries: { NO: { downloads: 1, page_views: 7, page_views_unique: 5 } } }, android: { fetchedAt: '2026-12-02T10:00:00Z', days: { '2026-12-01': STORE_DAY({ page_views: 3 }) } } },
+  };
+  const none = byId(statsView({ ...base, revenue: { ...base.revenue, subscriptions: false } }, t, 'nb'));
+  const head = JSON.stringify(none.revenue.series);
+  assert.ok(!head.includes(t.stats.cancellations), 'no «Oppsigelser» column');
+  assert.ok(head.includes(t.stats.newCustomers));
+  assert.ok(!none.revenue.notes.some((n) => n.startsWith('1 NOK')), 'NOK → NOK: no rate line');
+  assert.ok(!head.includes('ca.'), 'NOK → NOK: no «ca.» column');
+  const subs = byId(statsView(base, t, 'nb'));
+  assert.ok(JSON.stringify(subs.revenue.series).includes(t.stats.cancellations), 'with subscriptions: as before');
+  // Another currency: the rate line and the «ca.» column as before.
+  const eur = byId(statsView({ ...base, revenue: { ...base.revenue, currency: 'EUR', converted: { ...base.revenue.converted, rate: 11.5 } } }, t, 'nb'));
+  assert.ok(eur.revenue.notes.some((n) => n.startsWith('1 EUR = 11,5 NOK')));
+  // Unique page views: a column for App Store with the note; not for Android (no number there).
+  const [ios, android] = byId(statsView(base, t, 'nb')).stores.parts;
+  const iosHead = JSON.stringify(ios.series);
+  assert.ok(iosHead.includes(t.stats.metrics.page_views_unique) && iosHead.includes(t.stats.metrics.page_views));
+  assert.ok(ios.notes.includes(t.stats.pageViewsNote));
+  assert.ok(ios.table.columns.includes(t.stats.metrics.page_views_unique), 'per country too');
+  assert.ok(!JSON.stringify(android.series).includes(t.stats.metrics.page_views_unique));
+  assert.ok(!android.notes.includes(t.stats.pageViewsNote));
+  for (const l of CORE_LANGUAGES) {
+    const tl = textsFor(l.code).stats;
+    assert.ok(tl.metrics.page_views_unique && tl.pageViewsNote, `${l.code} unique page views`);
+    if (l.code !== 'nb') assert.notEqual(tl.pageViewsNote, t.stats.pageViewsNote, `${l.code}: translated`);
+  }
+});

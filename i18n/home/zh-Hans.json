@@ -159,7 +159,8 @@
         "redownloads": "重新下载",
         "uninstalls": "卸载",
         "active_devices": "活跃设备",
-        "page_views": "商店页面浏览",
+        "page_views_unique": "商店页面浏览（独立设备）",
+        "page_views": "商店页面浏览（全部浏览）",
         "store_acquisitions": "通过商店页面安装",
         "crashes": "崩溃",
         "anrs": "ANR（应用无响应）"
@@ -199,6 +200,8 @@
       "mrrIn": "MRR（{{currency}}）",
       "revenueIn": "收入（{{currency}}）",
       "newCustomers": "新客户",
+      "newCustomersNote": "“新客户”是 RevenueCat 自己的指标：RevenueCat 首次看到的应用 ID，即使没有购买也会计入。每次安装（包括在同一设备上重新安装）都会产生一个新的匿名 ID，测试版本和模拟器也可能被计入。因此这个数字会高于下载量。",
+      "pageViewsNote": "App Store 独立设备：即 Apple 的“Unique Counts”，与 App Store Connect 默认显示的指标相同。该数字按天和国家/地区相加，因此一段时间的合计可能略高于 Apple 对整个时段的独立设备数；Apple 出于隐私原因会省略部分行，因此也可能略低。“全部浏览”统计每一次浏览，包括同一设备的多次浏览。",
       "cancellations": "取消订阅",
       "rate": "1 {{from}} = {{rate}} {{to}} · {{date}} 汇率",
       "rateStale": "旧汇率",

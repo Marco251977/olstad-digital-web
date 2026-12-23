@@ -20,7 +20,7 @@ import { formatters, MISSING, mountStats, USERS_NOT_APPLICABLE } from './admin-s
 const SVG = 'http://www.w3.org/2000/svg';
 const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/;
 export const RANGES = ['30d', 'all'];
-export const ANALYTICS_METRICS = ['page_views', 'downloads', 'redownloads', 'store_acquisitions', 'uninstalls', 'crashes', 'anrs'];
+export const ANALYTICS_METRICS = ['page_views_unique', 'page_views', 'downloads', 'redownloads', 'store_acquisitions', 'uninstalls', 'crashes', 'anrs'];
 const PLATFORMS = ['ios', 'android'];
 const TOP_COUNTRIES = 10;
 
@@ -486,7 +486,7 @@ function renderDetails(box, d, app, x, f, money, moneyShort, doc, observers) {
     return day ? fill(x.analytics.columnUntil, { store, date: f.date(day) }) : store;
   };
   an.appendChild(table(doc, [x.analytics.metric, column(x.analytics.appStore, 'ios'), column(x.analytics.googlePlay, 'android')], analyticsRows(d).map((row) => [x.analytics.metrics[row.metric] ?? row.metric, n(row.ios), n(row.android)])));
-  for (const t of [x.analytics.pageViewsIos, x.analytics.pageViewsAndroid]) an.appendChild(el('p', 'muted stats-note', t));
+  for (const t of [x.analytics.pageViewsUnique, x.analytics.pageViewsAll]) an.appendChild(el('p', 'muted stats-note', t));
   grid.appendChild(an);
 
   // Signed-in users.

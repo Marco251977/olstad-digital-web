@@ -159,7 +159,8 @@
         "redownloads": "Gentagne downloads",
         "uninstalls": "Afinstallationer",
         "active_devices": "Aktive enheder",
-        "page_views": "Visninger af butikssiden",
+        "page_views_unique": "Visninger af butikssiden (unikke enheder)",
+        "page_views": "Visninger af butikssiden (alle visninger)",
         "store_acquisitions": "Installationer fra butikssiden",
         "crashes": "Nedbrud",
         "anrs": "ANR (appen svarer ikke)"
@@ -199,6 +200,8 @@
       "mrrIn": "MRR ({{currency}})",
       "revenueIn": "Indtægt ({{currency}})",
       "newCustomers": "Nye kunder",
+      "newCustomersNote": "«Nye kunder» er RevenueCats eget mål: app-id'er, som RevenueCat ser for første gang, også uden køb. Hver installation, også en ny installation på samme enhed, giver et nyt anonymt id, og testbuilds og emulatorer kan også tælle med. Derfor er tallet højere end antallet af downloads.",
+      "pageViewsNote": "App Store, unikke enheder: Apples «Unique Counts», det samme mål, som App Store Connect viser som standard. Tallet lægges sammen pr. dag og land, så summen for en periode kan blive lidt højere end Apples unikke for hele perioden, og Apple udelader nogle rækker af hensyn til privatlivet, så det kan også ligge lidt under. «Alle visninger» tæller hver visning, også flere fra samme enhed.",
       "cancellations": "Opsigelser",
       "rate": "1 {{from}} = {{rate}} {{to}} · kurs fra {{date}}",
       "rateStale": "gammel kurs",

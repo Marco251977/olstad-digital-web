@@ -159,7 +159,8 @@
         "redownloads": "Yeniden indirmeler",
         "uninstalls": "Kaldırmalar",
         "active_devices": "Etkin cihazlar",
-        "page_views": "Mağaza sayfası görüntülemeleri",
+        "page_views_unique": "Mağaza sayfası görüntülemeleri (benzersiz cihazlar)",
+        "page_views": "Mağaza sayfası görüntülemeleri (tüm görüntülemeler)",
         "store_acquisitions": "Mağaza sayfasından yüklemeler",
         "crashes": "Çökmeler",
         "anrs": "ANR (uygulama yanıt vermiyor)"
@@ -199,6 +200,8 @@
       "mrrIn": "MRR ({{currency}})",
       "revenueIn": "Gelir ({{currency}})",
       "newCustomers": "Yeni müşteriler",
+      "newCustomersNote": "“Yeni müşteriler”, RevenueCat’in kendi ölçüsüdür: RevenueCat’in ilk kez gördüğü uygulama kimlikleri, satın alma olmasa bile. Aynı cihaza yeniden kurulum dahil her kurulum yeni bir anonim kimlik oluşturur; test derlemeleri ve emülatörler de sayılabilir. Bu yüzden sayı indirme sayısından yüksektir.",
+      "pageViewsNote": "App Store, benzersiz cihazlar: Apple’ın “Unique Counts” değeri, App Store Connect’in varsayılan olarak gösterdiği ölçüyle aynı. Sayı gün ve ülke bazında toplanır; bu yüzden bir dönemin toplamı, Apple’ın tüm dönem için benzersiz sayısından biraz yüksek olabilir. Apple gizlilik nedeniyle bazı satırları dışarıda bıraktığı için biraz düşük de olabilir. “Tüm görüntülemeler” aynı cihazdan gelenler dahil her görüntülemeyi sayar.",
       "cancellations": "İptaller",
       "rate": "1 {{from}} = {{rate}} {{to}} · {{date}} kuru",
       "rateStale": "eski kur",

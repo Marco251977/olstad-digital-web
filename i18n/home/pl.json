@@ -159,7 +159,8 @@
         "redownloads": "Ponowne pobrania",
         "uninstalls": "Odinstalowania",
         "active_devices": "Aktywne urządzenia",
-        "page_views": "Wyświetlenia strony w sklepie",
+        "page_views_unique": "Wyświetlenia strony w sklepie (unikalne urządzenia)",
+        "page_views": "Wyświetlenia strony w sklepie (wszystkie)",
         "store_acquisitions": "Instalacje ze strony w sklepie",
         "crashes": "Awarie",
         "anrs": "ANR (aplikacja nie odpowiada)"
@@ -199,6 +200,8 @@
       "mrrIn": "MRR ({{currency}})",
       "revenueIn": "Przychód ({{currency}})",
       "newCustomers": "Nowi klienci",
+      "newCustomersNote": "„Nowi klienci” to miara RevenueCat: identyfikatory aplikacji, które RevenueCat widzi po raz pierwszy, także bez zakupu. Każda instalacja, również ponowna instalacja na tym samym urządzeniu, tworzy nowy anonimowy identyfikator, a wersje testowe i emulatory też mogą być liczone. Dlatego ta liczba jest wyższa niż liczba pobrań.",
+      "pageViewsNote": "App Store, unikalne urządzenia: „Unique Counts” Apple, ta sama miara, którą App Store Connect pokazuje domyślnie. Liczba jest sumowana dla każdego dnia i kraju, więc suma za okres może być nieco wyższa niż unikalne urządzenia Apple za cały okres, a Apple pomija niektóre wiersze ze względu na prywatność, więc może też być nieco niższa. „Wszystkie” liczy każde wyświetlenie, także kilka z tego samego urządzenia.",
       "cancellations": "Rezygnacje",
       "rate": "1 {{from}} = {{rate}} {{to}} · kurs z {{date}}",
       "rateStale": "stary kurs",
