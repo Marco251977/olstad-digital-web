@@ -16,6 +16,7 @@ import { fileURLToPath } from 'node:url';
 
 import { CORE_LANGUAGES, FALLBACK_LANGUAGE } from 'app-core';
 
+import { brandFiles, brandHead, logoMark } from './brand.mjs';
 import { adminPage, frontPage, LANGUAGE_COOKIE, tokensCss } from './front-page.mjs';
 import { STORE_BADGES_HEAD, storeBadges } from './store-badges.mjs';
 
@@ -108,7 +109,7 @@ function layout({ lang, title, description, pagePath, body, extraHead = '' }) {
   <link rel="canonical" href="${url(lang)}">
   ${alternates}
   <link rel="alternate" hreflang="x-default" href="${ORIGIN}${pagePath}">
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  ${brandHead({ origin: ORIGIN, name: company.brandName, url: url(lang), title, description, esc })}
   <link rel="stylesheet" href="/assets/fonts/inter.css">
   <link rel="stylesheet" href="/assets/pages.css">${extraHead}
 </head>
@@ -116,12 +117,7 @@ function layout({ lang, title, description, pagePath, body, extraHead = '' }) {
   <a class="skip" href="#content">${fill(c.skipToContent)}</a>
   <header class="site">
     <div class="wrap">
-      <a class="logo" href="/" aria-label="${fill(c.home)} – ${vars.company}">
-        <picture>
-          <source srcset="/assets/logo-horizontal-dark.svg" media="(prefers-color-scheme: dark)">
-          <img src="/logo-horizontal.svg" alt="${vars.company}" width="144" height="45">
-        </picture>
-      </a>
+      <a class="logo" href="/${lang}" aria-label="${fill(c.home)} – ${esc(company.brandName)}">${logoMark()}<span lang="en" dir="ltr">${esc(company.brandName)}</span></a>
       <details class="languages">
         <summary aria-label="${fill(c.language)}">${fill(c.language)}: ${esc(CORE_LANGUAGES.find((l) => l.code === lang).nativeName)}</summary>
         <ul>${languages}</ul>
@@ -345,6 +341,7 @@ function fallbackPage(pagePath) {
   <meta http-equiv="refresh" content="0; url=${target}">
   <link rel="canonical" href="${ORIGIN}${target}">
   <title>${fill(c.redirect)}</title>
+  ${brandHead({ origin: ORIGIN, name: company.brandName, esc })}
   <link rel="stylesheet" href="/assets/pages.css">
 </head>
 <body>
@@ -435,6 +432,8 @@ const eventNamesOf = (app) => (app.home.stats?.eventNames ? read(app.home.stats.
 for (const app of apps.filter((x) => x.home)) files.set(`admin/${app.home.id}.html`, adminPage({ homes: homeTexts, company, esc, fallback: FALLBACK_LANGUAGE, apps, app, eventNames: eventNamesOf(app) }));
 files.set('assets/home-tokens.css', tokensCss(theme));
 files.set('middleware.js', middleware(['/', ...unprefixed]));
+// The logo: favicon, home-screen icons, the web manifest and the picture for shared links (scripts/brand.mjs).
+for (const [file, content] of brandFiles(root, { name: company.brandName })) files.set(file, content);
 
 // Prompt 129: the legal pages say the same on every language – the same sections and items as the source language (nb),
 // the same placeholders in every text (numbers, links, menu names, company details come from one source), and every
@@ -453,13 +452,15 @@ for (const app of apps.filter((a) => a.slug)) {
 }
 
 for (const [file, content] of files) {
+  if (typeof content !== 'string') continue;
   const left = content.match(/\{\{\w+\}\}/);
   if (left) throw new Error(`${file}: unfilled ${left[0]}`);
 }
 
 if (process.argv.includes('--check')) {
   // Line ends do not count (git may check files out with CRLF on Windows).
-  const same = (file, content) => fs.readFileSync(path.join(root, file), 'utf8').replace(/\r\n/g, '\n') === content.replace(/\r\n/g, '\n');
+  const same = (file, content) =>
+    typeof content === 'string' ? fs.readFileSync(path.join(root, file), 'utf8').replace(/\r\n/g, '\n') === content.replace(/\r\n/g, '\n') : fs.readFileSync(path.join(root, file)).equals(content);
   const stale = [...files].filter(([file, content]) => !fs.existsSync(path.join(root, file)) || !same(file, content)).map(([f]) => f);
   if (stale.length) {
     console.error(`Pages not up to date (run npm run build:pages): ${stale.slice(0, 10).join(', ')}${stale.length > 10 ? ` and ${stale.length - 10} more` : ''}`);

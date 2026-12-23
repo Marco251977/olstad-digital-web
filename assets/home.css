@@ -30,7 +30,10 @@ a:focus-visible, summary:focus-visible, button:focus-visible, input:focus-visibl
 /* Top menu: narrow */
 .top { padding-top: env(safe-area-inset-top, 0px); }
 .top-row { display: flex; align-items: center; gap: 8px 24px; min-height: 68px; flex-wrap: wrap; }
-.logo { display: inline-flex; align-items: center; min-height: 44px; margin-inline-end: auto; color: var(--text); text-decoration: none; font-weight: 700; font-size: 1.25rem; letter-spacing: -0.01em; }
+.logo { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-inline-end: auto; color: var(--text); text-decoration: none; font-weight: 700; font-size: 1.25rem; line-height: 1.2; letter-spacing: -0.01em; }
+/* The mark before the name: about the height of the name (30 px at the normal text size, larger with it). */
+.logo-mark, .logo-mark img { display: block; flex: none; }
+.logo-mark img { height: 1.5em; width: auto; }
 .top-nav { display: flex; gap: 4px 20px; }
 .top-nav a, .lang-menu summary { color: var(--text); text-decoration: none; font-weight: 500; min-height: 44px; display: inline-flex; align-items: center; }
 .top-nav a:hover { color: var(--accent-text); }

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="80 70 260 280" role="img" aria-label="Nordic Digital Apps">
+<path d="M110 320 L110 110 L310 320 L310 100" fill="none" stroke="#3FE0A6" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M110 110 L310 320" fill="none" stroke="#5AA8FF" stroke-width="46" stroke-linecap="round" opacity="0.85"/>
+<circle cx="310" cy="100" r="14" fill="#FFFFFF"/>
+</svg>

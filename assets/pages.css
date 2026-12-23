@@ -73,8 +73,10 @@ header.site .wrap {
   gap: 0.75rem;
   padding-block: 0.75rem;
 }
-.logo { display: inline-flex; align-items: center; min-height: 44px; }
-.logo img { height: 2.75rem; width: auto; display: block; }
+.logo { display: inline-flex; align-items: center; gap: 0.625rem; min-height: 44px; color: var(--text); text-decoration: none; font-weight: 700; font-size: 1.25rem; line-height: 1.2; letter-spacing: -0.01em; }
+/* The mark before the name: about the height of the name (30 px at the normal text size, larger with it). */
+.logo-mark, .logo-mark img { display: block; flex: none; }
+.logo-mark img { height: 1.5em; width: auto; }
 
 details.languages { position: relative; }
 details.languages summary {
