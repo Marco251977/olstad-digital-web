@@ -2,12 +2,13 @@
 
 Sist oppdatert: 2026-12-23
 
-## Ny logo Nordic Digital Apps (gren ny-logo, venter på Marcos test av Vercel-forhåndsversjonen)
+## Ny logo Nordic Digital Apps (Marco sa ja 23.12: merget og publisert)
 - Favicon (svg + ico 16/32/48), apple-touch-icon 180, manifest med 192/512 (any + maskable), og:image 1200×630 på alle sider
   med adresse. Alt laget fra assets/brand/logo-icon.svg av scripts/brand.mjs (byggevakten stopper utdaterte filer).
 - Toppmenyen på alle sider og 18 språk: merket (lys fil i lys modus, mørk fil i mørk) foran «Nordic Digital Apps» (brandName
   i data/company.json), 30 px, lenke til forsiden på samme språk. Arabisk: merket står først i lesretningen (til høyre).
-- Uendret etter Marcos valg: firmanavnet «Olstad Digital» i bunntekst, titler, forsideteksten og personvernerklæringene.
+- Forsideteksten (hero.body, også meta/og:description) sier «Vi lager enkle apper …» på 18 språk (AI-oversatt, korrektur ønskes).
+- Uendret etter Marcos valg: firmanavnet «Olstad Digital» i bunntekst, sidetitler og personvernerklæringene.
 - Gamle logo-horizontal.svg, logo-stacked.svg og assets/logo-horizontal-dark.svg brukes ikke lenger, men er beholdt.
 - Test: test/brand.test.mjs.
 
