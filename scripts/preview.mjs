@@ -27,7 +27,7 @@ const headersFor = (url) =>
       .filter(({ source }) => (source.endsWith('(.*)') ? url.startsWith(source.slice(0, -4)) : url === source))
       .flatMap(({ headers }) => headers.map(({ key, value }) => [key, value])),
   );
-const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json', '.woff2': 'font/woff2' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json', '.woff2': 'font/woff2', '.ico': 'image/x-icon', '.webmanifest': 'application/manifest+json' };
 
 const PREVIEW_EMAIL = 'forhandsvisning@localhost';
 const real = process.env.PREVIEW_ADMIN === 'real';

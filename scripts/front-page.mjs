@@ -7,6 +7,7 @@
 import { CORE_LANGUAGES, languageChoiceOrder } from 'app-core';
 
 import { SOURCES } from '../lib/stats.js';
+import { brandHead, logoMark } from './brand.mjs';
 import { STORE_BADGES_HEAD, storeBadges } from './store-badges.mjs';
 
 export const LANGUAGE_COOKIE = 'lang';
@@ -42,7 +43,7 @@ document.addEventListener('click', function (e) {
 </script>`;
 
 /** <head> shared by the front page and /admin. */
-function head({ lang, dir, title, description, canonical, alternates, esc, extra = '' }) {
+function head({ lang, dir, title, description, canonical, alternates, esc, company, origin, extra = '' }) {
   return `<!doctype html>
 <html lang="${lang}" dir="${dir}">
 <head>
@@ -53,7 +54,7 @@ function head({ lang, dir, title, description, canonical, alternates, esc, extra
   <meta name="color-scheme" content="light dark">
   ${canonical ? `<link rel="canonical" href="${esc(canonical)}">` : ''}
   ${alternates ?? ''}
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  ${brandHead({ origin, name: company.brandName, url: canonical, title, description, esc })}
   <link rel="preload" href="/assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/fonts/hanken-grotesk.css">
   <link rel="stylesheet" href="/assets/home-tokens.css">
@@ -62,8 +63,9 @@ function head({ lang, dir, title, description, canonical, alternates, esc, extra
 }
 
 function logo(lang, company, esc, homeLabel) {
-  // The wordmark «Olstad Digital» as text: sharp at every size, in both modes (the text token).
-  return `<a class="logo" href="/${lang}" aria-label="${homeLabel} – ${esc(company.name)}" lang="en" dir="ltr">${esc(company.name)}</a>`;
+  // The mark, then the name «Nordic Digital Apps» as text: sharp at every size, in both modes (the text token). The mark
+  // stands at the start of the line (right in Arabic); only the Latin name keeps left to right.
+  return `<a class="logo" href="/${lang}" aria-label="${homeLabel} – ${esc(company.brandName)}">${logoMark()}<span lang="en" dir="ltr">${esc(company.brandName)}</span></a>`;
 }
 
 function footer({ lang, company, esc, fill, common, home, year }) {
@@ -126,7 +128,7 @@ export function frontPage({ lang, dir, apps, company, home: h, common, esc, fill
   const about = (id) => (storeTexts?.[id]?.about?.[lang] ? esc(storeTexts[id].about[lang]) : fill(h.about[id]));
   const ctx = { lang, esc, fill, h, common, about };
   const principle = (k) => `<li><h3>${fill(h.principles[k].title)}</h3><p>${fill(h.principles[k].body)}</p></li>`;
-  return `${head({ lang, dir, title: fill(h.title), description: fill(h.hero.body), canonical: `${origin}/${lang}`, alternates, esc, extra: STORE_BADGES_HEAD })}
+  return `${head({ lang, dir, title: fill(h.title), description: fill(h.hero.body), canonical: `${origin}/${lang}`, alternates, esc, company, origin, extra: STORE_BADGES_HEAD })}
 <body>
   <a class="skip" href="#content">${fill(common.skipToContent)}</a>
   <header class="top">
@@ -222,11 +224,11 @@ export function adminPage({ homes, company, esc, fallback, apps, app = null, eve
     eventNames: overview.eventNames ?? {},
   }).replace(/\{\{(\w+)\}\}/g, '%$1%').replace(/</g, '\\u003c')};` // {{x}} → %x% (filled in the page)
     : '';
-  return `${head({ lang: fallback, dir: 'ltr', title: `${esc(app ? app.name : t.title)} – ${esc(company.name)}`, description: esc(t.title), canonical: null, esc, extra: '\n  <meta name="robots" content="noindex, nofollow">' })}
+  return `${head({ lang: fallback, dir: 'ltr', title: `${esc(app ? app.name : t.title)} – ${esc(company.name)}`, description: esc(t.title), canonical: null, esc, company, extra: '\n  <meta name="robots" content="noindex, nofollow">' })}
 <body>
   <header class="top">
     <div class="wrap top-row">
-      ${logo(fallback, company, esc, esc(company.name))}
+      ${logo(fallback, company, esc, esc(company.brandName))}
     </div>
   </header>
   <main id="content" class="wrap admin${app || overview ? ' admin-wide' : ''}">
