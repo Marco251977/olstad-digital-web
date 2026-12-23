@@ -2,7 +2,7 @@
 
 Sist oppdatert: 2026-12-23
 
-## /admin: unike sidevisninger + abonnementsregelen på appens egen side (gren fix/admin-unike-sidevisninger, VENTER PÅ MARCOS TEST)
+## /admin: unike sidevisninger + abonnementsregelen på appens egen side (Marco sa ja 23.12: merget og publisert)
 - /admin, App Store-analyse: «Sidevisninger (unike enheter)» (page_views_unique fra Saldos stats-summary, 23.12) først,
   «Sidevisninger (alle visninger)» under. null = «–». Ny forklaring under tabellen (summering per dag og land, Apples
   personvernterskel). Sjekket mot ekte tall: Road to Nordkapp siste 30 dager 101 unike / 152 alle.
