@@ -2,7 +2,7 @@
 
 Sist oppdatert: 2026-12-23
 
-## /admin: tallene som i butikkene (gren fix/admin-tall-som-butikkene, VENTER PÅ MARCOS TEST, ikke pushet)
+## /admin: tallene som i butikkene (Marco sa ja 23.12: merget og publisert)
 - RevenueCat «Nye kunder i perioden»: tallet er riktig og fullt (RevenueCats chart customers_new har ingen sider; RevenueCat
   sier selv 100 for Road to Nordkapp 27.11–23.12: Android 63, iOS 37). En «kunde» er en app-ID sett første gang, også uten
   kjøp. Siden viser nå en kort forklaring under tallet og en lengre under kortene.
