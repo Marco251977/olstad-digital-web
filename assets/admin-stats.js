@@ -554,6 +554,9 @@ function revenueSection(d, s, f, range) {
   // Revenue per day with its converted value; weeks and months are the sums of the days.
   const joined = Object.fromEntries(Object.entries(days).map(([k, v]) => [k, { ...v, revenue_to: hasRate ? convDays[k]?.revenue ?? null : null }]));
   // Subscriptions, trials and MRR are the state on the newest day: they cannot follow the period.
+  // (23.12) No subscription products (revenue.subscriptions false, from Saldo's app list, api/admin.js): no trials,
+  // subscriptions or MRR. Unknown (null, missing) = shown as before.
+  const subs = r.subscriptions !== false;
   const snapshot = r.asOf ? fillText(s.snapshot, { what: s.activeSubscriptions, date: f.date(r.asOf) }) : null;
   const view = Object.keys(days).length
     ? series(
@@ -571,9 +574,9 @@ function revenueSection(d, s, f, range) {
   return {
     id: 'revenue',
     title: s.revenue,
-    meta: [r.asOf ? fillText(s.asOf, { date: f.date(r.asOf) }) : null, r.fetchedAt ? fillText(s.fetchedAt, { date: f.dateTime(r.fetchedAt) }) : s.notFetched, startNote(firstKey(allDays), range, s, f)].filter(Boolean),
-    notes: [reasonText(r.reason, s), rateLine, noteText(r.note, s)].filter(Boolean),
-    tables: [
+    meta: [subs && r.asOf ? fillText(s.asOf, { date: f.date(r.asOf) }) : null, r.fetchedAt ? fillText(s.fetchedAt, { date: f.dateTime(r.fetchedAt) }) : s.notFetched, startNote(firstKey(allDays), range, s, f)].filter(Boolean),
+    notes: [reasonText(r.reason, s), rateLine, noteText(r.note, s), s.newCustomersNote].filter(Boolean),
+    tables: !subs ? [] : [
       plans.length ? { title: s.byPlan, columns, rows: plans.map((p) => row(s.plans?.[p] ?? p, current[p]?.all, conv?.current?.[p]?.all)), legend: s.noDataLegend, note: snapshot } : null,
       platforms.length ? { title: s.byPlatform, columns, rows: platforms.map((p) => row(s.platformNames?.[p] ?? p, current.all?.[p], conv?.current?.all?.[p])), legend: s.noDataLegend, note: snapshot } : null,
     ].filter(Boolean),

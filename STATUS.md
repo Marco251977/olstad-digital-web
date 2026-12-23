@@ -2,6 +2,15 @@
 
 Sist oppdatert: 2026-12-23
 
+## /admin: unike sidevisninger + abonnementsregelen på appens egen side (gren fix/admin-unike-sidevisninger, VENTER PÅ MARCOS TEST)
+- /admin, App Store-analyse: «Sidevisninger (unike enheter)» (page_views_unique fra Saldos stats-summary, 23.12) først,
+  «Sidevisninger (alle visninger)» under. null = «–». Ny forklaring under tabellen (summering per dag og land, Apples
+  personvernterskel). Sjekket mot ekte tall: Road to Nordkapp siste 30 dager 101 unike / 152 alle.
+- /admin/<app>: abonnementsflagget fra Saldos /apps (lib/overview.js subscriptionsOf, lagt på revenue.subscriptions i
+  api/admin.js). false = ingen tabeller med abonnementer, prøveperioder og MRR, og ingen «Status <dato>». Ukjent = som før.
+  «Nye kunder» forklart (stats.newCustomersNote, 18 språk). Korrektur ønskes for alle språk utenom nb/en (AI-oversatt).
+- Utenfor runden: /admin/<app> viser fortsatt bare «alle visninger» for butikksiden (page_views_unique ikke lagt inn der).
+
 ## /admin: tallene som i butikkene (Marco sa ja 23.12: merget og publisert)
 - RevenueCat «Nye kunder i perioden»: tallet er riktig og fullt (RevenueCats chart customers_new har ingen sider; RevenueCat
   sier selv 100 for Road to Nordkapp 27.11–23.12: Android 63, iOS 37). En «kunde» er en app-ID sett første gang, også uten

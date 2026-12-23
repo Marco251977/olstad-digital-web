@@ -199,6 +199,7 @@
       "mrrIn": "MRR ({{currency}})",
       "revenueIn": "Tulot ({{currency}})",
       "newCustomers": "Uudet asiakkaat",
+      "newCustomersNote": "”Uudet asiakkaat” on RevenueCatin oma mittari: sovellustunnukset, jotka RevenueCat näkee ensimmäistä kertaa, myös ilman ostoa. Jokainen asennus, myös uusi asennus samalle laitteelle, luo uuden anonyymin tunnuksen, ja myös testiversiot ja emulaattorit voivat näkyä luvussa. Siksi luku on suurempi kuin latausten määrä.",
       "cancellations": "Peruutukset",
       "rate": "1 {{from}} = {{rate}} {{to}} · kurssi {{date}}",
       "rateStale": "vanha kurssi",

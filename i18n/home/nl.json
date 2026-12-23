@@ -199,6 +199,7 @@
       "mrrIn": "MRR ({{currency}})",
       "revenueIn": "Omzet ({{currency}})",
       "newCustomers": "Nieuwe klanten",
+      "newCustomersNote": "“Nieuwe klanten” is de eigen maatstaf van RevenueCat: app-ID’s die RevenueCat voor het eerst ziet, ook zonder aankoop. Elke installatie, ook een herinstallatie op hetzelfde apparaat, geeft een nieuwe anonieme ID, en testbuilds en emulators kunnen ook meetellen. Daarom is het aantal hoger dan de downloads.",
       "cancellations": "Opzeggingen",
       "rate": "1 {{from}} = {{rate}} {{to}} · koers van {{date}}",
       "rateStale": "oude koers",

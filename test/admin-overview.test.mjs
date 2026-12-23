@@ -222,3 +222,18 @@ test('status per source: OK only with a day of numbers, «Ingen tall ennå» wit
   // The neutral colour is the muted token (checked for contrast in light and dark), never the error colour.
   assert.match(read('assets/home.css'), /\.ov-source-state\.ov-empty \{ color: var\(--muted\)/);
 });
+
+test('(23.12) App Store analytics: unique devices first, all views under; no unique number = null («–»), never 0', () => {
+  const day = (o) => ({ page_views: null, page_views_unique: null, downloads: null, ...o });
+  const d = cleanOverview({
+    period: { from: '2026-12-01', to: '2026-12-03', days: 3 },
+    stores: {
+      ios: { days: { '2026-12-01': day({ page_views: 10, page_views_unique: 6 }), '2026-12-02': day({ page_views: 5 }), '2026-12-03': day({ page_views: 3, page_views_unique: 2 }) } },
+      android: { days: { '2026-12-01': day({ page_views: 4 }) } },
+    },
+  });
+  const rows = analyticsRows(d);
+  assert.deepEqual(rows.slice(0, 2), [{ metric: 'page_views_unique', ios: 8, android: null }, { metric: 'page_views', ios: 18, android: 4 }]);
+  assert.ok(X.analytics.metrics.page_views_unique && X.analytics.pageViewsUnique && X.analytics.pageViewsAll);
+  assert.ok(!/blir høyere enn der/.test(JSON.stringify(X.analytics)), 'the old explanation is gone');
+});

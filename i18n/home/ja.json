@@ -199,6 +199,7 @@
       "mrrIn": "MRR（{{currency}}）",
       "revenueIn": "収益（{{currency}}）",
       "newCustomers": "新規顧客",
+      "newCustomersNote": "「新規顧客」はRevenueCat独自の指標で、購入がなくてもRevenueCatが初めて認識したアプリIDの数です。同じ端末への再インストールを含め、インストールのたびに新しい匿名IDが作られ、テストビルドやエミュレーターも数えられることがあります。そのため、ダウンロード数より多くなります。",
       "cancellations": "解約",
       "rate": "1 {{from}} = {{rate}} {{to}}・{{date}}のレート",
       "rateStale": "古いレート",

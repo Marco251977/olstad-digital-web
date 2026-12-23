@@ -199,6 +199,7 @@
       "mrrIn": "MRR（{{currency}}）",
       "revenueIn": "收入（{{currency}}）",
       "newCustomers": "新客户",
+      "newCustomersNote": "“新客户”是 RevenueCat 自己的指标：RevenueCat 首次看到的应用 ID，即使没有购买也会计入。每次安装（包括在同一设备上重新安装）都会产生一个新的匿名 ID，测试版本和模拟器也可能被计入。因此这个数字会高于下载量。",
       "cancellations": "取消订阅",
       "rate": "1 {{from}} = {{rate}} {{to}} · {{date}} 汇率",
       "rateStale": "旧汇率",

@@ -672,3 +672,45 @@ test('Road to Nordkapp: stats-summary/road_to_nordkapp with Saldo’s key, users
     for (const k of ['users', 'signedInUsers', 'notApplicable', 'usersNoSignIn']) assert.ok(tl[k], `${l.code} ${k}`);
   }
 });
+
+// (23.12) Trials, subscriptions and MRR only for an app with subscription products (Saldo's app list says it), and the
+// explanation of RevenueCat's «new customers» in every language.
+test('/admin/<app>: no subscription tables when the app list says the app has no subscriptions; «new customers» explained', async () => {
+  const RTN = {
+    app: 'road_to_nordkapp',
+    period: { from: '2026-12-01', to: '2026-12-02', days: 2 },
+    stores: { ios: { fetchedAt: '2026-12-02T16:41:02.235+00:00', days: { '2026-12-01': STORE_DAY({ downloads: 3 }) } } },
+    revenue: { currency: 'NOK', asOf: '2026-12-02', current: { all: { all: { active_subscriptions: 0, active_trials: 0, mrr: 0 } } }, days: { '2026-12-01': { revenue: 0, new_customers: 4, cancellations: 0 } } },
+    users: 'not_applicable',
+  };
+  const APPS = { apps: [{ id: 'road_to_nordkapp', name: 'Road to Nordkapp', subscriptions: false }] };
+  const answer = (apps) => (url) => {
+    const u = String(url);
+    if (u.includes('/exchange-rates')) return new Response(JSON.stringify(RATES), { status: 200 });
+    if (u.endsWith('/stats-summary/apps')) return apps ? new Response(JSON.stringify(apps), { status: 200 }) : new Response('{}', { status: 500 });
+    return new Response(JSON.stringify(RTN), { status: 200 });
+  };
+  const ask = async (apps) => {
+    const f = fakeFetch(answer(apps));
+    const r = await handle(new Request('https://h/api/admin', { method: 'POST', headers: session('good', SALDO_ENV), body: JSON.stringify({ action: 'stats', app: 'road-to-nordkapp' }) }), SALDO_ENV, f.fetcher);
+    return JSON.parse(await r.text()).data;
+  };
+  const t = textsFor('nb');
+  const none = await ask(APPS);
+  assert.equal(none.revenue.subscriptions, false);
+  const rev = byId(statsView(none, t, 'nb')).revenue;
+  assert.deepEqual(rev.tables, [], 'no table with trials, subscriptions and MRR');
+  assert.ok(!rev.meta.some((m) => m.startsWith('Status ')), 'no «status <date>» for the subscription numbers');
+  assert.ok(rev.notes.includes(t.stats.newCustomersNote));
+  // The list not there (or the app not in it): shown as before.
+  const unknown = await ask(null);
+  assert.equal(unknown.revenue.subscriptions, null);
+  assert.equal(byId(statsView(unknown, t, 'nb')).revenue.tables.length, 1, 'the table per plan as before');
+  const yes = await ask({ apps: [{ id: 'road_to_nordkapp', name: 'Road to Nordkapp', subscriptions: true }] });
+  assert.equal(byId(statsView(yes, t, 'nb')).revenue.tables.length, 1);
+  for (const l of CORE_LANGUAGES) {
+    const note = textsFor(l.code).stats.newCustomersNote;
+    assert.ok(note && note.includes('RevenueCat'), `${l.code} newCustomersNote`);
+    if (l.code !== 'nb') assert.notEqual(note, t.stats.newCustomersNote, `${l.code}: translated`);
+  }
+});

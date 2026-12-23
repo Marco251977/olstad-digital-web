@@ -199,6 +199,7 @@
       "mrrIn": "MRR ({{currency}})",
       "revenueIn": "Revenus ({{currency}})",
       "newCustomers": "Nouveaux clients",
+      "newCustomersNote": "« Nouveaux clients » est la mesure propre à RevenueCat : les identifiants d’app que RevenueCat voit pour la première fois, même sans achat. Chaque installation, y compris une réinstallation sur le même appareil, crée un nouvel identifiant anonyme, et les builds de test et les émulateurs peuvent aussi compter. C’est pourquoi ce nombre est supérieur aux téléchargements.",
       "cancellations": "Résiliations",
       "rate": "1 {{from}} = {{rate}} {{to}} · cours du {{date}}",
       "rateStale": "ancien cours",

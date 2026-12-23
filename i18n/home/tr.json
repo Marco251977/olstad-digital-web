@@ -199,6 +199,7 @@
       "mrrIn": "MRR ({{currency}})",
       "revenueIn": "Gelir ({{currency}})",
       "newCustomers": "Yeni müşteriler",
+      "newCustomersNote": "“Yeni müşteriler”, RevenueCat’in kendi ölçüsüdür: RevenueCat’in ilk kez gördüğü uygulama kimlikleri, satın alma olmasa bile. Aynı cihaza yeniden kurulum dahil her kurulum yeni bir anonim kimlik oluşturur; test derlemeleri ve emülatörler de sayılabilir. Bu yüzden sayı indirme sayısından yüksektir.",
       "cancellations": "İptaller",
       "rate": "1 {{from}} = {{rate}} {{to}} · {{date}} kuru",
       "rateStale": "eski kur",
