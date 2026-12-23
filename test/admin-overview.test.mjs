@@ -8,7 +8,7 @@ import { test } from 'node:test';
 import { handle } from '../api/admin.js';
 import { SESSION_COOKIE, sessionValue } from '../lib/admin-auth.js';
 import { cleanApps, cleanOverview, fetchOverview, fetchOverviewApps, knownApps } from '../lib/overview.js';
-import { analyticsRows, cardModel, countryRows, downloadsWindow, inNok, niceMax, plural, reasonText, sourceRows, sourceStateText, sumOf } from '../assets/admin-overview.js';
+import { analyticsRows, cardModel, countryRows, downloadsWindow, hasSubscriptions, inNok, niceMax, plural, reasonText, sourceRows, sourceStateText, storesUntil, sumOf } from '../assets/admin-overview.js';
 import { SAMPLE_APPS, sampleSummary } from './fixtures/overview-sample.mjs';
 
 const read = (f) => fs.readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
@@ -121,6 +121,18 @@ test('the card: 7 days against the 7 before, ending on the newest day with numbe
   const saldo = cardModel(cleanOverview(sampleSummary('saldo_pocket')));
   assert.equal(saldo.activeDevices.date, '2026-12-01');
   assert.equal(saldo.revenueMonth.amount.approx, false);
+});
+
+test('the last day per store: each store on its own day (Apple a day late, Google three), null without numbers', () => {
+  assert.deepEqual(storesUntil(cleanOverview(sampleSummary('saldo_pocket'))), { ios: '2026-12-03', android: '2026-12-01' });
+  assert.deepEqual(storesUntil(cleanOverview(sampleSummary('ny_app'))), { ios: null, android: null });
+});
+
+test('trials, subscriptions and MRR only for an app with subscription products; unknown = shown', () => {
+  const byId = Object.fromEntries(SAMPLE_APPS.apps.map((a) => [a.id, a]));
+  assert.equal(hasSubscriptions(byId.saldo_pocket), true);
+  assert.equal(hasSubscriptions(byId.road_to_nordkapp), false);
+  assert.equal(hasSubscriptions({ id: 'x', subscriptions: null }), true);
 });
 
 test('NOK: as it is in NOK, else «ca.» with the rate, else null', () => {

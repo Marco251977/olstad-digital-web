@@ -1,6 +1,17 @@
 # Status – olstad-digital-web
 
-Sist oppdatert: 2026-12-04
+Sist oppdatert: 2026-12-23
+
+## /admin: tallene som i butikkene (gren fix/admin-tall-som-butikkene, VENTER PÅ MARCOS TEST, ikke pushet)
+- RevenueCat «Nye kunder i perioden»: tallet er riktig og fullt (RevenueCats chart customers_new har ingen sider; RevenueCat
+  sier selv 100 for Road to Nordkapp 27.11–23.12: Android 63, iOS 37). En «kunde» er en app-ID sett første gang, også uten
+  kjøp. Siden viser nå en kort forklaring under tallet og en lengre under kortene.
+- Sidevisninger: App Store = Apples «Counts» (alle visninger), ikke unike enheter; Google = «Store listing visitors» lagt
+  sammen per dag. Siden skriver nå målet under tabellen, og kolonnene viser t.o.m.-dato per butikk. Unike enheter krever
+  endring i Saldos stats-fetch (prompt til Saldo-agenten 23.12).
+- Prøveperioder, abonnementer og MRR (og snapshot-linja) skjules når /apps sier subscriptions: false.
+- Kortene: «Siste dag butikken har levert tall for: App Store <dato>, Google Play <dato>» (per butikk).
+- Utenfor runden: /admin/<app> (assets/admin-stats.js, 18 språk) viser fortsatt MRR-tabell og «Nye kunder» uten forklaring.
 
 ## /admin «Status per kilde»: «Ingen tall ennå» i stedet for OK (Marco sa ja 04.12: merget og publisert)
 - Hentet uten feil og en dag med tall (sources.<kilde>.lastDay) → «OK». Hentet uten feil, men lastDay null → «Ingen tall ennå»

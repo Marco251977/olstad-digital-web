@@ -16,7 +16,7 @@
   },
   "card": {
     "downloads": "Nedlastinger siste 7 dager",
-    "downloadsUntil": "t.o.m. {{date}}",
+    "downloadsUntil": "Siste dag butikken har levert tall for: {{stores}}",
     "vsPrevious": "{{change}} mot de 7 dagene før ({{previous}})",
     "up": "Opp",
     "down": "Ned",
@@ -24,7 +24,8 @@
     "noCompare": "Ingen tall for de 7 dagene før",
     "activeDevices": "Aktive enheter",
     "revenueMonth": "Inntekt {{month}}",
-    "selected": "Valgt"
+    "selected": "Valgt",
+    "untilStore": "{{store}} {{date}}"
   },
   "range": {
     "label": "Periode",
@@ -65,7 +66,10 @@
       "uninstalls": "Avinstalleringer",
       "crashes": "Krasj",
       "anrs": "Appen svarte ikke (ANR)"
-    }
+    },
+    "columnUntil": "{{store}} (t.o.m. {{date}})",
+    "pageViewsIos": "Sidevisninger, App Store: alle visninger av produktsiden (Apples «Counts»), også flere fra samme enhet. App Store Connect viser «Product Page Views (Unique Devices)» som standard, så tallet her blir høyere enn der.",
+    "pageViewsAndroid": "Sidevisninger, Google Play: «Besøkende på butikkoppføringen», lagt sammen per dag fram til datoen i kolonnen. Play Console viser som standard de siste 28 dagene, også dager Google ennå ikke har levert hit. Velg samme datoer i Play Console for å sammenligne."
   },
   "revenue": {
     "title": "RevenueCat",
@@ -79,7 +83,9 @@
     "approx": "ca. {{value}}",
     "snapshot": "Prøveperioder, abonnementer og MRR gjelder {{date}}.",
     "ownPurchases": "Egne kjøp er med (RevenueCat kan ikke filtrere dem bort).",
-    "notUsed": "Appen selger ikke gjennom RevenueCat."
+    "notUsed": "Appen selger ikke gjennom RevenueCat.",
+    "newCustomersSub": "App-ID-er sett første gang, også uten kjøp",
+    "newCustomersNote": "«Nye kunder» er RevenueCats eget mål: en app-ID som RevenueCat ser for første gang, uansett om den har kjøpt noe. Hver installasjon, også en ny installasjon på samme enhet, gir en ny anonym ID, og testbygg og emulatorer kan også telle. Derfor er tallet høyere enn nedlastingene. Tallet er det samme som i RevenueCats graf «New Customers»."
   },
   "users": {
     "title": "Innloggede brukere",
