@@ -159,7 +159,8 @@
         "redownloads": "Nedlastinger på nytt",
         "uninstalls": "Avinstallasjoner",
         "active_devices": "Aktive enheter",
-        "page_views": "Visninger av butikksiden",
+        "page_views_unique": "Visninger av butikksiden (unike enheter)",
+        "page_views": "Visninger av butikksiden (alle visninger)",
         "store_acquisitions": "Installasjoner fra butikksiden",
         "crashes": "Krasj",
         "anrs": "ANR (appen svarer ikke)"
@@ -200,6 +201,7 @@
       "revenueIn": "Inntekt ({{currency}})",
       "newCustomers": "Nye kunder",
       "newCustomersNote": "«Nye kunder» er RevenueCats eget mål: app-ID-er som RevenueCat ser for første gang, også uten kjøp. Hver installasjon, også en ny installasjon på samme enhet, gir en ny anonym ID, og testbygg og emulatorer kan også telle. Derfor er tallet høyere enn nedlastingene.",
+      "pageViewsNote": "App Store, unike enheter: Apples «Unique Counts», samme mål som App Store Connect viser som standard. Tallet summeres per dag og land, så summen for en periode kan bli litt høyere enn Apples unike for hele perioden, og Apple utelater noen rader av personvernhensyn, så det kan også ligge litt under. «Alle visninger» teller hver visning, også flere fra samme enhet.",
       "cancellations": "Oppsigelser",
       "rate": "1 {{from}} = {{rate}} {{to}} · kurs fra {{date}}",
       "rateStale": "gammel kurs",

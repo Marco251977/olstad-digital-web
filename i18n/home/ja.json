@@ -159,7 +159,8 @@
         "redownloads": "再ダウンロード",
         "uninstalls": "アンインストール",
         "active_devices": "アクティブ端末",
-        "page_views": "ストアページの閲覧",
+        "page_views_unique": "ストアページの閲覧（ユニークデバイス）",
+        "page_views": "ストアページの閲覧（すべての閲覧）",
         "store_acquisitions": "ストアページからのインストール",
         "crashes": "クラッシュ",
         "anrs": "ANR（アプリが応答しない）"
@@ -200,6 +201,7 @@
       "revenueIn": "収益（{{currency}}）",
       "newCustomers": "新規顧客",
       "newCustomersNote": "「新規顧客」はRevenueCat独自の指標で、購入がなくてもRevenueCatが初めて認識したアプリIDの数です。同じ端末への再インストールを含め、インストールのたびに新しい匿名IDが作られ、テストビルドやエミュレーターも数えられることがあります。そのため、ダウンロード数より多くなります。",
+      "pageViewsNote": "App Store のユニークデバイス：Apple の「Unique Counts」で、App Store Connect が標準で表示する指標と同じです。日別・国別に合計しているため、期間の合計は期間全体の Apple のユニーク数より少し多くなることがあります。また、Apple はプライバシー保護のため一部の行を除外するため、少し少なくなることもあります。「すべての閲覧」は同じ端末からの複数回を含め、すべての閲覧を数えます。",
       "cancellations": "解約",
       "rate": "1 {{from}} = {{rate}} {{to}}・{{date}}のレート",
       "rateStale": "古いレート",

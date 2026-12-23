@@ -159,7 +159,8 @@
         "redownloads": "Uudelleenlataukset",
         "uninstalls": "Poistot",
         "active_devices": "Aktiiviset laitteet",
-        "page_views": "Kauppasivun katselut",
+        "page_views_unique": "Kauppasivun katselut (yksilölliset laitteet)",
+        "page_views": "Kauppasivun katselut (kaikki katselut)",
         "store_acquisitions": "Asennukset kauppasivulta",
         "crashes": "Kaatumiset",
         "anrs": "ANR (sovellus ei vastaa)"
@@ -200,6 +201,7 @@
       "revenueIn": "Tulot ({{currency}})",
       "newCustomers": "Uudet asiakkaat",
       "newCustomersNote": "”Uudet asiakkaat” on RevenueCatin oma mittari: sovellustunnukset, jotka RevenueCat näkee ensimmäistä kertaa, myös ilman ostoa. Jokainen asennus, myös uusi asennus samalle laitteelle, luo uuden anonyymin tunnuksen, ja myös testiversiot ja emulaattorit voivat näkyä luvussa. Siksi luku on suurempi kuin latausten määrä.",
+      "pageViewsNote": "App Store, yksilölliset laitteet: Applen ”Unique Counts”, sama mittari, jonka App Store Connect näyttää oletuksena. Luku lasketaan yhteen päivittäin ja maittain, joten jakson summa voi olla hieman suurempi kuin Applen yksilölliset koko jaksolta, ja Apple jättää tietosuojan vuoksi pois joitakin rivejä, joten se voi olla myös hieman pienempi. ”Kaikki katselut” laskee jokaisen katselun, myös useita samalta laitteelta.",
       "cancellations": "Peruutukset",
       "rate": "1 {{from}} = {{rate}} {{to}} · kurssi {{date}}",
       "rateStale": "vanha kurssi",

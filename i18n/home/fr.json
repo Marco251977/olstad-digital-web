@@ -159,7 +159,8 @@
         "redownloads": "Retéléchargements",
         "uninstalls": "Désinstallations",
         "active_devices": "Appareils actifs",
-        "page_views": "Vues de la fiche",
+        "page_views_unique": "Vues de la fiche (appareils uniques)",
+        "page_views": "Vues de la fiche (toutes les vues)",
         "store_acquisitions": "Installations depuis la fiche",
         "crashes": "Plantages",
         "anrs": "ANR (l’app ne répond pas)"
@@ -200,6 +201,7 @@
       "revenueIn": "Revenus ({{currency}})",
       "newCustomers": "Nouveaux clients",
       "newCustomersNote": "« Nouveaux clients » est la mesure propre à RevenueCat : les identifiants d’app que RevenueCat voit pour la première fois, même sans achat. Chaque installation, y compris une réinstallation sur le même appareil, crée un nouvel identifiant anonyme, et les builds de test et les émulateurs peuvent aussi compter. C’est pourquoi ce nombre est supérieur aux téléchargements.",
+      "pageViewsNote": "App Store, appareils uniques : les « Unique Counts » d’Apple, la même mesure qu’App Store Connect affiche par défaut. Le nombre est additionné par jour et par pays, donc le total d’une période peut être un peu plus élevé que les appareils uniques d’Apple pour toute la période, et Apple omet certaines lignes pour la confidentialité, donc il peut aussi être un peu plus bas. « Toutes les vues » compte chaque vue, y compris plusieurs depuis le même appareil.",
       "cancellations": "Résiliations",
       "rate": "1 {{from}} = {{rate}} {{to}} · cours du {{date}}",
       "rateStale": "ancien cours",

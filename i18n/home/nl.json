@@ -159,7 +159,8 @@
         "redownloads": "Opnieuw gedownload",
         "uninstalls": "Verwijderingen",
         "active_devices": "Actieve apparaten",
-        "page_views": "Weergaven van de storepagina",
+        "page_views_unique": "Weergaven van de storepagina (unieke apparaten)",
+        "page_views": "Weergaven van de storepagina (alle weergaven)",
         "store_acquisitions": "Installaties via de storepagina",
         "crashes": "Crashes",
         "anrs": "ANR’s (app reageert niet)"
@@ -200,6 +201,7 @@
       "revenueIn": "Omzet ({{currency}})",
       "newCustomers": "Nieuwe klanten",
       "newCustomersNote": "“Nieuwe klanten” is de eigen maatstaf van RevenueCat: app-ID’s die RevenueCat voor het eerst ziet, ook zonder aankoop. Elke installatie, ook een herinstallatie op hetzelfde apparaat, geeft een nieuwe anonieme ID, en testbuilds en emulators kunnen ook meetellen. Daarom is het aantal hoger dan de downloads.",
+      "pageViewsNote": "App Store, unieke apparaten: de “Unique Counts” van Apple, dezelfde maatstaf die App Store Connect standaard toont. Het aantal wordt per dag en land opgeteld, dus het totaal voor een periode kan iets hoger zijn dan de unieke apparaten van Apple voor de hele periode, en Apple laat om privacyredenen enkele rijen weg, dus het kan ook iets lager zijn. “Alle weergaven” telt elke weergave, ook meerdere van hetzelfde apparaat.",
       "cancellations": "Opzeggingen",
       "rate": "1 {{from}} = {{rate}} {{to}} · koers van {{date}}",
       "rateStale": "oude koers",
